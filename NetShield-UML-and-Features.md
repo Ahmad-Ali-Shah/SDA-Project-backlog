@@ -1,8 +1,8 @@
 # NetShield UML and Feature Documentation
 
-**Project:** NetShield, a Network Security and Access Management System
-**Company:** SecuraWorks, Building Trust Through Technology
-**Course:** Software Design and Architecture
+**Project:** NetShield, a Network Security and Access Management System  
+**Company:** SecuraWorks, Building Trust Through Technology  
+**Course:** Software Design and Architecture  
 **Team:** Ahmad Ali Shah (Team Manager, Requirement Analyst, QA Manager), Muhammad Osaid Zahid (Developer, Designer)
 
 This document covers the UML side of NetShield only. It explains the tier structure the system follows, every actor and what they can do, the end to end flow of data through the system for each major action, and a full page by page breakdown of the JavaFX application so anyone reading this knows exactly what a client sees and what a client can do on every screen.
@@ -181,6 +181,7 @@ This section describes every screen in the JavaFX application, what is on it, an
 ### Page 1, Login Screen
 
 **What is on the page**
+
 * NetShield logo and title at the top
 * Username input field
 * Password input field, masked
@@ -188,6 +189,7 @@ This section describes every screen in the JavaFX application, what is on it, an
 * Error message area, hidden until a failed attempt happens
 
 **What the Admin can do**
+
 * Enter credentials and attempt to log in
 * See a clear error and retry if the login fails
 * Nothing else is available from this screen, it is intentionally minimal so it cannot be misused before authentication
@@ -195,12 +197,14 @@ This section describes every screen in the JavaFX application, what is on it, an
 ### Page 2, Dashboard
 
 **What is on the page**
+
 * Top summary cards showing total devices, pending devices, active alerts, and last scan time
 * A recent activity feed showing the last several audit log entries
 * An active alerts panel listing every unresolved alert with a short description
 * Navigation to Device Table, Audit Log, and, if built, Traffic Monitor
 
 **What the Admin can do**
+
 * Get an instant read on the state of the whole network without digging into any other page
 * Click any alert in the panel to jump straight into the Resolve Alert flow
 * Click any summary card to jump to the related page, for example clicking Pending Devices opens the Device Table already filtered to pending
@@ -208,6 +212,7 @@ This section describes every screen in the JavaFX application, what is on it, an
 ### Page 3, Device Table
 
 **What is on the page**
+
 * A table listing every known device with columns for IP address, MAC address, hostname, status, and last seen time
 * Color coded status badges, for example green for approved, red for blocked, yellow for pending
 * A search box and status filter dropdown above the table
@@ -216,6 +221,7 @@ This section describes every screen in the JavaFX application, what is on it, an
 * A row click opens the Device History view
 
 **What the Admin can do**
+
 * Scan the whole network at a glance
 * Search by IP, MAC, or hostname
 * Filter by status so only pending devices show, for quick triage
@@ -226,21 +232,25 @@ This section describes every screen in the JavaFX application, what is on it, an
 ### Page 4, Device History View
 
 **What is on the page**
+
 * Device details at the top, IP, MAC, hostname
 * A chronological list of every status change and every time the device was seen on a scan
 
 **What the Admin can do**
+
 * Understand the full story of one device before deciding to approve or block it
 * Confirm whether a device has been flip flopping between statuses, which is itself a signal worth noticing
 
 ### Page 5, Alerts Panel or Alert Detail View
 
 **What is on the page**
+
 * A list of unresolved alerts, newest first
 * Each alert shows what triggered it, for example new device found or traffic spike
 * Clicking an alert opens a detail view with the linked device and three action buttons, Approve, Block, Ignore
 
 **What the Admin can do**
+
 * React quickly to anything the System has flagged
 * Resolve an alert in a single click chain, from seeing it to approving or blocking the device behind it
 * Ignore an alert if it is a false positive, without changing the device status
@@ -248,12 +258,14 @@ This section describes every screen in the JavaFX application, what is on it, an
 ### Page 6, Audit Log
 
 **What is on the page**
+
 * A table of every recorded event, both Admin actions and System events
 * Columns for timestamp, actor, action type, and details
 * A date range filter and an action type filter
 * An Export button
 
 **What the Admin can do**
+
 * Review the complete history of the system for accountability
 * Filter down to a specific window, for example everything that happened yesterday
 * Export the filtered log to CSV for reporting
@@ -261,11 +273,13 @@ This section describes every screen in the JavaFX application, what is on it, an
 ### Page 7, Traffic Monitor, Layer 2 Stretch
 
 **What is on the page**
+
 * A live or near live table of connection counts per device over the current window
 * A visual indicator, such as a bar or a color change, when a device is approaching or has crossed the threshold
 * A settings area to view or adjust the spike threshold
 
 **What the Admin can do**
+
 * Watch for early signs of a DDoS style event
 * See exactly which device is responsible for a spike
 * Jump straight into resolving the resulting alert the same way as any other alert
