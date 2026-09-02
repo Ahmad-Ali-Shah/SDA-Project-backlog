@@ -1,11 +1,12 @@
-# NetShield — a Network Security and Access Management System
+# NetShield: A Network Security and Access Management System
 
-**Company:** SecuraWorks · *Building Trust Through Technology*
+**Company:** SecuraWorks · *Building Trust Through Technology*  
 **Course:** Software Design and Architecture (SDA)
 
 **Team**
-* Ahmad Ali Shah (25I 0817) — Team Manager, Requirement Analyst, QA Manager
-* Muhammad Osaid Zahid (25I 0576) — Developer, Designer
+
+* Ahmad Ali Shah (25I 0817) · Team Manager, Requirement Analyst, QA Manager
+* Muhammad Osaid Zahid (25I 0576) · Developer, Designer
 
 ---
 
@@ -14,12 +15,14 @@
 NetShield is a desktop admin system that watches every device on a network, lets an admin approve or block them, detects unknown or rogue devices on its own and raises alerts, and keeps a full audit log of everything that happens. A stretch layer adds traffic spike detection for DDoS style behavior.
 
 **Tech stack**
+
 * Java for core logic
 * JavaFX for the desktop admin UI
 * SQLite via JDBC for local storage
 * ARP network scanning via ProcessBuilder calling system arp a
 
 **Architecture:** three tier
+
 * Presentation = JavaFX UI
 * Business logic = Java service and manager classes
 * Data = SQLite via JDBC
@@ -29,11 +32,13 @@ NetShield is a desktop admin system that watches every device on a network, lets
 ## 2. Deliverables
 
 ### Deliverable 1
+
 * [ ] Company name finalized (SecuraWorks)
 * [ ] Company logo designed and exported
 * [ ] Team member list finalized
 
 ### Deliverable 2
+
 * [ ] Project title finalized (NetShield)
 * [ ] Scope written
 * [ ] Objectives written
@@ -66,11 +71,12 @@ NetShield is a desktop admin system that watches every device on a network, lets
 
 Each sprint runs one week. Every sprint ends with a short demo (Sprint Review) and a quick retrospective on what to improve.
 
-### Sprint 0 — Setup (2 to 3 days)
+### Sprint 0: Setup (2 to 3 days)
 
 **Goal:** environment and design ready so real coding can start.
 
 How it is done:
+
 * Osaid creates the Java and JavaFX project skeleton and sets up the Git repo
 * Osaid and Ahmad together design the SQLite schema for devices, admins, alerts, and audit log tables
 * Ahmad draws the Use Case Diagram and Class Diagram from the fourteen use cases above
@@ -78,6 +84,7 @@ How it is done:
 * Ahmad writes the Deliverable 2 document
 
 Checklist:
+
 * [ ] Repo created and builds successfully
 * [ ] Database schema created
 * [ ] Use Case Diagram approved
@@ -87,11 +94,12 @@ Checklist:
 
 ---
 
-### Sprint 1 — Auth and Device Detection
+### Sprint 1: Auth and Device Detection
 
 **Sprint Goal:** an admin can log in, and the system can scan and list every device on the network.
 
 How it is done:
+
 * Osaid builds the Login screen in JavaFX
 * Osaid creates the Admin class with hashed password storage
 * Osaid writes login validation logic and basic session handling
@@ -101,6 +109,7 @@ How it is done:
 * Ahmad writes acceptance criteria and tests the login and scan flow
 
 Checklist:
+
 * [ ] Login screen built
 * [ ] Password hashing implemented
 * [ ] Login validation working
@@ -111,11 +120,12 @@ Checklist:
 
 ---
 
-### Sprint 2 — Access Control and Alerts
+### Sprint 2: Access Control and Alerts
 
 **Sprint Goal:** admin can approve or block devices, and gets alerted the moment a new device appears.
 
 How it is done:
+
 * Osaid implements Approve and Block logic that updates device status in the database
 * Osaid builds the device list UI with status badges for approved, blocked, and pending
 * Osaid compares each scan result against known devices to catch new or rogue ones
@@ -124,6 +134,7 @@ How it is done:
 * Ahmad tests every approve, block, and alert path and writes test cases
 
 Checklist:
+
 * [ ] Approve device working
 * [ ] Block device working
 * [ ] Status badges shown correctly in device table
@@ -134,11 +145,12 @@ Checklist:
 
 ---
 
-### Sprint 3 — Audit Log and Dashboard
+### Sprint 3: Audit Log and Dashboard
 
 **Sprint Goal:** every action is logged, searchable, and summarized on one dashboard. This sprint completes the main target (Layer 1).
 
 How it is done:
+
 * Osaid builds the AuditLog class and database table, and logs every admin action and system event
 * Osaid builds the Audit Log screen with search and filter
 * Osaid builds the Dashboard overview showing device count, active alerts, and recent activity
@@ -147,6 +159,7 @@ How it is done:
 * Ahmad runs full regression testing across all of Layer 1 and helps polish the UI
 
 Checklist:
+
 * [ ] Every admin action logged
 * [ ] Every system event logged
 * [ ] Audit Log search and filter working
@@ -158,11 +171,12 @@ Checklist:
 
 ---
 
-### Sprint 4 — Traffic Spike Monitor (stretch, only if time remains)
+### Sprint 4: Traffic Spike Monitor (stretch, only if time remains)
 
 **Sprint Goal:** the system flags abnormal traffic per device and reuses the existing alert flow.
 
 How it is done:
+
 * Osaid tracks packet or connection count per IP over a rolling time window
 * Osaid implements threshold based spike detection
 * Osaid connects spike alerts into the existing Alert and Resolve flow
@@ -170,6 +184,7 @@ How it is done:
 * Ahmad tests spike detection using simulated traffic
 
 Checklist:
+
 * [ ] Traffic count tracked per device
 * [ ] Spike threshold logic working
 * [ ] Spike alerts reuse existing alert flow
@@ -191,6 +206,7 @@ Checklist:
 ## 6. Definition of Done (applies to every sprint)
 
 A task is only marked done when:
+
 * [ ] The code builds and runs without errors
 * [ ] The feature matches the acceptance criteria written by Ahmad
 * [ ] Ahmad has tested it and signed off
