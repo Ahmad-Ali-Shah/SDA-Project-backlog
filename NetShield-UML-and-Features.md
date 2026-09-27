@@ -55,8 +55,7 @@ Probing hosts forces the OS kernel to cache ARP mappings. NetShield reads the AR
   ```
 
 ### 2. Multi-Tier Latency & Process Attribution (`UC-09`)
-- Computes standard statistical jitter:
-  $$\text{Jitter} = \frac{1}{N-1} \sum_{i=1}^{N-1} |RTT_{i+1} - RTT_i|$$
+- Computes standard statistical jitter: `Jitter = (1 / (N - 1)) * Σ |RTT_{i+1} - RTT_i|`
 - Differentiates Gateway Hop vs. WAN Resolver (1.1.1.1).
 - Extracts local socket table via `ss -tupn` (Linux) or `netstat -ano` (Windows), counts sockets per PID, and queries executable metadata via `ProcessHandle.of(pid).get().info().command()`.
 

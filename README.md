@@ -26,14 +26,14 @@ Engineered specifically for university computer laboratories and private organiz
 
 ## 🚀 Key Engineering Highlights
 
-1. **Continuous Agentless Discovery (`UC-01`):** Discovers all active subnet hosts in $<5$ seconds via asynchronous parallel ICMP/UDP echo sweeps and local Layer-2 OS ARP cache harvesting without requiring client agents.
+1. **Continuous Agentless Discovery (`UC-01`):** Discovers all active subnet hosts in under 5 seconds via asynchronous parallel ICMP/UDP echo sweeps and local Layer-2 OS ARP cache harvesting without requiring client agents.
 2. **Hardware Identity Resolution & MAC Classification:** Evaluates Bit-1 of the first MAC octet (`(octet[0] & 0x02) != 0`) to classify endpoints into **Physical Factory Hardware** vs. **Locally Administered / Randomized Addresses**.
 3. **Active Rogue Quarantine & Evidence-Based Dispute Verification (`UC-02`, `UC-07B`):** Isolates rogue nodes at Layer-2. Quarantined students accessing the network are intercepted by an embedded captive portal where they can dispute the ban. **If remediation proof fails (e.g. illegal open SMB share on port 445 is still active), the appeal is immediately rejected, escalated to strict Layer-2 blacklist, and flagged as fraudulent.**
-4. **Multi-Tier Latency Diagnostics with Process Attribution (`UC-09`):** Measures Wi-Fi ping, statistical jitter ($\sigma$), and packet loss. Dissects whether lag stems from local Wi-Fi, upstream ISP buffer bloat, or specific local processes hogging sockets (via Java 9+ `ProcessHandle` and OS socket tables).
+4. **Multi-Tier Latency Diagnostics with Process Attribution (`UC-09`):** Measures Wi-Fi ping, statistical jitter (σ), and packet loss. Dissects whether lag stems from local Wi-Fi, upstream ISP buffer bloat, or specific local processes hogging sockets (via Java 9+ `ProcessHandle` and OS socket tables).
 5. **Deep Exposed Port Auditing (`UC-10`):** Rapid, non-blocking socket sweeps (ports 21, 22, 23, 80, 443, 445, 3389) detecting dangerous cleartext services and unauthenticated network shares.
 6. **In-Band Subnet Broadcasting (`UC-11`):** Dispatches instant exam advisories, quarantine notices, and maintenance alerts across the subnet via UDP broadcast (`255.255.255.255:45454`) and embedded Server-Sent Events (SSE).
-7. **Tamper-Evident SHA-256 Audit Ledger & Encrypted Backups (`UC-05`, `UC-08`, `UC-12`):** Implements cryptographic hash chaining:
-   $$\text{Hash}_n = \text{SHA256}(\text{BlockID}_n \parallel \text{Timestamp}_n \parallel \text{EventType}_n \parallel \text{Actor}_n \parallel \text{Payload}_n \parallel \text{Hash}_{n-1})$$
+7. **Tamper-Evident SHA-256 Audit Ledger & Encrypted Backups (`UC-05`, `UC-08`, `UC-12`):** Implements cryptographic hash chaining:  
+   `Hash[n] = SHA-256(BlockID[n] || Timestamp[n] || EventType[n] || Actor[n] || Payload[n] || Hash[n-1])`  
    Supports point-in-time encrypted snapshots (`.nsbak`) via SQLite `VACUUM INTO` and AES-256-GCM.
 
 ---

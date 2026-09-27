@@ -7,13 +7,28 @@
 
 
 
-## Question: Why do we link `<<extend>>` to the Use Case and NOT to the Actor?<br><br>This is one of the most frequently asked viva and midterm/final exam questions in Software Design and Architecture:<br><br>> *"In a Use Case Diagram, why is an extending use case (e.g., `Alert Rogue Device`) connected to another Use Case (`Scan Network Devices`) instead of the Primary Actor (`Network Administrator`)?"*<br>
+## Question: Why do we link `<<extend>>` to the Use Case and NOT to the Actor?
 
-### 1. The Actor Does NOT Initiate the Alert (Goal vs. Event)<br>* In Craig Larman's UML rules, a solid association line between an Actor and a Use Case means:<br>  $$\text{Actor} \longrightarrow \text{Use Case} \implies \text{"This actor consciously initiates and executes this goal on demand."}$$<br>* The Network Administrator wakes up and clicks **"Scan Network Devices"**. That is an Elementary Business Process (EBP) goal.<br>* The Administrator **never** wakes up and clicks a button saying "Alert Rogue Device". An alert is **not a manual user goal**; it is an **involuntary, conditional system event**.<br>
+This is one of the most frequently asked viva and exam questions in Software Design and Architecture:
 
-### 2. The Definition of `<<extend>>`<br>* The `<<extend>>` relationship represents **optional or conditional behavior** that is inserted into a base use case only when a specific trigger condition occurs:<br>  $$\text{Extension Use Case} \overset{<<extend>>}{-\!-\!-\!\longrightarrow} \text{Base Use Case} \quad [\text{Extension Point / Condition}]$$<br>* `Alert Rogue Device` has **no standalone existence** outside of a scan. It only executes if and only if:<br>  $$\text{Condition: } [\text{Unrecognized / Rogue MAC Address Discovered}]$$<br>
+> *"In a Use Case Diagram, why is an extending use case (e.g., `Alert Rogue Device`) connected to another Use Case (`Scan Network Devices`) instead of the Primary Actor (`Network Administrator`)?"*
 
-### 3. The Communication Channel is Already Open<br>* The Administrator is already actively connected to `Scan Network Devices`.<br>* When the base use case branches into `Alert Rogue Device`, the alert information is sent back to the Administrator along that **existing session channel**.<br>* Drawing a separate line from `Network Administrator` directly to `Alert Rogue Device` is redundant, confusing, and violates Craig Larman's modeling principles by falsely implying the user could invoke the alert independently.<br>
+### 1. The Actor Does NOT Initiate the Alert (Goal vs. Event)
+* In Craig Larman's UML rules, a solid association line between an Actor and a Use Case means:  
+  `Actor ───► Use Case` ("This actor consciously initiates and executes this goal on demand.")
+* The Network Administrator wakes up and clicks **"Scan Network Devices"**. That is an Elementary Business Process (EBP) goal.
+* The Administrator **never** wakes up and clicks a button saying "Alert Rogue Device". An alert is **not a manual user goal**; it is an **involuntary, conditional system event**.
+
+### 2. The Definition of `<<extend>>`
+* The `<<extend>>` relationship represents **optional or conditional behavior** that is inserted into a base use case only when a specific trigger condition occurs:  
+  `Extension Use Case - - - <<extend>> - - -► Base Use Case [Extension Point / Condition]`
+* `Alert Rogue Device` has **no standalone existence** outside of a scan. It executes if and only if:  
+  `Condition: [Unrecognized / Rogue MAC Address Discovered]`
+
+### 3. The Communication Channel is Already Open
+* The Administrator is already actively connected to `Scan Network Devices`.
+* When the base use case branches into `Alert Rogue Device`, the alert information is sent back to the Administrator along that **existing session channel**.
+* Drawing a separate line from `Network Administrator` directly to `Alert Rogue Device` is redundant, confusing, and violates Craig Larman's modeling principles by falsely implying the user could invoke the alert independently.
 
 ---
 
