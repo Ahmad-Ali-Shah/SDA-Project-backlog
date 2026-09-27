@@ -44,36 +44,36 @@ NetShield is structured according to **Clean Layered Architecture (Domain-Driven
 
 ```mermaid
 flowchart TB
-    subgraph Presentation[Presentation Layer (JavaFX Cockpit)]
-        UI_Dash[Admin Dashboard Cockpit]
-        UI_Dev[Device Inspector & Port Modal]
-        UI_Diag[Diagnostic LineChart & Heatmap]
-        UI_Audit[Tamper-Evident Ledger View]
-        UI_Portal[Student Captive Onboarding Portal]
+    subgraph Presentation["Presentation Layer (JavaFX Cockpit)"]
+        UI_Dash["Admin Dashboard Cockpit"]
+        UI_Dev["Device Inspector & Port Modal"]
+        UI_Diag["Diagnostic LineChart & Heatmap"]
+        UI_Audit["Tamper-Evident Ledger View"]
+        UI_Portal["Student Captive Onboarding Portal"]
     end
 
-    subgraph Controllers[Application & Orchestration Layer]
-        C_Gov[Device Governance Controller]
-        C_Diag[Performance Diagnostic Service]
-        C_Audit[Audit Ledger Orchestrator]
-        C_Appeal[Quarantine Appeal Verification Coordinator]
+    subgraph Controllers["Application & Orchestration Layer"]
+        C_Gov["Device Governance Controller"]
+        C_Diag["Performance Diagnostic Service"]
+        C_Audit["Audit Ledger Orchestrator"]
+        C_Appeal["Quarantine Appeal Verification Coordinator"]
     end
 
-    subgraph Domain[Domain & Sentinel Engine]
-        E_Scan[ArpScanEngine & virtual threads]
-        E_Class[MacAddressClassifier - Bit-1 OUI]
-        E_Port[PortAuditor - Non-blocking SocketChannels]
-        E_Jitter[LatencyJitterEngine - Variance Calculator]
-        E_Socket[ProcessSocketAttributor - ProcessHandle API]
-        E_Hash[CryptographicHashChainKernel - SHA-256]
+    subgraph Domain["Domain & Sentinel Engine"]
+        E_Scan["ArpScanEngine & virtual threads"]
+        E_Class["MacAddressClassifier - Bit-1 OUI"]
+        E_Port["PortAuditor - Non-blocking SocketChannels"]
+        E_Jitter["LatencyJitterEngine - Variance Calculator"]
+        E_Socket["ProcessSocketAttributor - ProcessHandle API"]
+        E_Hash["CryptographicHashChainKernel - SHA-256"]
     end
 
-    subgraph Infrastructure[Infrastructure & Persistence Layer]
-        I_SQL[(SQLite Database via JDBC WAL Mode)]
-        I_OS[ProcessBuilder OS Bridge - arp, ss, netstat]
-        I_HTTP[Embedded Java HttpServer - Portal & SSE]
-        I_UDP[UdpDatagramSocket Broadcast Engine]
-        I_Crypt[AesGcmCipherEngine - PBKDF2]
+    subgraph Infrastructure["Infrastructure & Persistence Layer"]
+        I_SQL[("SQLite Database via JDBC WAL Mode")]
+        I_OS["ProcessBuilder OS Bridge - arp, ss, netstat"]
+        I_HTTP["Embedded Java HttpServer - Portal & SSE"]
+        I_UDP["UdpDatagramSocket Broadcast Engine"]
+        I_Crypt["AesGcmCipherEngine - PBKDF2"]
     end
 
     Presentation --> Controllers
@@ -112,31 +112,31 @@ flowchart TB
 ```mermaid
 sequenceDiagram
     autonumber
-    actor Student as Quarantined Student (25i-0817)
-    participant Portal as NetShield Captive Portal (Java HTTP)
+    actor Student as Quarantined Student [25i-0817]
+    participant Portal as NetShield Captive Portal
     participant Engine as NetShield Sentinel Engine
     participant OS as OS Sockets / Port Auditor
-    participant Ledger as SHA-256 Audit Ledger (UC-08)
+    participant Ledger as SHA-256 Audit Ledger [UC-08]
     actor Proctor as IT Proctor Dashboard
 
-    Student->>Portal: Intercepted by Captive Portal (Status: QUARANTINED)
-    Student->>Portal: Submits Remediation Appeal (Roll No 25i-0817, Affirmation: Share Closed)
+    Student->>Portal: Intercepted by Captive Portal [Status: QUARANTINED]
+    Student->>Portal: Submits Remediation Appeal [Roll No 25i-0817]
     Portal->>Engine: Dispatches Appeal Verification Request
     Engine->>OS: Runs automated non-blocking probe against Student IP:445
     
-    alt PROOF SUCCEEDS (Port 445 Closed & Traffic Normal)
-        OS-->>Engine: Socket Connection Refused (Service Closed)
-        Engine->>Engine: Transition State: QUARANTINED -> AUTHORIZED
-        Engine->>Ledger: <<include>> UC-08: Log Audit Event (APPEAL_APPROVED)
+    alt Proof Succeeds - Port 445 Closed and Traffic Normal
+        OS-->>Engine: Socket Connection Refused [Service Closed]
+        Engine->>Engine: Transition State: QUARANTINED to AUTHORIZED
+        Engine->>Ledger: include UC-08: Log Audit Event [APPEAL_APPROVED]
         Engine-->>Portal: Render Access Restored
         Portal-->>Student: Full Network Access Granted
-    else PROOF FAILS (Illegal Share Still Active / Malicious Sockets Open)
-        OS-->>Engine: Socket Connection Established (Port 445 STILL OPEN)
-        Engine->>Engine: Escalate State: SOFT_QUARANTINE -> STRICT_BLACKLIST
-        Engine->>Ledger: <<include>> UC-08: Log Audit Event (FRAUDULENT_APPEAL_REJECTED)
-        Engine->>Proctor: Trigger High-Priority Academic Integrity Violation Banner
+    else Proof Fails - Illegal Share Still Active or Sockets Open
+        OS-->>Engine: Socket Connection Established [Port 445 STILL OPEN]
+        Engine->>Engine: Escalate State: SOFT_QUARANTINE to STRICT_BLACKLIST
+        Engine->>Ledger: include UC-08: Log Audit Event [FRAUDULENT_APPEAL_REJECTED]
+        Engine->>Proctor: Trigger Academic Integrity Violation Banner
         Engine-->>Portal: Render Appeal Rejected
-        Portal-->>Student: Banned for 60 Mins; Incident Dispatched to Proctor
+        Portal-->>Student: Banned for 60 Mins - Incident Dispatched to Proctor
     end
 ```
 
