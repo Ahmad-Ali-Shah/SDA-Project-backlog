@@ -1,322 +1,242 @@
-# NetShield Diagrams
+# NetShield Architecture & System Diagrams
 
-This file contains only diagrams. No extra explanation, just the visuals. GitHub renders every Mermaid block below automatically when this file is viewed in the repo.
+This document contains the complete diagrammatic model of the **NetShield** system rendered natively using GitHub Flavored Markdown (Mermaid) alongside the primary high-resolution UML Deliverable 3 diagram.
 
 ---
 
-## 1. Tier Architecture Diagram
+## 1. Deliverable 3 Use Case Diagram (Official Model)
+
+![NetShield Deliverable 3 Pristine Use Case Diagram](diagrams/NetShield_Deliverable3_Use_Case_Diagram.png)
+
+*The raw editable XML modeling file is located at:* [`diagrams/NetShield_Deliverable3_Diagram.drawio.xml`](diagrams/NetShield_Deliverable3_Diagram.drawio.xml)
+
+---
+
+## 2. Clean Layered Architecture Diagram
 
 ```mermaid
 flowchart TB
-    subgraph T1[Tier 1: Presentation Layer]
-        UI[JavaFX UI Client Layer]
-        Login[Login Screen]
-        Dash[Dashboard Screen]
-        Devices[Device Table Screen]
-        Alerts[Alerts Panel]
-        Audit[Audit Log Screen]
-        UI --> Login
-        UI --> Dash
-        UI --> Devices
-        UI --> Alerts
-        UI --> Audit
+    subgraph T1[Tier 1: Presentation Layer - JavaFX]
+        UI_Dash[Admin Cockpit View]
+        UI_Scan[Subnet Scanner Table]
+        UI_Modal[Device Inspector Modal]
+        UI_Diag[Diagnostic Chart & Heatmap]
+        UI_Audit[Tamper-Evident Ledger View]
+        UI_Portal[Student Onboarding Web Portal]
     end
 
-    subgraph T2[Tier 2: Business Logic Layer]
-        Mid[Java Service and Manager Classes]
-        AuthS[AuthService]
-        ScanS[DeviceScanService]
-        DevM[DeviceManager]
-        AlertM[AlertManager]
-        AuditL[AuditLogger]
-        TrafM[TrafficMonitorService]
-        Mid --> AuthS
-        Mid --> ScanS
-        Mid --> DevM
-        Mid --> AlertM
-        Mid --> AuditL
-        Mid --> TrafM
+    subgraph T2[Tier 2: Business Logic & Sentinel Layer]
+        C_Gov[Device Governance Controller]
+        C_Diag[Performance Diagnostic Service]
+        C_Audit[Audit Ledger Orchestrator]
+        C_Appeal[Quarantine Appeal Coordinator]
+        
+        subgraph CoreEngines[Core Sentinel Engines]
+            E_Scan[ArpScanEngine]
+            E_Class[MacAddressClassifier - Bit-1 OUI]
+            E_Port[PortAuditor - Non-blocking SocketChannels]
+            E_Jitter[LatencyJitterEngine - Variance Calculator]
+            E_Socket[ProcessSocketAttributor - ProcessHandle API]
+            E_Hash[CryptographicHashChainKernel - SHA-256]
+        end
     end
 
-    subgraph T3[Tier 3: Data Layer]
-        DBF[DatabaseManager Facade]
-        SQL[(SQLite via JDBC)]
-        DBF --> SQL
+    subgraph T3[Tier 3: Infrastructure & Persistence Layer]
+        I_SQL[(SQLite Database via JDBC WAL Mode)]
+        I_OS[ProcessBuilder OS Bridge - arp, ss, netstat]
+        I_HTTP[Embedded Java HttpServer - Portal & SSE]
+        I_UDP[UdpDatagramSocket Broadcast Engine]
+        I_Crypt[AesGcmCipherEngine - PBKDF2]
     end
 
-    UI -- Method Calls --> Mid
-    Mid -- JDBC Calls --> DBF
+    T1 --> T2
+    T2 --> CoreEngines
+    CoreEngines --> T3
 ```
 
 ---
 
-## 2. Actor Capability Diagram
+## 3. Actor Capability Matrix Diagram
 
 ```mermaid
 flowchart LR
-    Admin((Admin))
-    System((System))
+    Admin[Network Administrator]
+    User[User - Student / Device Owner]
+    OS[OS Network System <<system>>]
+    Sec[Security Kernel <<system>>]
 
-    subgraph Cap[NetShield System Capabilities]
-        C1[Log In]
-        C2[View Connected Devices]
-        C3[Approve Device]
-        C4[Block Device]
-        C5[View Device History]
-        C6[Resolve Alert]
-        C7[View Audit Log]
-        C8[Search and Filter]
-        C9[Export CSV Report]
-        C10[Run Scheduled Network Scan]
-        C11[Detect Rogue Device]
-        C12[Raise Alert]
-        C13[Log Every Action]
-        C14[Monitor Traffic and Detect Spike]
+    subgraph SystemBoundary[NetShield LAN Sentinel Boundary]
+        UC1([UC-01: Scan Network Devices])
+        UC2([UC-02: Quarantine Rogue Device])
+        UC3([UC-03: Authorize Network Device])
+        UC4([UC-04: Monitor Subnet Traffic])
+        UC5([UC-05: Inspect Audit Ledger])
+        UC6([UC-06: Export Compliance Report])
+        UC7([UC-07: Claim Device Identity])
+        UC7B([UC-07B: Appeal Device Quarantine])
+        UC8([UC-08: Log Audit Event])
+        UC9([UC-09: Diagnose Network Performance])
+        UC10([UC-10: Audit Exposed Ports])
+        UC11([UC-11: Broadcast Subnet Notice])
+        UC12([UC-12: Backup Audit Database])
     end
-
-    Admin --> C1
-    Admin --> C2
-    Admin --> C3
-    Admin --> C4
-    Admin --> C5
-    Admin --> C6
-    Admin --> C7
-    Admin --> C8
-    Admin --> C9
-
-    System --> C10
-    System --> C11
-    System --> C12
-    System --> C13
-    System --> C14
-```
-
----
-
-## 3. End to End Sequence Diagram, Admin Login
-
-```mermaid
-sequenceDiagram
-    actor Admin
-    participant UI as Login Screen (JavaFX)
-    participant Auth as AuthService (Tier 2)
-    participant DB as DatabaseManager Facade (Tier 3)
-    participant Log as AuditLogger (Tier 2)
-
-    Admin->>UI: Enter username and password
-    UI->>Auth: validateLogin(username, password)
-    Auth->>DB: getHashedPassword(username)
-    DB-->>Auth: stored hash
-    Auth->>Auth: compare hash
-    Auth->>Log: recordEvent(login attempt)
-    Log->>DB: insert audit_log row
-    Auth-->>UI: success or failure
-    UI-->>Admin: load Dashboard or show error
-```
-
----
-
-## 4. End to End Sequence Diagram, Scheduled Device Scan
-
-```mermaid
-sequenceDiagram
-    participant Timer as ScheduledExecutorService
-    participant Scan as DeviceScanService (Tier 2)
-    participant DevM as DeviceManager (Tier 2)
-    participant DB as DatabaseManager Facade (Tier 3)
-    participant Alert as AlertManager (Tier 2)
-    participant UI as Dashboard (Tier 1)
-
-    Timer->>Scan: trigger scheduled scan
-    Scan->>Scan: run arp a and parse output
-    Scan->>DevM: compare parsed devices to known list
-    DevM->>DB: query devices table
-    DB-->>DevM: known device list
-    DevM->>DB: insert new device as pending
-    DevM->>Alert: notify new device found
-    Alert->>DB: insert alert row
-    Alert->>UI: push alert notification
-    Scan->>DB: log scan event
-```
-
----
-
-## 5. End to End Sequence Diagram, Approve or Block Device
-
-```mermaid
-sequenceDiagram
-    actor Admin
-    participant UI as Device Table Screen (Tier 1)
-    participant DevM as DeviceManager (Tier 2)
-    participant DB as DatabaseManager Facade (Tier 3)
-    participant Log as AuditLogger (Tier 2)
-
-    Admin->>UI: select device and click Approve or Block
-    UI->>DevM: updateStatus(deviceId, newStatus)
-    DevM->>DB: update devices table
-    DB-->>DevM: confirm write
-    DevM->>Log: recordEvent(status change)
-    Log->>DB: insert audit_log row
-    DevM-->>UI: success
-    UI-->>Admin: status badge updates
-```
-
----
-
-## 6. Use Case Diagram
-
-```mermaid
-flowchart LR
-    Admin((Admin))
-    System((System))
-
-    UC1([Admin Login])
-    UC2([View Connected Devices])
-    UC3([Approve Device])
-    UC4([Block Device])
-    UC5([View Device History])
-    UC6([System Detects Rogue Device])
-    UC7([Alert Notification])
-    UC8([Resolve Alert])
-    UC9([View Audit Log])
-    UC10([Search and Filter Devices])
-    UC11([Export Logs or Report])
-    UC12([Monitor Traffic per Device])
-    UC13([Detect Traffic Spike])
-    UC14([Auto Block on Spike])
 
     Admin --> UC1
-    Admin --> UC2
-    Admin --> UC3
     Admin --> UC4
     Admin --> UC5
-    Admin --> UC8
-    Admin --> UC9
-    Admin --> UC10
     Admin --> UC11
+    Admin --> UC12
 
-    System --> UC6
-    System --> UC7
-    System --> UC12
-    System --> UC13
-    System --> UC14
+    User --> UC7
+    User --> UC7B
+    User --> UC9
+
+    OS --> UC4
+    OS --> UC1
+
+    Sec --> UC8
+
+    UC2 -.->|<<extend>>| UC1
+    UC3 -.->|<<extend>>| UC1
+    UC10 -.->|<<extend>>| UC1
+    UC6 -.->|<<extend>>| UC5
+    UC7B -.->|<<extend>>| UC2
+
+    UC2 -.->|<<include>>| UC8
+    UC10 -.->|<<include>>| UC8
+    UC12 -.->|<<include>>| UC8
+    UC7B -.->|<<include>>| UC8
 ```
 
 ---
 
-## 7. Class Diagram
+## 4. Device Governance State Machine Diagram
 
 ```mermaid
-classDiagram
-    class Admin {
-        +String username
-        +String hashedPassword
-        +login()
+stateDiagram-v2
+    [*] --> Discovered: Asynchronous Subnet Sweep (UC-01)
+    
+    Discovered --> Pending: Device Not in Whitelist
+    Discovered --> Authorized: MAC Matches Authorized Whitelist
+    
+    Pending --> Authorized: Admin Approves (UC-03) or Student Claims (UC-07)
+    Pending --> SoftQuarantine: Recognized Policy Violation or Rogue Endpoint (UC-02)
+    
+    state SoftQuarantine {
+        [*] --> CaptivePortalIntercept
+        CaptivePortalIntercept --> AppealSubmitted: Student Submits Proof (UC-07B)
+        AppealSubmitted --> AutomatedProbe: NetShield Runs Re-Verification Probe
+        
+        AutomatedProbe --> ProofVerified: Offending Port Closed & Traffic Normal
+        AutomatedProbe --> ProofFailed: Port 445 Open / Traffic Spikes Continue
     }
 
-    class AuthService {
-        +validateLogin(username, password)
-        +startSession()
+    ProofVerified --> Authorized: Ban Lifted, SHA-256 Logged
+    ProofFailed --> StrictBlacklist: Fraudulent Appeal Escalation
+
+    state StrictBlacklist {
+        [*] --> Layer2DropAllPackets
+        Layer2DropAllPackets --> DisciplinaryEscalation: Incident Pushed to Proctor Cockpit
     }
 
-    class Device {
-        +String ip
-        +String mac
-        +String hostname
-        +String status
-        +Date lastSeen
-    }
-
-    class DeviceScanService {
-        +runScan()
-        +parseArpOutput()
-    }
-
-    class DeviceManager {
-        +updateStatus(deviceId, status)
-        +getDeviceHistory(deviceId)
-    }
-
-    class Alert {
-        +int id
-        +int deviceId
-        +String type
-        +boolean resolved
-    }
-
-    class AlertManager {
-        +raiseAlert(device)
-        +resolveAlert(alertId, action)
-    }
-
-    class AuditLogger {
-        +recordEvent(actor, action)
-        +getEntries(filter)
-    }
-
-    class TrafficMonitorService {
-        +trackConnection(device)
-        +checkThreshold(device)
-    }
-
-    class DatabaseManagerFacade {
-        +query()
-        +insert()
-        +update()
-    }
-
-    AuthService --> DatabaseManagerFacade
-    DeviceScanService --> DeviceManager
-    DeviceManager --> DatabaseManagerFacade
-    DeviceManager --> Alert
-    AlertManager --> DatabaseManagerFacade
-    AlertManager --> Alert
-    AuditLogger --> DatabaseManagerFacade
-    TrafficMonitorService --> AlertManager
-    Admin --> AuthService
-    Device --> DeviceManager
+    Authorized --> SoftQuarantine: Real-Time Anomaly Flagged (UC-04 / UC-10)
+    Authorized --> [*]: Device Leaves Subnet
 ```
 
 ---
 
-## 8. Entity Relationship Diagram
+## 5. Sequence Diagram: Subnet Device Audit (`UC-01`)
+
+```mermaid
+sequenceDiagram
+    autonumber
+    actor Admin as Network Administrator
+    participant UI as NetShield Cockpit (JavaFX)
+    participant ScanService as SubnetAuditService
+    participant OS as OS Kernel & ARP Cache
+    participant DB as SQLite Registry
+
+    Admin->>UI: Selects "Scan Subnet" & Confirms CIDR (e.g. 192.168.1.0/24)
+    UI->>ScanService: executeSubnetSweep(cidr)
+    activate ScanService
+    ScanService->>OS: Dispatches parallel ICMP/UDP probes across 254 hosts
+    OS-->>ScanService: Populates OS ARP table with responding MACs
+    ScanService->>OS: Reads ARP table (/proc/net/arp or arp -a)
+    OS-->>ScanService: Returns IP & MAC address pairs
+    ScanService->>ScanService: Evaluates Bit-1 of first MAC octet (Randomized vs Physical)
+    ScanService->>DB: Upserts discovered records into 'devices' table
+    ScanService-->>UI: Emits DiscoveredDeviceList to ObservableList
+    deactivate ScanService
+    UI-->>Admin: Renders active device roster; highlights rogue & randomized endpoints
+```
+
+---
+
+## 6. Entity-Relationship (ER) Diagram (SQLite Schema)
 
 ```mermaid
 erDiagram
-    ADMINS {
-        int id PK
-        string username
-        string hashed_password
-    }
+    DEVICES ||--o{ DEVICE_PORTS : has
+    DEVICES ||--o{ AUDIT_LOG : references
+    DEVICES ||--o{ APPEALS : submits
+    ADMINS ||--o{ AUDIT_LOG : executes
+    ADMINS ||--o{ BROADCASTS : transmits
+
     DEVICES {
-        int id PK
-        string ip
-        string mac
+        string mac_address PK
+        string ip_address
         string hostname
+        string vendor_oui
+        boolean is_randomized_mac
         string status
+        string claimed_roll_no
+        datetime first_seen
         datetime last_seen
     }
-    ALERTS {
+
+    DEVICE_PORTS {
         int id PK
-        int device_id FK
-        string type
-        boolean resolved
-        datetime created_at
-    }
-    AUDIT_LOG {
-        int id PK
-        string actor
-        string action
-        datetime timestamp
-    }
-    TRAFFIC_LOG {
-        int id PK
-        int device_id FK
-        int connection_count
-        datetime window_start
+        string mac_address FK
+        int port_number
+        string protocol
+        string service_banner
+        string risk_level
+        datetime audited_at
     }
 
-    DEVICES ||--o{ ALERTS : triggers
-    DEVICES ||--o{ TRAFFIC_LOG : generates
-    ADMINS ||--o{ AUDIT_LOG : performs
+    AUDIT_LOG {
+        int block_id PK
+        string prev_hash
+        string current_hash
+        datetime timestamp
+        string event_type
+        string actor
+        string payload_json
+    }
+
+    APPEALS {
+        int appeal_id PK
+        string mac_address FK
+        string roll_number
+        string student_name
+        string status
+        string violation_reason
+        boolean proof_verified
+        datetime submitted_at
+    }
+
+    ADMINS {
+        int admin_id PK
+        string username
+        string password_hash
+        string role
+    }
+
+    BROADCASTS {
+        int broadcast_id PK
+        string title
+        string message_body
+        string severity
+        datetime dispatched_at
+    }
 ```

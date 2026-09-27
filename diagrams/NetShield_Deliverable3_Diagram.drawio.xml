@@ -1,0 +1,169 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mxfile host="app.diagrams.net" modified="2026-09-28T01:45:00.000Z" agent="Mozilla/5.0" version="24.7.7" type="device">
+  <diagram name="NetShield-Deliverable3-12UC" id="netshield_12_use_cases">
+    <mxGraphModel dx="1600" dy="1100" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="2000" pageHeight="1500" background="#ffffff" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <!-- ================= SYSTEM BOUNDARY ================= -->
+        <mxCell id="boundary" parent="1" style="swimlane;whiteSpace=wrap;html=1;startSize=44;fontStyle=1;fontSize=16;fontColor=#ffffff;horizontal=1;container=1;collapsible=0;strokeWidth=2.4;fillColor=#f8fafc;strokeColor=#1e293b;swimlaneFillColor=#0f172a;rounded=1;arcSize=2;" value="NetShield LAN Sentinel &amp; Governance System Boundary" vertex="1">
+          <mxGeometry x="340" y="50" width="1300" height="1300" as="geometry" />
+        </mxCell>
+
+        <!-- ================= GROUP MEMBERS METADATA CORNER BOX ================= -->
+        <mxCell id="group_box" parent="1" style="rounded=1;whiteSpace=wrap;html=1;strokeWidth=2.2;fillColor=#ffffff;strokeColor=#0284c7;arcSize=6;align=left;spacingLeft=14;verticalAlign=top;spacingTop=10;" value="&lt;b style=&quot;color:#0284c7; font-size:12px;&quot;&gt;FAST National University (NUCES), Islamabad&lt;/b&gt;&lt;br&gt;&lt;b style=&quot;color:#1e293b; font-size:11px;&quot;&gt;CS-3004 Software Design &amp; Architecture (Sec E)&lt;/b&gt;&lt;br&gt;&lt;i style=&quot;color:#475569; font-size:10px;&quot;&gt;Deliverable 3: Final Fully Dressed Use Case Model (12 UCs)&lt;/i&gt;&lt;br&gt;&lt;hr style=&quot;border:0; border-top:1px solid #cbd5e1; margin:6px 0;&quot;&gt;&lt;b style=&quot;color:#0f172a; font-size:11px;&quot;&gt;• Ahmad Ali Shah (Roll No: 25i-0817)&lt;/b&gt;&lt;br&gt;&lt;b style=&quot;color:#0f172a; font-size:11px;&quot;&gt;• Muhammad Osaid Zahid (Roll No: 25i-0576)&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;color:#64748b; font-size:9px;&quot;&gt;Architecture: Agentless LAN Governance &amp; Anomaly Sentinel&lt;/span&gt;" vertex="1">
+          <mxGeometry x="1170" y="1150" width="440" height="175" as="geometry" />
+        </mxCell>
+
+        <!-- ================= USE CASES (LEFT COLUMN: OPERATOR / BASE) ================= -->
+        <!-- UC-01: Scan Network Devices -->
+        <mxCell id="uc_scan" parent="boundary" style="ellipse;whiteSpace=wrap;html=1;strokeWidth=2.2;fontSize=12;fontStyle=1;fontColor=#0f172a;fillColor=#ffffff;strokeColor=#0f172a;" value="UC-01: Scan Network Devices&lt;br&gt;&lt;font style=&quot;font-size: 10px; font-weight: normal;&quot;&gt;(Audit Subnet Endpoints)&lt;/font&gt;" vertex="1">
+          <mxGeometry x="95" y="70" width="290" height="74" as="geometry" />
+        </mxCell>
+
+        <!-- UC-04: Monitor Subnet Traffic -->
+        <mxCell id="uc_monitor" parent="boundary" style="ellipse;whiteSpace=wrap;html=1;strokeWidth=2.2;fontSize=12;fontStyle=1;fontColor=#0f172a;fillColor=#ffffff;strokeColor=#0f172a;" value="UC-04: Monitor Subnet Traffic&lt;br&gt;&lt;font style=&quot;font-size: 10px; font-weight: normal;&quot;&gt;(Continuous Anomaly Sentinel)&lt;/font&gt;" vertex="1">
+          <mxGeometry x="100" y="235" width="280" height="72" as="geometry" />
+        </mxCell>
+
+        <!-- UC-11: Broadcast Subnet Notice -->
+        <mxCell id="uc_broadcast" parent="boundary" style="ellipse;whiteSpace=wrap;html=1;strokeWidth=2.2;fontSize=12;fontStyle=1;fontColor=#0f172a;fillColor=#ffffff;strokeColor=#0f172a;" value="UC-11: Broadcast Subnet Notice&lt;br&gt;&lt;font style=&quot;font-size: 10px; font-weight: normal;&quot;&gt;(In-Band Network Advisory)&lt;/font&gt;" vertex="1">
+          <mxGeometry x="100" y="400" width="280" height="72" as="geometry" />
+        </mxCell>
+
+        <!-- UC-05: Inspect Audit Ledger -->
+        <mxCell id="uc_inspect" parent="boundary" style="ellipse;whiteSpace=wrap;html=1;strokeWidth=2.2;fontSize=12;fontStyle=1;fontColor=#0f172a;fillColor=#ffffff;strokeColor=#0f172a;" value="UC-05: Inspect Audit Ledger&lt;br&gt;&lt;font style=&quot;font-size: 10px; font-weight: normal;&quot;&gt;(Tamper-Evident SHA-256)&lt;/font&gt;" vertex="1">
+          <mxGeometry x="100" y="565" width="280" height="72" as="geometry" />
+        </mxCell>
+
+        <!-- UC-12: Backup Audit Database -->
+        <mxCell id="uc_backup" parent="boundary" style="ellipse;whiteSpace=wrap;html=1;strokeWidth=2.2;fontSize=12;fontStyle=1;fontColor=#0f172a;fillColor=#ffffff;strokeColor=#0f172a;" value="UC-12: Backup Audit Database&lt;br&gt;&lt;font style=&quot;font-size: 10px; font-weight: normal;&quot;&gt;(Cryptographic Snapshot)&lt;/font&gt;" vertex="1">
+          <mxGeometry x="100" y="730" width="280" height="72" as="geometry" />
+        </mxCell>
+
+        <!-- UC-07: Claim Device Identity -->
+        <mxCell id="uc_claim" parent="boundary" style="ellipse;whiteSpace=wrap;html=1;strokeWidth=2.2;fontSize=12;fontStyle=1;fontColor=#0f172a;fillColor=#ffffff;strokeColor=#0f172a;" value="UC-07: Claim Device Identity&lt;br&gt;&lt;font style=&quot;font-size: 10px; font-weight: normal;&quot;&gt;(Student Onboarding Portal)&lt;/font&gt;" vertex="1">
+          <mxGeometry x="95" y="910" width="290" height="74" as="geometry" />
+        </mxCell>
+
+        <!-- UC-09: Diagnose Network Performance -->
+        <mxCell id="uc_diagnose" parent="boundary" style="ellipse;whiteSpace=wrap;html=1;strokeWidth=2.2;fontSize=12;fontStyle=1;fontColor=#0f172a;fillColor=#ffffff;strokeColor=#0f172a;" value="UC-09: Diagnose Network Performance&lt;br&gt;&lt;font style=&quot;font-size: 9.5px; font-weight: normal;&quot;&gt;(Wi-Fi Ping, Jitter &amp;amp; App Attribution)&lt;/font&gt;" vertex="1">
+          <mxGeometry x="90" y="1090" width="300" height="76" as="geometry" />
+        </mxCell>
+
+        <!-- ================= USE CASES (RIGHT COLUMN: EXTENSIONS & SENTINELS) ================= -->
+        <!-- UC-02: Quarantine Rogue Device -->
+        <mxCell id="uc_quarantine" parent="boundary" style="ellipse;whiteSpace=wrap;html=1;strokeWidth=2.2;fontSize=12;fontStyle=1;fontColor=#0f172a;fillColor=#ffffff;strokeColor=#0f172a;" value="UC-02: Quarantine Rogue Device&lt;br&gt;&lt;font style=&quot;font-size: 10px; font-weight: normal;&quot;&gt;(Layer-2 Gateway Isolation)&lt;/font&gt;" vertex="1">
+          <mxGeometry x="660" y="70" width="280" height="72" as="geometry" />
+        </mxCell>
+
+        <!-- UC-03: Authorize Network Device -->
+        <mxCell id="uc_authorize" parent="boundary" style="ellipse;whiteSpace=wrap;html=1;strokeWidth=2.2;fontSize=12;fontStyle=1;fontColor=#0f172a;fillColor=#ffffff;strokeColor=#0f172a;" value="UC-03: Authorize Network Device&lt;br&gt;&lt;font style=&quot;font-size: 10px; font-weight: normal;&quot;&gt;(White-list Registration)&lt;/font&gt;" vertex="1">
+          <mxGeometry x="660" y="210" width="280" height="72" as="geometry" />
+        </mxCell>
+
+        <!-- UC-10: Audit Exposed Ports -->
+        <mxCell id="uc_audit_ports" parent="boundary" style="ellipse;whiteSpace=wrap;html=1;strokeWidth=2.2;fontSize=12;fontStyle=1;fontColor=#0f172a;fillColor=#ffffff;strokeColor=#0f172a;" value="UC-10: Audit Exposed Ports&lt;br&gt;&lt;font style=&quot;font-size: 10px; font-weight: normal;&quot;&gt;(Vulnerability Inspection)&lt;/font&gt;" vertex="1">
+          <mxGeometry x="660" y="350" width="280" height="72" as="geometry" />
+        </mxCell>
+
+        <!-- UC-08: Log Audit Event (Subfunction) -->
+        <mxCell id="uc_log" parent="boundary" style="ellipse;whiteSpace=wrap;html=1;strokeWidth=2.2;fontSize=12;fontStyle=1;fontColor=#334155;fillColor=#f1f5f9;strokeColor=#475569;dashed=1;dashPattern=5 3;" value="UC-08: Log Audit Event&lt;br&gt;&lt;font style=&quot;font-size: 10px; font-weight: normal; font-style: italic;&quot;&gt;&amp;lt;&amp;lt;subfunction&amp;gt;&amp;gt;&lt;/font&gt;" vertex="1">
+          <mxGeometry x="665" y="520" width="270" height="72" as="geometry" />
+        </mxCell>
+
+        <!-- UC-06: Export Compliance Report -->
+        <mxCell id="uc_export" parent="boundary" style="ellipse;whiteSpace=wrap;html=1;strokeWidth=2.2;fontSize=12;fontStyle=1;fontColor=#0f172a;fillColor=#ffffff;strokeColor=#0f172a;" value="UC-06: Export Compliance Report&lt;br&gt;&lt;font style=&quot;font-size: 10px; font-weight: normal;&quot;&gt;(Forensic Audit Summary)&lt;/font&gt;" vertex="1">
+          <mxGeometry x="660" y="690" width="280" height="72" as="geometry" />
+        </mxCell>
+
+        <!-- ================= ACTORS ================= -->
+        <!-- Network Administrator -->
+        <mxCell id="actor_admin" parent="1" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fontStyle=1;fontSize=12;fontColor=#0f172a;strokeWidth=2.4;strokeColor=#0f172a;fillColor=#ffffff;" value="Network Administrator&lt;br&gt;&lt;font style=&quot;font-size: 10px; font-weight: normal; font-style: italic; color: #475569;&quot;&gt;(Primary IT Operator / Proctor)&lt;/font&gt;" vertex="1">
+          <mxGeometry x="130" y="440" width="55" height="110" as="geometry" />
+        </mxCell>
+
+        <!-- User -->
+        <mxCell id="actor_user" parent="1" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fontStyle=1;fontSize=12;fontColor=#0f172a;strokeWidth=2.4;strokeColor=#0f172a;fillColor=#ffffff;" value="User&lt;br&gt;&lt;font style=&quot;font-size: 10px; font-weight: normal; font-style: italic; color: #475569;&quot;&gt;(Student / Lab Device Owner)&lt;/font&gt;" vertex="1">
+          <mxGeometry x="130" y="1030" width="55" height="110" as="geometry" />
+        </mxCell>
+
+        <!-- OS Network System -->
+        <mxCell id="actor_os" parent="1" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fontStyle=1;fontSize=12;fontColor=#0f172a;strokeWidth=2.4;strokeColor=#0f172a;fillColor=#ffffff;" value="OS Network System&lt;br&gt;&lt;font style=&quot;font-size: 10px; font-weight: normal; font-style: italic; color: #475569;&quot;&gt;&amp;lt;&amp;lt;system&amp;gt;&amp;gt;&lt;/font&gt;" vertex="1">
+          <mxGeometry x="1790" y="190" width="55" height="110" as="geometry" />
+        </mxCell>
+
+        <!-- ================= ACTOR ASSOCIATIONS (CLEAN RAYS) ================= -->
+        <mxCell id="edge_admin_uc1" parent="1" style="endArrow=none;html=1;strokeWidth=2.2;strokeColor=#1e293b;exitX=1;exitY=0.333;entryX=0;entryY=0.5;" edge="1" source="actor_admin" target="uc_scan">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge_admin_uc4" parent="1" style="endArrow=none;html=1;strokeWidth=2.2;strokeColor=#1e293b;exitX=1;exitY=0.45;entryX=0;entryY=0.5;" edge="1" source="actor_admin" target="uc_monitor">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge_admin_uc11" parent="1" style="endArrow=none;html=1;strokeWidth=2.2;strokeColor=#1e293b;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" source="actor_admin" target="uc_broadcast">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge_admin_uc5" parent="1" style="endArrow=none;html=1;strokeWidth=2.2;strokeColor=#1e293b;exitX=1;exitY=0.65;entryX=0;entryY=0.5;" edge="1" source="actor_admin" target="uc_inspect">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge_admin_uc12" parent="1" style="endArrow=none;html=1;strokeWidth=2.2;strokeColor=#1e293b;exitX=1;exitY=0.8;entryX=0;entryY=0.5;" edge="1" source="actor_admin" target="uc_backup">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="edge_user_uc7" parent="1" style="endArrow=none;html=1;strokeWidth=2.4;strokeColor=#0284c7;exitX=1;exitY=0.333;entryX=0;entryY=0.5;" edge="1" source="actor_user" target="uc_claim">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge_user_uc9" parent="1" style="endArrow=none;html=1;strokeWidth=2.4;strokeColor=#0284c7;exitX=1;exitY=0.75;entryX=0;entryY=0.5;" edge="1" source="actor_user" target="uc_diagnose">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="edge_os_uc4" parent="1" style="endArrow=none;html=1;strokeWidth=2.2;strokeColor=#334155;exitX=0;exitY=0.5;entryX=1;entryY=0.5;" edge="1" source="actor_os" target="uc_monitor">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- ================= USE CASE RELATIONSHIPS (EXTEND & INCLUDE) ================= -->
+        <!-- UC-02 extends UC-01 -->
+        <mxCell id="rel_extend_uc2_uc1" parent="boundary" style="endArrow=open;dashed=1;html=1;strokeWidth=2;strokeColor=#0f172a;endFill=0;exitX=0;exitY=0.5;entryX=1;entryY=0.5;" edge="1" source="uc_quarantine" target="uc_scan">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="lbl_extend_uc2" parent="boundary" style="text;html=1;align=center;verticalAlign=middle;resizable=0;points=[];labelBackgroundColor=#ffffff;fontSize=9;fontStyle=2;fontColor=#0f172a;" value="&amp;lt;&amp;lt;extend&amp;gt;&amp;gt;&lt;br&gt;[Unrecognized Device]" vertex="1" connectable="0">
+          <mxGeometry x="525" y="90" as="geometry" />
+        </mxCell>
+
+        <!-- UC-03 extends UC-01 -->
+        <mxCell id="rel_extend_uc3_uc1" parent="boundary" style="endArrow=open;dashed=1;html=1;strokeWidth=1.8;strokeColor=#0f172a;endFill=0;exitX=0;exitY=0.3;entryX=1;entryY=0.8;" edge="1" source="uc_authorize" target="uc_scan">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="lbl_extend_uc3" parent="boundary" style="text;html=1;align=center;verticalAlign=middle;resizable=0;points=[];labelBackgroundColor=#ffffff;fontSize=9;fontStyle=2;fontColor=#0f172a;" value="&amp;lt;&amp;lt;extend&amp;gt;&amp;gt;&lt;br&gt;[Device Approved]" vertex="1" connectable="0">
+          <mxGeometry x="525" y="195" as="geometry" />
+        </mxCell>
+
+        <!-- UC-10 extends UC-01 -->
+        <mxCell id="rel_extend_uc10_uc1" parent="boundary" style="endArrow=open;dashed=1;html=1;strokeWidth=1.8;strokeColor=#0f172a;endFill=0;exitX=0;exitY=0.3;entryX=0.9;entryY=1;" edge="1" source="uc_audit_ports" target="uc_scan">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="lbl_extend_uc10" parent="boundary" style="text;html=1;align=center;verticalAlign=middle;resizable=0;points=[];labelBackgroundColor=#ffffff;fontSize=9;fontStyle=2;fontColor=#0f172a;" value="&amp;lt;&amp;lt;extend&amp;gt;&amp;gt;&lt;br&gt;[Deep Port Audit Request]" vertex="1" connectable="0">
+          <mxGeometry x="515" y="295" as="geometry" />
+        </mxCell>
+
+        <!-- UC-10 includes UC-08 -->
+        <mxCell id="rel_include_uc10_uc8" parent="boundary" style="endArrow=open;dashed=1;html=1;strokeWidth=1.8;strokeColor=#475569;endFill=0;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" source="uc_audit_ports" target="uc_log">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="lbl_include_uc10" parent="boundary" style="text;html=1;align=center;verticalAlign=middle;resizable=0;points=[];labelBackgroundColor=#ffffff;fontSize=9;fontStyle=2;fontColor=#475569;" value="&amp;lt;&amp;lt;include&amp;gt;&amp;gt;" vertex="1" connectable="0">
+          <mxGeometry x="800" y="470" as="geometry" />
+        </mxCell>
+
+        <!-- UC-06 extends UC-05 -->
+        <mxCell id="rel_extend_uc6_uc5" parent="boundary" style="endArrow=open;dashed=1;html=1;strokeWidth=1.8;strokeColor=#0f172a;endFill=0;exitX=0;exitY=0.5;entryX=1;entryY=0.8;" edge="1" source="uc_export" target="uc_inspect">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="lbl_extend_uc6" parent="boundary" style="text;html=1;align=center;verticalAlign=middle;resizable=0;points=[];labelBackgroundColor=#ffffff;fontSize=9;fontStyle=2;fontColor=#0f172a;" value="&amp;lt;&amp;lt;extend&amp;gt;&amp;gt;&lt;br&gt;[on export request]" vertex="1" connectable="0">
+          <mxGeometry x="525" y="675" as="geometry" />
+        </mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

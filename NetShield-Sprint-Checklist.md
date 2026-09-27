@@ -1,129 +1,71 @@
-# NetShield Sprint Checklist
+# NetShield Sprint Execution Checklist
 
-**Project:** NetShield, a Network Security and Access Management System
-**Team:** Ahmad Ali Shah (Team Manager, Requirement Analyst, QA Manager), Muhammad Osaid Zahid (Developer, Designer)
-
-This file is a plain checklist of everything needed to finish both Layer 1 and Layer 2, sprint by sprint, with each task assigned to a person. Use it to track progress and to set up the Trello board.
-
----
-
-## What Is Needed Before Starting
-
-* [ ] Java Development Kit installed on both machines
-* [ ] JavaFX SDK installed and linked to the project
-* [ ] Maven or Gradle chosen and set up
-* [ ] SQLite JDBC driver added to the project
-* [ ] Git repository created and both members added as collaborators
-* [ ] A shared drawing tool chosen for diagrams, such as Draw.io or Lucidchart
-* [ ] Trello board created with columns for Backlog, In Progress, Testing, Done
-
-Owner: Osaid sets up the technical environment. Ahmad sets up the Trello board and repository access.
+**Course:** Software Design and Architecture (CS-3004), Section E  
+**Institution:** FAST National University of Computer and Emerging Sciences, Islamabad  
+**Team Members:**
+- **Ahmad Ali Shah** (`25i-0817`) · *Product Owner, Lead Architect, QA Manager*
+- **Muhammad Osaid Zahid** (`25i-0576`) · *Scrum Master, Lead Developer, UI Designer*
 
 ---
 
-## Sprint 0, Setup
+## Pre-Sprint Setup & Infrastructure
 
-**Goal:** environment and design ready so real coding can start.
-
-* [ ] Java and JavaFX project skeleton created, Osaid
-* [ ] Git repo pushed with initial structure, Osaid
-* [ ] SQLite schema designed for devices, admins, alerts, audit_log, Osaid and Ahmad together
-* [ ] Use Case Diagram drawn from all fourteen use cases, Ahmad
-* [ ] Class Diagram drawn showing all three tiers, Ahmad
-* [ ] Wireframes sketched for Login, Dashboard, Device Table, Alerts, Audit Log, Osaid
-* [ ] Deliverable 2 document written, Scope, Objectives, Problem Statement, Ahmad
-* [ ] Both members review and approve all diagrams and wireframes together
+- [x] Java 21 OpenJDK and OpenJFX 21 SDK installed on development workstations
+- [x] SQLite JDBC driver (`org.sqlite.JDBC`) integrated
+- [x] Git repository configured with SSH keys and branching model
+- [x] Official Deliverable 3 Use Case Diagram created with FAST NUCES metadata box
+- [x] Scrum Product Backlog sized and prioritized with 16 PBIs
 
 ---
 
-## Sprint 1, Layer 1, Authentication and Device Detection
+## Sprint 1: Foundation, Discovery & Tamper-Evident Core (19 SP)
 
-**Goal:** admin can log in, system can scan and list every device.
+**Sprint Goal:** Deliver a working desktop application that discovers active subnet hosts, classifies randomized MACs, and writes immutable SHA-256 audit blocks to SQLite.
 
-* [ ] Login screen built in JavaFX, Osaid
-* [ ] Admin class created with hashed password storage, Osaid
-* [ ] Login validation logic written, Osaid
-* [ ] Session handling added, Osaid
-* [ ] ARP scan function implemented using ProcessBuilder, Osaid
-* [ ] Scan output parsed into Device objects, Osaid
-* [ ] Devices saved to SQLite with IP, MAC, hostname, timestamp, Osaid
-* [ ] Scheduled periodic scan set up with ScheduledExecutorService, Osaid
-* [ ] Acceptance criteria written for login and scan, Ahmad
-* [ ] Login flow tested end to end, Ahmad
-* [ ] Scan flow tested end to end, Ahmad
-* [ ] Sprint Review demo prepared, both
+### Tasks:
+- [ ] **PBI-01 (5 SP):** Implement `SubnetAuditService` with virtual threads executing asynchronous ICMP sweeps (*Assigned: Osaid*)
+- [ ] **PBI-01 (QA):** Write JUnit tests verifying subnet sweep parsing of `/proc/net/arp` and Windows `arp -a` (*Assigned: Ahmad*)
+- [ ] **PBI-02 (3 SP):** Build `MacAddressClassifier` evaluating Bit-1 of first octet for Randomized vs. Physical hardware (*Assigned: Osaid*)
+- [ ] **PBI-04 (3 SP):** Implement `DeviceManager` with whitelist persistence and status transitions (*Assigned: Osaid*)
+- [ ] **PBI-13 (5 SP):** Create `CryptographicHashChainKernel` computing SHA-256 hash chaining on all database writes (*Assigned: Osaid*)
+- [ ] **PBI-14 (3 SP):** Build `AuditLedgerView` in JavaFX with tamper verification indicator (*Assigned: Osaid*)
+- [ ] **Sprint Review & QA:** Validate zero UI lag (60 FPS) during active sweep; verify hash chain breaks on manual DB tampering (*Assigned: Ahmad*)
 
 ---
 
-## Sprint 2, Layer 1, Access Control and Alerts
+## Sprint 2: Access Governance, Portal Onboarding & Quarantine Disputes (29 SP)
 
-**Goal:** admin can approve or block devices, alerts appear the moment a new device is found.
+**Sprint Goal:** Implement Layer-2 rogue device quarantine, embedded student onboarding web portal, self-service identity claims, and automated quarantine appeal verification.
 
-* [ ] Approve device logic built, updates database status, Osaid
-* [ ] Block device logic built, updates database status, Osaid
-* [ ] Device list UI shows status badges, Osaid
-* [ ] Rogue device comparison logic built, System checks scan results against known devices, Osaid
-* [ ] Alert generation built, popup or panel on Dashboard, Osaid
-* [ ] Alerts saved to database, Osaid
-* [ ] Resolve Alert flow built, Approve, Block, Ignore, Osaid
-* [ ] Test cases written for approve, block, and alert paths, Ahmad
-* [ ] Full manual test of access control and alerts, Ahmad
-* [ ] Sprint Review demo prepared, both
+### Tasks:
+- [ ] **PBI-03 (8 SP):** Implement Layer-2 rogue quarantine gateway redirect and isolation (*Assigned: Osaid*)
+- [ ] **PBI-05 (5 SP):** Build non-blocking `PortAuditor` using `SocketChannel` inspecting ports 21, 22, 23, 80, 443, 445, 3389 (*Assigned: Osaid*)
+- [ ] **PBI-06 (5 SP):** Deploy embedded Java `HttpServer` serving lightweight student onboarding portal (*Assigned: Osaid*)
+- [ ] **PBI-07 (8 SP):** Implement `AppealVerificationCoordinator` allowing quarantined students to dispute bans (*Assigned: Osaid*)
+- [ ] **PBI-08 (5 SP):** Build automated re-verification probe; implement strict blacklist escalation upon proof failure (*Assigned: Osaid*)
+- [ ] **PBI-15 (3 SP):** Build CSV / PDF compliance export engine (*Assigned: Osaid*)
+- [ ] **Sprint Review & QA:** Execute test dispute: verify port 445 closure restores access; verify active port 445 triggers strict blacklist and logs fraud alert (*Assigned: Ahmad*)
 
 ---
 
-## Sprint 3, Layer 1, Audit Log and Dashboard, MVP Complete
+## Sprint 3: Performance Sentinel, Diagnostics & System Resiliency (31 SP)
 
-**Goal:** every action logged, searchable, and summarized on one dashboard. Layer 1 is fully complete after this sprint.
+**Sprint Goal:** Implement continuous traffic anomaly sentinel, multi-tier Wi-Fi ping/jitter diagnostics with OS process attribution, in-band subnet broadcasting, and encrypted backups.
 
-* [ ] AuditLog class and database table built, Osaid
-* [ ] Every admin action logged, Osaid
-* [ ] Every system event logged, Osaid
-* [ ] Audit Log screen built with search and filter, Osaid
-* [ ] Dashboard overview built, device count, alert count, recent activity, Osaid
-* [ ] CSV export built for device list and audit log, Osaid
-* [ ] Search and filter added to device table, Osaid
-* [ ] Full regression test across all of Layer 1, Ahmad
-* [ ] UI polish pass, both
-* [ ] Layer 1 demo fully rehearsed, both
-* [ ] Sprint Review demo prepared, both
-
-**Checkpoint:** if time runs out after this sprint, the project is still complete and gradeable on its own.
+### Tasks:
+- [ ] **PBI-09 (5 SP):** Implement `LatencyJitterEngine` computing gateway vs. upstream DNS ping, jitter variance, and packet loss (*Assigned: Osaid*)
+- [ ] **PBI-10 (8 SP):** Build `ProcessSocketAttributor` parsing OS socket tables and mapping high bandwidth to PIDs via Java 9+ `ProcessHandle` (*Assigned: Osaid*)
+- [ ] **PBI-11 (8 SP):** Implement background `TrafficSentinel` detecting ARP spoofing and traffic floods (*Assigned: Osaid*)
+- [ ] **PBI-12 (5 SP):** Implement in-band `BroadcastNoticeEngine` pushing alerts via UDP broadcast and Server-Sent Events (*Assigned: Osaid*)
+- [ ] **PBI-16 (5 SP):** Build cryptographic database backup (`.nsbak`) via SQLite `VACUUM INTO` and AES-256-GCM (*Assigned: Osaid*)
+- [ ] **Final End-to-End Regression & Demo:** Full system test rehearsing live lab demo scenario (*Assigned: Ahmad & Osaid*)
 
 ---
 
-## Sprint 4, Layer 2, Traffic Spike Monitor, Stretch Goal
+## Definition of Done (DoD) Sign-Off Criteria
 
-**Goal:** system flags abnormal traffic per device and reuses the existing alert flow. Only start this sprint if Sprint 3 is fully done and tested.
-
-* [ ] Packet or connection count tracked per device IP over a rolling window, Osaid
-* [ ] Threshold based spike detection logic written, Osaid
-* [ ] Spike alerts connected into the existing Alert and Resolve flow, Osaid
-* [ ] Optional auto block on spike built, Osaid
-* [ ] Traffic Monitor page built in JavaFX, Osaid
-* [ ] Spike detection tested with simulated traffic, Ahmad
-* [ ] Full regression test across Layer 1 and Layer 2 together, Ahmad
-* [ ] Final demo rehearsed for both layers, both
-
----
-
-## Final Wrap Up
-
-* [ ] All diagrams finalized and exported, Ahmad
-* [ ] README and documentation finalized, both
-* [ ] Deliverable 1 and Deliverable 2 documents finalized, Ahmad
-* [ ] Final Sprint Retrospective held, both
-* [ ] Repository cleaned up, unused branches removed, Osaid
-* [ ] Final demo script written, Ahmad
-* [ ] Practice run of the full demo, both
-
----
-
-## Definition of Done, Applies to Every Task Above
-
-A task is only checked off when:
-
-* [ ] The code builds and runs without errors
-* [ ] The feature matches the written acceptance criteria
-* [ ] Ahmad has tested it and signed off as QA Manager
-* [ ] The change is committed and pushed to the repository
+1. Code builds with zero compilation errors and warnings under Java 21.
+2. JUnit test coverage $\ge 85\%$ across all sentinel and diagnostic modules.
+3. Every state-altering action writes a verified SHA-256 chained block to SQLite.
+4. Ahmad Ali Shah signs off as QA Manager and Product Owner.
+5. Muhammad Osaid Zahid verifies UI stability and code integration.

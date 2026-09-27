@@ -1,213 +1,170 @@
-# NetShield: A Network Security and Access Management System
+# NetShield: Local Area Network Governance & Anomaly Sentinel
 
-**Company:** SecuraWorks · *Building Trust Through Technology*  
-**Course:** Software Design and Architecture (SDA)
+![Java](https://img.shields.io/badge/Language-Java%2021-ED8B00?style=for-the-badge&logo=openjdk&logoColor=white)
+![JavaFX](https://img.shields.io/badge/GUI-JavaFX%2021-FF4081?style=for-the-badge)
+![SQLite](https://img.shields.io/badge/Storage-SQLite%203%20(JDBC)-003B57?style=for-the-badge&logo=sqlite&logoColor=white)
+![Course](https://img.shields.io/badge/Course-CS--3004%20SDA%20(Sec%20E)-0284c7?style=for-the-badge)
+![Institution](https://img.shields.io/badge/Institution-FAST%20NUCES%20Islamabad-0f172a?style=for-the-badge)
 
-**Team**
+**NetShield** is an agentless, self-hosted desktop application for local area network access management, passive hardware device discovery, rogue endpoint containment, performance diagnostics, and cryptographic audit governance. 
 
-* Ahmad Ali Shah (25I 0817) · Team Manager, Requirement Analyst, QA Manager
-* Muhammad Osaid Zahid (25I 0576) · Developer, Designer
-
----
-
-## 1. What This Project Does
-
-NetShield is a desktop admin system that watches every device on a network, lets an admin approve or block them, detects unknown or rogue devices on its own and raises alerts, and keeps a full audit log of everything that happens. A stretch layer adds traffic spike detection for DDoS style behavior.
-
-**Tech stack**
-
-* Java for core logic
-* JavaFX for the desktop admin UI
-* SQLite via JDBC for local storage
-* ARP network scanning via ProcessBuilder calling system arp a
-
-**Architecture:** three tier
-
-* Presentation = JavaFX UI
-* Business logic = Java service and manager classes
-* Data = SQLite via JDBC
+Engineered specifically for university computer laboratories and private organizational subnets, NetShield eliminates reliance on opaque third-party cloud services or complex router firmware configurations by providing network proctors and system operators with a high-fidelity **JavaFX Cockpit**.
 
 ---
 
-## 2. Deliverables
+## 👥 Scrum Team & Academic Metadata
 
-### Deliverable 1
-
-* [ ] Company name finalized (SecuraWorks)
-* [ ] Company logo designed and exported
-* [ ] Team member list finalized
-
-### Deliverable 2
-
-* [ ] Project title finalized (NetShield)
-* [ ] Scope written
-* [ ] Objectives written
-* [ ] Problem statement and description written
+- **Institution:** FAST National University of Computer and Emerging Sciences, Islamabad Campus
+- **Department:** Department of Computer Science
+- **Course:** Software Design and Architecture (CS-3004), Section E
+- **Deliverable:** Deliverable 3 — Complete Use Case Model & Agile Scrum Backlog
+- **Team Members:**
+  - **Ahmad Ali Shah** (`25i-0817`) · *Product Owner, Lead Architect & QA Manager*
+  - **Muhammad Osaid Zahid** (`25i-0576`) · *Scrum Master, Lead Developer & UI Designer*
 
 ---
 
-## 3. Actors and Use Cases
+## 🚀 Key Engineering Highlights
 
-**Actors:** Admin, System
-
-1. Admin Login
-2. View Connected Devices
-3. Approve Device
-4. Block Device
-5. View Device History and Logs
-6. System Detects Rogue Device and Alerts Admin
-7. Alert Notification
-8. Resolve Alert
-9. View Audit Log
-10. Search and Filter Devices
-11. Export Logs or Report
-12. Monitor Traffic per Device (stretch)
-13. Detect Traffic Spike (stretch)
-14. Auto Throttle or Block on Spike (stretch)
+1. **Continuous Agentless Discovery (`UC-01`):** Discovers all active subnet hosts in $<5$ seconds via asynchronous parallel ICMP/UDP echo sweeps and local Layer-2 OS ARP cache harvesting without requiring client agents.
+2. **Hardware Identity Resolution & MAC Classification:** Evaluates Bit-1 of the first MAC octet (`(octet[0] & 0x02) != 0`) to classify endpoints into **Physical Factory Hardware** vs. **Locally Administered / Randomized Addresses**.
+3. **Active Rogue Quarantine & Evidence-Based Dispute Verification (`UC-02`, `UC-07B`):** Isolates rogue nodes at Layer-2. Quarantined students accessing the network are intercepted by an embedded captive portal where they can dispute the ban. **If remediation proof fails (e.g. illegal open SMB share on port 445 is still active), the appeal is immediately rejected, escalated to strict Layer-2 blacklist, and flagged as fraudulent.**
+4. **Multi-Tier Latency Diagnostics with Process Attribution (`UC-09`):** Measures Wi-Fi ping, statistical jitter ($\sigma$), and packet loss. Dissects whether lag stems from local Wi-Fi, upstream ISP buffer bloat, or specific local processes hogging sockets (via Java 9+ `ProcessHandle` and OS socket tables).
+5. **Deep Exposed Port Auditing (`UC-10`):** Rapid, non-blocking socket sweeps (ports 21, 22, 23, 80, 443, 445, 3389) detecting dangerous cleartext services and unauthenticated network shares.
+6. **In-Band Subnet Broadcasting (`UC-11`):** Dispatches instant exam advisories, quarantine notices, and maintenance alerts across the subnet via UDP broadcast (`255.255.255.255:45454`) and embedded Server-Sent Events (SSE).
+7. **Tamper-Evident SHA-256 Audit Ledger & Encrypted Backups (`UC-05`, `UC-08`, `UC-12`):** Implements cryptographic hash chaining:
+   $$\text{Hash}_n = \text{SHA256}(\text{BlockID}_n \parallel \text{Timestamp}_n \parallel \text{EventType}_n \parallel \text{Actor}_n \parallel \text{Payload}_n \parallel \text{Hash}_{n-1})$$
+   Supports point-in-time encrypted snapshots (`.nsbak`) via SQLite `VACUUM INTO` and AES-256-GCM.
 
 ---
 
-## 4. Sprint Plan
+## 🏛️ System Architecture
 
-Each sprint runs one week. Every sprint ends with a short demo (Sprint Review) and a quick retrospective on what to improve.
+NetShield is structured according to **Clean Layered Architecture (Domain-Driven Design)**:
 
-### Sprint 0: Setup (2 to 3 days)
+```mermaid
+flowchart TB
+    subgraph Presentation[Presentation Layer (JavaFX Cockpit)]
+        UI_Dash[Admin Dashboard Cockpit]
+        UI_Dev[Device Inspector & Port Modal]
+        UI_Diag[Diagnostic LineChart & Heatmap]
+        UI_Audit[Tamper-Evident Ledger View]
+        UI_Portal[Student Captive Onboarding Portal]
+    end
 
-**Goal:** environment and design ready so real coding can start.
+    subgraph Controllers[Application & Orchestration Layer]
+        C_Gov[Device Governance Controller]
+        C_Diag[Performance Diagnostic Service]
+        C_Audit[Audit Ledger Orchestrator]
+        C_Appeal[Quarantine Appeal Verification Coordinator]
+    end
 
-How it is done:
+    subgraph Domain[Domain & Sentinel Engine]
+        E_Scan[ArpScanEngine & virtual threads]
+        E_Class[MacAddressClassifier - Bit-1 OUI]
+        E_Port[PortAuditor - Non-blocking SocketChannels]
+        E_Jitter[LatencyJitterEngine - Variance Calculator]
+        E_Socket[ProcessSocketAttributor - ProcessHandle API]
+        E_Hash[CryptographicHashChainKernel - SHA-256]
+    end
 
-* Osaid creates the Java and JavaFX project skeleton and sets up the Git repo
-* Osaid and Ahmad together design the SQLite schema for devices, admins, alerts, and audit log tables
-* Ahmad draws the Use Case Diagram and Class Diagram from the fourteen use cases above
-* Osaid sketches wireframes for Login, Dashboard, Device Table, Alerts, and Audit Log screens
-* Ahmad writes the Deliverable 2 document
+    subgraph Infrastructure[Infrastructure & Persistence Layer]
+        I_SQL[(SQLite Database via JDBC WAL Mode)]
+        I_OS[ProcessBuilder OS Bridge - arp, ss, netstat]
+        I_HTTP[Embedded Java HttpServer - Portal & SSE]
+        I_UDP[UdpDatagramSocket Broadcast Engine]
+        I_Crypt[AesGcmCipherEngine - PBKDF2]
+    end
 
-Checklist:
-
-* [ ] Repo created and builds successfully
-* [ ] Database schema created
-* [ ] Use Case Diagram approved
-* [ ] Class Diagram approved
-* [ ] Wireframes approved by both team members
-* [ ] Deliverable 2 document drafted
-
----
-
-### Sprint 1: Auth and Device Detection
-
-**Sprint Goal:** an admin can log in, and the system can scan and list every device on the network.
-
-How it is done:
-
-* Osaid builds the Login screen in JavaFX
-* Osaid creates the Admin class with hashed password storage
-* Osaid writes login validation logic and basic session handling
-* Osaid implements the ARP scan function and parses the results
-* Osaid builds the Device object model and saves it to SQLite
-* Osaid sets up a scheduled periodic scan using ScheduledExecutorService
-* Ahmad writes acceptance criteria and tests the login and scan flow
-
-Checklist:
-
-* [ ] Login screen built
-* [ ] Password hashing implemented
-* [ ] Login validation working
-* [ ] ARP scan working and parsing results
-* [ ] Devices saved to database with IP, MAC, hostname, timestamp
-* [ ] Periodic scan scheduled
-* [ ] QA sign off on login and scan flow
+    Presentation --> Controllers
+    Controllers --> Domain
+    Domain --> Infrastructure
+```
 
 ---
 
-### Sprint 2: Access Control and Alerts
+## 📊 Complete Use Case Model (12 Primary UCs + UC-07B Appeal Lifecycle)
 
-**Sprint Goal:** admin can approve or block devices, and gets alerted the moment a new device appears.
+![NetShield Deliverable 3 UML Use Case Diagram](diagrams/NetShield_Deliverable3_Use_Case_Diagram.png)
 
-How it is done:
+### Use Case Summary Table
 
-* Osaid implements Approve and Block logic that updates device status in the database
-* Osaid builds the device list UI with status badges for approved, blocked, and pending
-* Osaid compares each scan result against known devices to catch new or rogue ones
-* Osaid builds alert generation with a popup or panel on the Dashboard
-* Osaid builds the Resolve Alert flow so an alert can be approved, blocked, or ignored
-* Ahmad tests every approve, block, and alert path and writes test cases
-
-Checklist:
-
-* [ ] Approve device working
-* [ ] Block device working
-* [ ] Status badges shown correctly in device table
-* [ ] Rogue device detection working
-* [ ] Alert popup or panel working
-* [ ] Resolve Alert flow working end to end
-* [ ] QA sign off on access control and alerts
-
----
-
-### Sprint 3: Audit Log and Dashboard
-
-**Sprint Goal:** every action is logged, searchable, and summarized on one dashboard. This sprint completes the main target (Layer 1).
-
-How it is done:
-
-* Osaid builds the AuditLog class and database table, and logs every admin action and system event
-* Osaid builds the Audit Log screen with search and filter
-* Osaid builds the Dashboard overview showing device count, active alerts, and recent activity
-* Osaid adds CSV export for logs and device lists
-* Osaid adds search and filter to the device table
-* Ahmad runs full regression testing across all of Layer 1 and helps polish the UI
-
-Checklist:
-
-* [ ] Every admin action logged
-* [ ] Every system event logged
-* [ ] Audit Log search and filter working
-* [ ] Dashboard overview complete
-* [ ] CSV export working
-* [ ] Device table search and filter working
-* [ ] Full regression pass completed
-* [ ] Layer 1 demo ready
+| ID | Use Case Name | Primary Actor | Flow Nature | Key Purpose & Business Benefit |
+| :---: | :--- | :--- | :---: | :--- |
+| **UC-01** | **Scan Network Devices** | Network Administrator | Base EBP | Asynchronous sweep of subnet; harvests Layer-2 ARP cache and classifies MAC addresses. |
+| **UC-02** | **Quarantine Rogue Device** | Network Administrator | Extends `UC-01` | Isolates unrecognized or malicious endpoints at Layer-2 via gateway redirect. |
+| **UC-03** | **Authorize Network Device** | Network Administrator | Extends `UC-01` | Registers verified student or faculty devices into the permanent trusted whitelist. |
+| **UC-04** | **Monitor Subnet Traffic** | Administrator & OS System | Base Sentinel | Background telemetry tracking packet velocity, volume anomalies, and ARP spoofing churn. |
+| **UC-05** | **Inspect Audit Ledger** | Network Administrator | Base Auditor | Cryptographically validates SHA-256 hash chains across historic security blocks. |
+| **UC-06** | **Export Compliance Report** | Network Administrator | Extends `UC-05` | Generates signed CSV/PDF audit evidence reports for departmental compliance. |
+| **UC-07** | **Claim Device Identity** | User (Student / Lab Member)| Primary User | Self-service web portal allowing students to bind their Roll Number and device nickname. |
+| **UC-07B**| **Appeal Device Quarantine** | User (Quarantined Student) | Extends `UC-02` | **Allows banned users to dispute quarantine and submit remediation proof. If proof fails, triggers strict blacklist and proctor fraud escalation.** |
+| **UC-08** | **Log Audit Event** | Security Kernel | `<<include>>` | Reusable subfunction appending tamper-evident SHA-256 chained blocks to SQLite. |
+| **UC-09** | **Diagnose Network Performance**| User & Administrator | Primary Goal | Measures Wi-Fi ping, jitter, and packet loss while isolating culprit application processes. |
+| **UC-10** | **Audit Exposed Ports** | Network Administrator | Extends `UC-01` | Probes suspicious hosts for unencrypted Telnet 23, FTP 21, SMB 445, or plaintext HTTP. |
+| **UC-11** | **Broadcast Subnet Notice** | Network Administrator | Base Admin | Pushes urgent broadcast advisories (e.g. exam start, maintenance) via UDP + Web SSE. |
+| **UC-12** | **Backup Audit Database** | Network Administrator | Base Admin | Creates encrypted point-in-time SQLite snapshots (`.nsbak`) via `VACUUM INTO` and AES-256. |
 
 ---
 
-### Sprint 4: Traffic Spike Monitor (stretch, only if time remains)
+## 🔄 Sequence: Quarantine Dispute & Evidence Verification (`UC-07B`)
 
-**Sprint Goal:** the system flags abnormal traffic per device and reuses the existing alert flow.
+```mermaid
+sequenceDiagram
+    autonumber
+    actor Student as Quarantined Student (25i-0817)
+    participant Portal as NetShield Captive Portal (Java HTTP)
+    participant Engine as NetShield Sentinel Engine
+    participant OS as OS Sockets / Port Auditor
+    participant Ledger as SHA-256 Audit Ledger (UC-08)
+    actor Proctor as IT Proctor Dashboard
 
-How it is done:
-
-* Osaid tracks packet or connection count per IP over a rolling time window
-* Osaid implements threshold based spike detection
-* Osaid connects spike alerts into the existing Alert and Resolve flow
-* Osaid optionally adds auto block on spike
-* Ahmad tests spike detection using simulated traffic
-
-Checklist:
-
-* [ ] Traffic count tracked per device
-* [ ] Spike threshold logic working
-* [ ] Spike alerts reuse existing alert flow
-* [ ] Auto block on spike working (optional)
-* [ ] QA sign off on traffic monitor
+    Student->>Portal: Intercepted by Captive Portal (Status: QUARANTINED)
+    Student->>Portal: Submits Remediation Appeal (Roll No 25i-0817, Affirmation: Share Closed)
+    Portal->>Engine: Dispatches Appeal Verification Request
+    Engine->>OS: Runs automated non-blocking probe against Student IP:445
+    
+    alt PROOF SUCCEEDS (Port 445 Closed & Traffic Normal)
+        OS-->>Engine: Socket Connection Refused (Service Closed)
+        Engine->>Engine: Transition State: QUARANTINED -> AUTHORIZED
+        Engine->>Ledger: <<include>> UC-08: Log Audit Event (APPEAL_APPROVED)
+        Engine-->>Portal: Render Access Restored
+        Portal-->>Student: Full Network Access Granted
+    else PROOF FAILS (Illegal Share Still Active / Malicious Sockets Open)
+        OS-->>Engine: Socket Connection Established (Port 445 STILL OPEN)
+        Engine->>Engine: Escalate State: SOFT_QUARANTINE -> STRICT_BLACKLIST
+        Engine->>Ledger: <<include>> UC-08: Log Audit Event (FRAUDULENT_APPEAL_REJECTED)
+        Engine->>Proctor: Trigger High-Priority Academic Integrity Violation Banner
+        Engine-->>Portal: Render Appeal Rejected
+        Portal-->>Student: Banned for 60 Mins; Incident Dispatched to Proctor
+    end
+```
 
 ---
 
-## 5. Why This Project Stands Out
+## 📁 Repository Structure
 
-* Real Scrum structure, not just a task list. Every sprint has a clear Sprint Goal, a Sprint Backlog, and a Definition of Done
-* MVP first. Layer 1 alone is a complete, demoable product by the end of Sprint 3
-* Layer 2 is genuine bonus value, not something the grade depends on
-* Small two person team fully covers development, design, requirements, and QA with no gaps
-* Strong pitch line for the final demo: "not just who is on the network, but what they are doing on it"
+```
+.
+├── README.md                                    # Master project documentation
+├── Project-Backlog.md                           # Formal Agile / Scrum Product Backlog (SDA syllabus)
+├── NetShield-Diagrams.md                        # Complete suite of native GitHub Mermaid diagrams
+├── NetShield-UML-and-Features.md                # In-depth architectural & software engineering guide
+├── NetShield-Sprint-Checklist.md                # Sprint-by-sprint team execution checklist
+├── diagrams/
+│   ├── NetShield_Deliverable3_Use_Case_Diagram.png   # 260 DPI pristine use case diagram
+│   └── NetShield_Deliverable3_Diagram.drawio.xml    # Diagrams.net (draw.io) source modeling file
+└── specifications/
+    ├── NetShield_Deliverable3_Complete_12_UseCases.md # Master 12 use cases (two-column slide format)
+    └── Individual_Use_Cases/                        # Individual markdown files for all use cases (UC-01 to UC-12 + UC-07B)
+```
 
 ---
 
-## 6. Definition of Done (applies to every sprint)
+## 🛠️ Technology Stack & Requirements
 
-A task is only marked done when:
-
-* [ ] The code builds and runs without errors
-* [ ] The feature matches the acceptance criteria written by Ahmad
-* [ ] Ahmad has tested it and signed off
-* [ ] The change is committed and pushed to this repo
+- **JDK Version:** OpenJDK 21 (LTS) or OpenJDK 17
+- **GUI Framework:** OpenJFX 21
+- **Database Engine:** SQLite 3 via `org.sqlite.JDBC` (WAL mode enabled)
+- **Networking:** Standard `java.net`, `java.nio.channels.SocketChannel`, `com.sun.net.httpserver.HttpServer`
+- **Cryptography:** `java.security.MessageDigest` (SHA-256), `javax.crypto.Cipher` (AES-256-GCM)
