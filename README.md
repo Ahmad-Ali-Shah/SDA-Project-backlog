@@ -147,6 +147,7 @@ sequenceDiagram
 ```
 .
 ├── README.md                                    # Master project documentation
+├── NetShield-Unified-Flows-and-What-If-Scenarios.md # Complete operational flows with all "What-If" exception branches
 ├── NetShield-Master-Feature-Catalog.md          # Complete 122-feature encyclopedia mapped to 12 Use Cases
 ├── Project-Backlog.md                           # Formal Agile / Scrum Product Backlog (SDA syllabus)
 ├── NetShield-Diagrams.md                        # Complete suite of native GitHub Mermaid diagrams
