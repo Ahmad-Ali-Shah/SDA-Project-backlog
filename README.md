@@ -147,6 +147,7 @@ sequenceDiagram
 ```
 .
 ├── README.md                                    # Master project documentation
+├── NetShield-Master-Feature-Catalog.md          # Complete 122-feature encyclopedia mapped to 12 Use Cases
 ├── Project-Backlog.md                           # Formal Agile / Scrum Product Backlog (SDA syllabus)
 ├── NetShield-Diagrams.md                        # Complete suite of native GitHub Mermaid diagrams
 ├── NetShield-UML-and-Features.md                # In-depth architectural & software engineering guide
