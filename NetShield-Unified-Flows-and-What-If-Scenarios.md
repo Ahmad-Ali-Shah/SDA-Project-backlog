@@ -85,30 +85,40 @@ This document unifies the **complete end-to-end operational flow** of NetShield.
 
 ---
 
-## ✅ Flow 3: UC-03 — Authorize Network Device
+## 🔍 Flow 3: UC-03 — Profile and Authorize Device
 
 ### 🟢 Base Flow (Happy Path)
-1. Administrator inspects a discovered machine in the `PENDING` list (e.g., a newly installed lab PC).
-2. Administrator verifies the device hardware and clicks **"Authorize Device"**.
-3. Administrator assigns a custom nickname (e.g., `Lab2-PC-14`) and seat tag (`Row 2, Desk 4`).
-4. NetShield updates the device status in SQLite to `AUTHORIZED`.
-5. The device is immediately granted full, unrestricted network access.
-6. NetShield invokes `UC-08: Log Audit Event` to log `DEVICE_AUTHORIZED` with the admin's username.
+1. Administrator inspects a discovered machine in the `PENDING` list (e.g., a newly connected laptop or lab PC).
+2. Administrator notices a cryptic hostname (e.g., `ESP_4920` or `Unknown-01`) and clicks **"Inspect Device Profile"**.
+3. NetShield opens the **Device Profile Inspector Modal**, displaying complete hardware intelligence: MAC address, OUI vendor resolution (e.g., *Espressif Systems*), IP lease, first/last seen timestamps, randomized address status, and preview of open ports.
+4. Administrator verifies physical authenticity, replaces the cryptic name with a friendly alias (e.g., `Lab2-Sensor-01` or `Student-Ahmad-Laptop`), and assigns a physical seat tag (`Row 2, Desk 4`).
+5. Administrator clicks **"Authorize Device"**.
+6. NetShield updates the device state in the SQLite registry to `AUTHORIZED` and assigns it to the permanent whitelist.
+7. The device is granted full, unrestricted network access.
+8. NetShield invokes `UC-08: Log Audit Event` to commit a signed `DEVICE_AUTHORIZED` record with the admin's username and device fingerprint.
 
 ---
 
 ### ❓ The "What-If" Sub-Cases & Exception Branches
 
-* **What If 3.1: An administrator wants to authorize an entire 40-seat lab before classes begin?**
-  * *System Detection:* Admin clicks "Import Whitelist from CSV".
-  * *NetShield Resolution:* NetShield parses the CSV containing MAC addresses and Seat IDs, batch-inserts them into SQLite, and automatically authorizes the machines the moment they power on.
+* **What If 3.1: A device advertises a cryptic or blank hostname (e.g. `ESP_4920` or `android-unspecified`)?**
+  * *System Detection:* NetShield identifies uninformative hostnames during subnet discovery.
+  * *NetShield Resolution:* NetShield's Smart Recognition Engine cross-references the MAC OUI against the IEEE vendor registry and queries mDNS/SSDP broadcast signatures, automatically classifying the device category (e.g., "Smart IoT Microcontroller / Espressif") and suggesting a meaningful label for the admin.
 
-* **What If 3.2: A visiting guest speaker or external examiner needs network access for only 2 hours?**
+* **What If 3.2: Administrator wants to inspect all technical details before granting network trust?**
+  * *System Detection:* Administrator double-clicks the pending host entry.
+  * *NetShield Resolution:* NetShield renders a comprehensive Inspection Modal showing MAC, IP, vendor, randomized MAC status, round-trip latency, passive port telemetry, and historic appearance logs before prompting for authorization.
+
+* **What If 3.3: An administrator wants to authorize an entire 40-seat lab before classes begin?**
+  * *System Detection:* Admin clicks "Import Whitelist from CSV".
+  * *NetShield Resolution:* NetShield parses the CSV containing MAC addresses, Student Roll Numbers, and Seat IDs, batch-inserts them into SQLite, and automatically authorizes the machines the moment they power on.
+
+* **What If 3.4: A visiting guest speaker or external examiner needs network access for only 2 hours?**
   * *System Detection:* Admin selects "Issue Temporary Authorization Pass" and sets expiry to 120 minutes.
   * *NetShield Resolution:* NetShield authorizes the device and starts a background timer. When the timer expires, NetShield automatically revokes authorization and returns the device to the pending list.
 
-* **What If 3.3: An authorized device begins exhibiting abnormal traffic behavior weeks later?**
-  * *System Detection:* `UC-04: Monitor Subnet Traffic` flags a traffic flood or malicious port.
+* **What If 3.5: An authorized device begins exhibiting abnormal traffic behavior weeks later?**
+  * *System Detection:* `UC-04: Monitor Subnet Traffic` flags a traffic flood, ARP collision, or malicious port.
   * *NetShield Resolution:* NetShield allows the administrator to click "Revoke Authorization", instantly dropping the device into `QUARANTINED` status and logging the revocation.
 
 ---
@@ -326,26 +336,38 @@ This document unifies the **complete end-to-end operational flow** of NetShield.
 
 ---
 
-## 💾 Flow 12: UC-12 — Backup Audit Database
+## 🌐 Flow 12: UC-12 — Diagnose Internet Uplink & Gateway Health
 
 ### 🟢 Base Flow (Happy Path)
-1. Administrator clicks **"Backup Database"** and inputs their master passphrase.
-2. NetShield triggers SQLite's non-locking `VACUUM INTO` command, creating a clean binary clone.
-3. NetShield derives an AES-256 key using PBKDF2 (100,000 iterations) and encrypts the clone with AES-256-GCM.
-4. The encrypted `.nsbak` archive is saved with an ISO timestamp.
-5. NetShield appends a `DATABASE_BACKUP_COMPLETED` record to the audit ledger.
+1. User or Administrator clicks **"Diagnose Internet Uplink"** (or diagnostic is automatically triggered when latency spikes or connection drops).
+2. NetShield initializes its concurrent 4-hop diagnostic probe sequence:
+   * **Hop 1 (Local NIC):** Validates the local loopback (`127.0.0.1`) and active network interface binding.
+   * **Hop 2 (Default Gateway):** Sends an ICMP echo and Layer-2 ARP probe to the default gateway router (e.g., `192.168.1.1`).
+   * **Hop 3 (Public DNS Resolver):** Performs an unauthenticated UDP port 53 query to primary DNS servers (`8.8.8.8` and `1.1.1.1`).
+   * **Hop 4 (Global WAN Uplink):** Dispatches a non-blocking HTTP HEAD request to a high-availability global endpoint (`http://connectivitycheck.gstatic.com/generate_204` and `https://1.1.1.1:443`).
+3. NetShield analyzes responses across all 4 hops concurrently within 1.5 seconds.
+4. NetShield renders a visual **4-Node Hop Ladder Cockpit** with green status badges, per-hop latency readouts, and a plain-English diagnosis: *"All 4 Hops Healthy — Local NIC, Gateway, DNS, and Global WAN are fully operational."*
+5. NetShield invokes `UC-08: Log Audit Event` to record the diagnostic telemetry in the audit ledger.
 
 ---
 
 ### ❓ The "What-If" Sub-Cases & Exception Branches
 
-* **What If 12.1: The monitoring host computer experiences a sudden power surge or hard drive corruption?**
-  * *System Detection:* Host crashes and SQLite database file becomes unreadable.
-  * *NetShield Resolution:* The administrator launches NetShield on a replacement laptop, selects "Restore from Backup", selects the `.nsbak` file, enters the master passphrase, and restores all student whitelists and historical SHA-256 audit blocks in under 3 seconds.
+* **What If 12.1: The user sees 'Wi-Fi Connected, No Internet' because an institutional captive portal requires login?**
+  * *System Detection:* Hops 1, 2, and 3 pass, but Hop 4 (HTTP HEAD) receives an HTTP 302/307 Redirect response pointing to a campus authentication gateway (e.g., `https://portal.nu.edu.pk/login`).
+  * *NetShield Resolution:* NetShield identifies the exact captive portal state, marks Hop 4 as "Captive Interception (Yellow)", and presents a one-click button: *"Institutional Login Required — Click to open browser sign-in page"*.
 
-* **What If 12.2: An unauthorized user steals the `.nsbak` file on a USB flash drive and attempts to decrypt it?**
-  * *System Detection:* Without the PBKDF2 administrative passphrase, the AES-256-GCM cipher cannot be decrypted.
-  * *NetShield Resolution:* The attacker sees only high-entropy random ciphertext. If they attempt to tamper with a single byte, the GCM authentication tag verification fails and halts execution.
+* **What If 12.2: The local Wi-Fi router / default gateway crashes or drops connections under heavy exam load?**
+  * *System Detection:* Hop 1 passes, but Hop 2 (Gateway `192.168.1.1`) fails with 100% packet loss and timeout.
+  * *NetShield Resolution:* NetShield highlights Hop 2 in bright red and diagnoses: *"Local Gateway Unreachable — Your Wi-Fi router is unresponsive or has dropped your IP lease. Advise restarting access point or re-authenticating Wi-Fi."*
+
+* **What If 12.3: Upstream DNS fails while direct IP internet routing remains operational?**
+  * *System Detection:* Hops 1 and 2 pass; Hop 4 direct IP ping (`1.1.1.1`) passes; but Hop 3 DNS hostname resolution times out or returns `SERVFAIL`.
+  * *NetShield Resolution:* NetShield highlights Hop 3 in red and diagnoses: *"DNS Server Failure — Internet uplink is physically alive, but configured DNS is offline. Suggest switching local adapter DNS to Cloudflare (1.1.1.1) or Google (8.8.8.8)."*
+
+* **What If 12.4: The ISP's external fiber cable is cut or upstream provider has a blackout?**
+  * *System Detection:* Hops 1 and 2 (Local Gateway) pass with sub-2ms ping, but Hops 3 and 4 fail with `Network Unreachable` / timeouts.
+  * *NetShield Resolution:* NetShield confirms the local LAN and router are 100% healthy, isolates the root cause to external WAN, and displays: *"External ISP Uplink Outage — Local Wi-Fi is functional, but upstream ISP provider connection is disconnected."*
 
 ---
 
@@ -355,7 +377,7 @@ This document unifies the **complete end-to-end operational flow** of NetShield.
 | :--- | :--- | :--- |
 | **UC-01 (Scan)** | Subnet Hardware Discovery | Firewalled ICMP hosts, randomized MAC evasion ($b_1$ bit), DHCP IP roaming, network adapter switching. |
 | **UC-02 (Quarantine)** | L2 Isolation & Access Control | Disconnect-reconnect evasion, internal intranet access attempts, batch quarantine, gateway protection. |
-| **UC-03 (Authorize)** | Whitelist Management | 40-seat batch CSV import, temporary guest passes (timers), post-compromise trust revocation. |
+| **UC-03 (Profile & Authorize)** | Smart Profiling & Whitelisting | Cryptic name auto-resolution (`ESP_xxxx`), deep profile modal inspection, 40-seat batch CSV import, temporary guest passes. |
 | **UC-04 (Sentinel)** | Passive Anomaly Watchdog | ARP cache poisoning (MitM), rogue routers/hotspots (TTL decrement), DoS floods, gateway crashes. |
 | **UC-05 (Audit)** | Cryptographic Forensics | Database byte tampering detection, standalone external auditor verification, 100K event pagination. |
 | **UC-06 (Export)** | Regulatory Compliance | FAST NUCES university formal PDF generation, SHA-256 paper watermarking, PII privacy masking. |
@@ -365,4 +387,4 @@ This document unifies the **complete end-to-end operational flow** of NetShield.
 | **UC-09 (Diagnose)** | Telemetry & Process Attribution| Wi-Fi vs. ISP buffer bloat differentiation, Steam/Torrent bandwidth hog PID isolation, total link loss. |
 | **UC-10 (Port Audit)** | Vulnerability Probing | Cleartext Telnet 23 sniffing risks, open SMB 445 code sharing during exams, service banner grabbing. |
 | **UC-11 (Broadcast)** | In-Band LAN Messaging | Wi-Fi client isolation bypass (UDP + SSE fallback), targeted single-student private notices. |
-| **UC-12 (Backup)** | Disaster Recovery | Hard drive failure restoration, AES-256-GCM brute-force protection, automated storage pruning. |
+| **UC-12 (Diagnose Uplink)** | Internet & Gateway Health Trace| 4-hop isolation (NIC $\rightarrow$ Gateway $\rightarrow$ DNS $\rightarrow$ WAN), captive portal redirect detection, ISP fiber blackout, DNS server failure. |

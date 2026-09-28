@@ -64,24 +64,28 @@ This document serves as the comprehensive, granular encyclopedia of all **100+ f
 
 ---
 
-## ✅ 3. UC-03: Authorize Network Device (Identity & Whitelist Management)
+## 🔍 3. UC-03: Profile and Authorize Device (Smart Recognition & Whitelist Management)
 
-* **Permanent Whitelist Registration:** Transitions a device from `PENDING` to `AUTHORIZED`, storing its MAC, OUI vendor, and authorization date in the permanent SQLite database.
-  * **Linked Use Case:** `UC-03: Authorize Network Device`
+* **Cryptic Hostname Auto-Resolution:** Automatically decodes ambiguous network hostnames (such as `ESP_4920`, `Unknown-01`, or `android-generic`) by cross-referencing MAC Organizationally Unique Identifiers (OUIs) and mDNS/SSDP broadcast queries into recognizable device classifications.
+  * **Linked Use Case:** `UC-03: Profile and Authorize Device`
+* **Deep Device Profile Inspection Modal:** Opens a rich UI inspection modal allowing administrators to examine complete endpoint telemetry—including IP address, physical MAC address, NIC manufacturer, randomized MAC status, active port scan results, and first/last seen timestamps—prior to authorization.
+  * **Linked Use Case:** `UC-03: Profile and Authorize Device`
+* **Permanent Whitelist Registration:** Transitions a verified device from `PENDING` to `AUTHORIZED`, storing its MAC, OUI vendor, and authorization timestamp in the permanent SQLite database.
+  * **Linked Use Case:** `UC-03: Profile and Authorize Device`
 * **Custom Device Nicknaming:** Enables administrators to replace cryptic hardware addresses with human-readable names like "Lab-1-Instructor-PC" or "Lab-Printer-HP".
-  * **Linked Use Case:** `UC-03: Authorize Network Device`
+  * **Linked Use Case:** `UC-03: Profile and Authorize Device`
 * **Physical Lab Seat Tagging:** Binds a discovered device to a physical room and desk location (e.g., "CS Lab 2, Row 3, Seat 12") for rapid physical asset tracking.
-  * **Linked Use Case:** `UC-03: Authorize Network Device`
+  * **Linked Use Case:** `UC-03: Profile and Authorize Device`
 * **Device Role Profiling:** Categorizes authorized machines into functional roles such as "Student Workstation", "Faculty Laptop", "Network Infrastructure", or "IoT Appliance".
-  * **Linked Use Case:** `UC-03: Authorize Network Device`
+  * **Linked Use Case:** `UC-03: Profile and Authorize Device`
 * **Batch CSV Whitelist Importer:** Allows lab administrators to import an entire class or lab roster from a CSV file containing pre-approved student MAC addresses and Roll Numbers.
-  * **Linked Use Case:** `UC-03: Authorize Network Device`
+  * **Linked Use Case:** `UC-03: Profile and Authorize Device`
 * **Temporary Guest Authorization Passes:** Issues a time-bounded authorization pass (e.g., 2 hours for a visiting external examiner) that automatically revokes access upon expiry.
-  * **Linked Use Case:** `UC-03: Authorize Network Device`
+  * **Linked Use Case:** `UC-03: Profile and Authorize Device`
 * **One-Click De-Authorization:** Enables administrators to instantly revoke trust from an authorized device, returning it to the unverified pending state.
-  * **Linked Use Case:** `UC-03: Authorize Network Device`
-* **Multi-Admin Approval Auditing:** Logs the username of the specific administrator who approved each device into the tamper-evident ledger.
-  * **Linked Use Case:** `UC-03: Authorize Network Device`
+  * **Linked Use Case:** `UC-03: Profile and Authorize Device`
+* **Multi-Admin Approval Auditing:** Logs the username of the specific administrator who approved each device into the tamper-evident ledger via `UC-08`.
+  * **Linked Use Case:** `UC-03: Profile and Authorize Device`
 
 ---
 
@@ -314,28 +318,28 @@ This document serves as the comprehensive, granular encyclopedia of all **100+ f
 
 ---
 
-## 💾 13. UC-12: Backup Audit Database (Encrypted Snapshots & Disaster Recovery)
+## 🌐 13. UC-12: Diagnose Internet Uplink & Gateway Health (Multi-Hop Connectivity Sentinel)
 
-* **Non-Locking SQLite `VACUUM INTO` Snapshots:** Creates a hot, point-in-time binary clone of the live SQLite database without locking active background scanner threads.
-  * **Linked Use Case:** `UC-12: Backup Audit Database`
-* **AES-256-GCM Military-Grade Encryption:** Encrypts the exported database snapshot using AES-256 in Galois/Counter Mode (GCM), providing authenticated encryption with zero tampering risk.
-  * **Linked Use Case:** `UC-12: Backup Audit Database`
-* **PBKDF2 Password Key Derivation:** Derives high-entropy 256-bit encryption keys from administrative passphrases using 100,000 iterations of PBKDF2 with SHA-256.
-  * **Linked Use Case:** `UC-12: Backup Audit Database`
-* **Custom `.nsbak` Snapshot File Packaging:** Packages encrypted database clones, metadata, and checksums into a portable `.nsbak` archive.
-  * **Linked Use Case:** `UC-12: Backup Audit Database`
-* **One-Click Disaster Restoration:** Allows an administrator to select an existing `.nsbak` file, input the master passphrase, and restore the full whitelist and audit log onto a new PC.
-  * **Linked Use Case:** `UC-12: Backup Audit Database`
-* **Automated Periodic Backup Routine:** Automatically exports a timestamped backup archive to a designated backup drive or USB stick every 24 hours.
-  * **Linked Use Case:** `UC-12: Backup Audit Database`
-* **Backup Integrity Pre-Check:** Verifies the cryptographic GCM authentication tag before attempting to restore a database to prevent corrupt file injection.
-  * **Linked Use Case:** `UC-12: Backup Audit Database`
-* **Timestamped Archive File Naming:** Automatically names backup archives with ISO timestamps (e.g., `NetShield_Backup_2026-09-28_0230.nsbak`) for version clarity.
-  * **Linked Use Case:** `UC-12: Backup Audit Database`
-* **Storage Pruning & Retention Management:** Automatically purges backup archives older than a user-defined threshold (e.g., keeping only the last 30 daily snapshots).
-  * **Linked Use Case:** `UC-12: Backup Audit Database`
-* **Backup Action Audit Logging:** Appends a signed `DATABASE_BACKUP_COMPLETED` block to the active ledger, ensuring disaster recovery actions are themselves audited.
-  * **Linked Use Case:** `UC-12: Backup Audit Database`
+* **Concurrent 4-Hop Diagnostic Pipeline:** Probes 4 distinct connectivity tiers simultaneously in under 1.5 seconds: Local NIC loopback, Default Gateway, Public DNS Resolver, and Global WAN HTTP endpoint.
+  * **Linked Use Case:** `UC-12: Diagnose Internet Uplink & Gateway Health`
+* **Local Gateway Reachability & ARP Health Check:** Sends ICMP echo packets and Layer-2 ARP pings to the default router IP (e.g. `192.168.1.1`) to verify local switch and Wi-Fi access point health.
+  * **Linked Use Case:** `UC-12: Diagnose Internet Uplink & Gateway Health`
+* **Public DNS Resolver Responsiveness Probe:** Tests unauthenticated UDP port 53 socket resolution against redundant global DNS servers (`8.8.8.8` and `1.1.1.1`) to isolate domain lookup failures from raw routing issues.
+  * **Linked Use Case:** `UC-12: Diagnose Internet Uplink & Gateway Health`
+* **Global WAN Uplink Reachability Check:** Dispatches non-blocking HTTP HEAD requests to high-reliability global endpoints (`http://connectivitycheck.gstatic.com/generate_204` and `https://1.1.1.1:443`) to confirm end-to-end internet transit.
+  * **Linked Use Case:** `UC-12: Diagnose Internet Uplink & Gateway Health`
+* **Captive Portal Redirection Interception Detector:** Analyzes HTTP status codes (such as HTTP 302/307 redirects or university landing pages) to detect when "No Internet" is caused by an unauthenticated institutional captive portal.
+  * **Linked Use Case:** `UC-12: Diagnose Internet Uplink & Gateway Health`
+* **Zero-Credentials Diagnostic Operation:** Operates completely without needing router administrative passwords, SNMP community strings, or cloud management API keys.
+  * **Linked Use Case:** `UC-12: Diagnose Internet Uplink & Gateway Health`
+* **Root-Cause Plain-English Diagnostic Engine:** Synthesizes multi-hop results into clear, actionable recommendations (e.g., *"Local Gateway is healthy, but upstream ISP provider fiber connection is down"*).
+  * **Linked Use Case:** `UC-12: Diagnose Internet Uplink & Gateway Health`
+* **Interactive 4-Node Visual Hop Ladder Cockpit:** Renders a visual schematic showing the 4 connectivity hops with intuitive color-coded badges (Green = Healthy, Yellow = Degraded/Captive, Red = Failed) and exact round-trip latencies.
+  * **Linked Use Case:** `UC-12: Diagnose Internet Uplink & Gateway Health`
+* **Automated Background Gateway Health Heartbeat:** Periodically runs lightweight uplink health checks in the background, immediately flagging dropouts before users file support complaints.
+  * **Linked Use Case:** `UC-12: Diagnose Internet Uplink & Gateway Health`
+* **Uplink Diagnostic Audit Logging:** Commits every diagnostic execution, per-hop latency, and failure state to the SHA-256 tamper-evident ledger via `UC-08`.
+  * **Linked Use Case:** `UC-12: Diagnose Internet Uplink & Gateway Health`
 
 ---
 
@@ -345,7 +349,7 @@ This document serves as the comprehensive, granular encyclopedia of all **100+ f
 | :--- | :---: | :--- |
 | **UC-01: Scan Network Devices** | **12** | Active sweeping, Bit-$b_1$ MAC classifier, CIDR, OUI vendor parsing. |
 | **UC-02: Quarantine Rogue Device** | **10** | L2 ARP redirect, captive hijacking, temporary lease isolation. |
-| **UC-03: Authorize Network Device** | **8** | Permanent whitelisting, lab seat tagging, CSV batch roster importing. |
+| **UC-03: Profile and Authorize Device** | **10** | Smart recognition (ESP_xxxx), deep profile modal, whitelisting, CSV batch import. |
 | **UC-04: Monitor Subnet Traffic** | **12** | MitM/ARP spoofing sentinel, DoS detection, rogue DHCP detection. |
 | **UC-05: Inspect Audit Ledger** | **10** | SHA-256 chain verification, tamper pointer, timeline event filtering. |
 | **UC-06: Export Compliance Report** | **8** | FAST NUCES formal PDF generator, SHA-256 watermarking, CSV dump. |
@@ -355,5 +359,5 @@ This document serves as the comprehensive, granular encyclopedia of all **100+ f
 | **UC-09: Diagnose Network Performance** | **12** | Ping, jitter variance, packet loss, local app PID attribution. |
 | **UC-10: Audit Exposed Ports** | **10** | Telnet/SMB/FTP socket probe, service banners, risk scoring. |
 | **UC-11: Broadcast Subnet Notice** | **10** | In-band UDP broadcast, browser Server-Sent Events, exam timers. |
-| **UC-12: Backup Audit Database** | **10** | `VACUUM INTO`, AES-256-GCM cipher, PBKDF2 keys, disaster restore. |
-| **TOTAL ADVANCED FEATURES** | **122** | **100% Traceable to the 12 Core Use Cases** |
+| **UC-12: Diagnose Internet Uplink** | **10** | 4-hop probe (NIC $\rightarrow$ Gateway $\rightarrow$ DNS $\rightarrow$ WAN), captive portal check, ISP drop isolation. |
+| **TOTAL ADVANCED FEATURES** | **124** | **100% Traceable to the 12 Core Use Cases** |

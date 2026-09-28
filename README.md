@@ -27,14 +27,15 @@ Engineered specifically for university computer laboratories and private organiz
 ## 🚀 Key Engineering Highlights
 
 1. **Continuous Agentless Discovery (`UC-01`):** Discovers all active subnet hosts in under 5 seconds via asynchronous parallel ICMP/UDP echo sweeps and local Layer-2 OS ARP cache harvesting without requiring client agents.
-2. **Hardware Identity Resolution & MAC Classification:** Evaluates Bit-1 of the first MAC octet (`(octet[0] & 0x02) != 0`) to classify endpoints into **Physical Factory Hardware** vs. **Locally Administered / Randomized Addresses**.
+2. **Hardware Identity Resolution & Smart Device Profiling (`UC-03`):** Evaluates Bit-1 of the first MAC octet (`(octet[0] & 0x02) != 0`) to classify endpoints into **Physical Factory Hardware** vs. **Locally Administered / Randomized Addresses**. Decodes ambiguous hostnames (like `ESP_4920` or `Unknown-01`) via OUI heuristics and provides a full hardware profile inspection modal.
 3. **Active Rogue Quarantine & Evidence-Based Dispute Verification (`UC-02`, `UC-07B`):** Isolates rogue nodes at Layer-2. Quarantined students accessing the network are intercepted by an embedded captive portal where they can dispute the ban. **If remediation proof fails (e.g. illegal open SMB share on port 445 is still active), the appeal is immediately rejected, escalated to strict Layer-2 blacklist, and flagged as fraudulent.**
 4. **Multi-Tier Latency Diagnostics with Process Attribution (`UC-09`):** Measures Wi-Fi ping, statistical jitter (σ), and packet loss. Dissects whether lag stems from local Wi-Fi, upstream ISP buffer bloat, or specific local processes hogging sockets (via Java 9+ `ProcessHandle` and OS socket tables).
 5. **Deep Exposed Port Auditing (`UC-10`):** Rapid, non-blocking socket sweeps (ports 21, 22, 23, 80, 443, 445, 3389) detecting dangerous cleartext services and unauthenticated network shares.
 6. **In-Band Subnet Broadcasting (`UC-11`):** Dispatches instant exam advisories, quarantine notices, and maintenance alerts across the subnet via UDP broadcast (`255.255.255.255:45454`) and embedded Server-Sent Events (SSE).
-7. **Tamper-Evident SHA-256 Audit Ledger & Encrypted Backups (`UC-05`, `UC-08`, `UC-12`):** Implements cryptographic hash chaining:  
+7. **Tamper-Evident SHA-256 Audit Ledger (`UC-05`, `UC-08`):** Implements cryptographic hash chaining:  
    `Hash[n] = SHA-256(BlockID[n] || Timestamp[n] || EventType[n] || Actor[n] || Payload[n] || Hash[n-1])`  
-   Supports point-in-time encrypted snapshots (`.nsbak`) via SQLite `VACUUM INTO` and AES-256-GCM.
+   Guarantees mathematically verifiable, non-repudiable audit trails for all security actions.
+8. **Multi-Hop Internet Uplink & Gateway Diagnostics (`UC-12`):** Directly resolves the widespread *"Connected without Internet"* failure across shared and institutional Wi-Fi via a 4-hop probe (NIC $\rightarrow$ Gateway $\rightarrow$ DNS $\rightarrow$ WAN), isolating router crashes, captive portal login requirements, and ISP fiber cuts without router admin credentials.
 
 ---
 
@@ -93,7 +94,7 @@ flowchart TB
 | :---: | :--- | :--- | :---: | :--- |
 | **UC-01** | **Scan Network Devices** | Network Administrator | Base EBP | Asynchronous sweep of subnet; harvests Layer-2 ARP cache and classifies MAC addresses. |
 | **UC-02** | **Quarantine Rogue Device** | Network Administrator | Extends `UC-01` | Isolates unrecognized or malicious endpoints at Layer-2 via gateway redirect. |
-| **UC-03** | **Authorize Network Device** | Network Administrator | Extends `UC-01` | Registers verified student or faculty devices into the permanent trusted whitelist. |
+| **UC-03** | **Profile and Authorize Device** | Network Administrator | Extends `UC-01` | Smart device recognition (resolving cryptic names) & full info inspection modal + whitelist binding. |
 | **UC-04** | **Monitor Subnet Traffic** | Administrator & OS System | Base Sentinel | Background telemetry tracking packet velocity, volume anomalies, and ARP spoofing churn. |
 | **UC-05** | **Inspect Audit Ledger** | Network Administrator | Base Auditor | Cryptographically validates SHA-256 hash chains across historic security blocks. |
 | **UC-06** | **Export Compliance Report** | Network Administrator | Extends `UC-05` | Generates signed CSV/PDF audit evidence reports for departmental compliance. |
@@ -103,7 +104,7 @@ flowchart TB
 | **UC-09** | **Diagnose Network Performance**| User & Administrator | Primary Goal | Measures Wi-Fi ping, jitter, and packet loss while isolating culprit application processes. |
 | **UC-10** | **Audit Exposed Ports** | Network Administrator | Extends `UC-01` | Probes suspicious hosts for unencrypted Telnet 23, FTP 21, SMB 445, or plaintext HTTP. |
 | **UC-11** | **Broadcast Subnet Notice** | Network Administrator | Base Admin | Pushes urgent broadcast advisories (e.g. exam start, maintenance) via UDP + Web SSE. |
-| **UC-12** | **Backup Audit Database** | Network Administrator | Base Admin | Creates encrypted point-in-time SQLite snapshots (`.nsbak`) via `VACUUM INTO` and AES-256. |
+| **UC-12** | **Diagnose Internet Uplink & Gateway Health** | Administrator & User | Base Goal | 4-hop diagnostic (NIC -> Gateway -> DNS -> WAN) diagnosing 'Connected without Internet' on shared Wi-Fi. |
 
 ---
 

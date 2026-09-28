@@ -26,7 +26,7 @@ Every use case defined in NetShield passes all three of Craig Larman's rigor tes
 | :---: | :--- | :--- | :--- | :--- |
 | **UC-01** | Scan Network Devices | **PASS:** Delivers immediate, quantifiable visibility of all active network endpoints. | **PASS:** Single operator action in one sitting leaving SQLite inventory updated. | **PASS:** 7 steps; neither a low-level button click nor a multi-day project. |
 | **UC-02** | Quarantine Rogue Device | **PASS:** Protects intranet assets by neutralizing unauthorized devices. | **PASS:** Single decision event transitioning node to isolated state. | **PASS:** 6 steps with explicit extension branches. |
-| **UC-03** | Authorize Network Device | **PASS:** Grants persistent access to verified student or faculty machines. | **PASS:** Operator confirms identity; updates whitelist registry. | **PASS:** 5 steps leaving data in consistent authorized state. |
+| **UC-03** | Profile and Authorize Device | **PASS:** Grants persistent access to verified student or faculty machines with smart hardware profile inspection. | **PASS:** Operator inspects profile, confirms identity, and updates whitelist registry. | **PASS:** 6 steps leaving data in consistent authorized state. |
 | **UC-04** | Monitor Subnet Traffic | **PASS:** Autonomous defense detecting ARP spoofing and traffic floods. | **PASS:** Continuous background sentinel monitoring active session. | **PASS:** 6 steps; standard system-level daemon EBP. |
 | **UC-05** | Inspect Audit Ledger | **PASS:** Confirms compliance integrity and detects unauthorized DB edits. | **PASS:** Discrete audit verification review. | **PASS:** 5 steps verifying mathematical chain validity. |
 | **UC-06** | Export Compliance Report | **PASS:** Produces official forensic report for university administration. | **PASS:** Single export request resulting in signed file. | **PASS:** 5 steps with file I/O variations. |
@@ -36,7 +36,7 @@ Every use case defined in NetShield passes all three of Craig Larman's rigor tes
 | **UC-09** | Diagnose Network Performance | **PASS:** Isolates Wi-Fi lag, buffer bloat, and hogging application processes. | **PASS:** Single diagnostic test yielding actionable root cause. | **PASS:** 7 steps with multi-tier statistical calculations. |
 | **UC-10** | Audit Exposed Ports | **PASS:** Uncovers unencrypted services (Telnet/SMB) creating security risks. | **PASS:** Single security audit event for a target host. | **PASS:** 7 steps with socket banner inspection. |
 | **UC-11** | Broadcast Subnet Notice | **PASS:** Dispatches instant exam alerts or emergency instructions to all users. | **PASS:** Admin drafts and broadcasts message across LAN. | **PASS:** 7 steps with dual-channel delivery. |
-| **UC-12** | Backup Audit Database | **PASS:** Ensures disaster recovery and tamper-proof historic data retention. | **PASS:** Point-in-time encrypted snapshot generation. | **PASS:** 8 steps with cryptographic verification. |
+| **UC-12** | Diagnose Internet Uplink & Gateway Health | **PASS:** Resolves 'Connected without Internet' failures by pinpointing the failing hop across gateway, DNS, or ISP uplink. | **PASS:** Single diagnostic test executing 4 concurrent probes and returning root cause. | **PASS:** 6 steps with multi-hop status isolation. |
 
 ---
 

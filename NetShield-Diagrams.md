@@ -68,7 +68,7 @@ flowchart LR
     subgraph SystemBoundary["NetShield LAN Sentinel Boundary"]
         UC1(["UC-01: Scan Network Devices"])
         UC2(["UC-02: Quarantine Rogue Device"])
-        UC3(["UC-03: Authorize Network Device"])
+        UC3(["UC-03: Profile and Authorize Device"])
         UC4(["UC-04: Monitor Subnet Traffic"])
         UC5(["UC-05: Inspect Audit Ledger"])
         UC6(["UC-06: Export Compliance Report"])
@@ -78,7 +78,7 @@ flowchart LR
         UC9(["UC-09: Diagnose Network Performance"])
         UC10(["UC-10: Audit Exposed Ports"])
         UC11(["UC-11: Broadcast Subnet Notice"])
-        UC12(["UC-12: Backup Audit Database"])
+        UC12(["UC-12: Diagnose Internet Uplink"])
     end
 
     Admin --> UC1
@@ -90,6 +90,7 @@ flowchart LR
     User --> UC7
     User --> UC7B
     User --> UC9
+    User --> UC12
 
     OS --> UC4
     OS --> UC1

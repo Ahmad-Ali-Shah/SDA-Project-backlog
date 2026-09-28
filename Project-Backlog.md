@@ -59,7 +59,7 @@ graph TD
 | **PBI-01** | Epic 1 | **As a** Network Administrator, **I want** to execute an asynchronous subnet sweep, **so that** I can discover all active IP and MAC addresses in the lab within 5 seconds. | `UC-01` | **5** | **Must Have** |
 | **PBI-02** | Epic 1 | **As a** Network Administrator, **I want** to classify MAC addresses into Physical vs. Randomized/Private hardware, **so that** I can flag evasive student mobile devices. | `UC-01` | **3** | **Must Have** |
 | **PBI-03** | Epic 2 | **As a** Network Administrator, **I want** to isolate rogue or unrecognized devices via Layer-2 gateway redirect, **so that** unauthorized hosts cannot access lab intranet resources. | `UC-02` | **8** | **Must Have** |
-| **PBI-04** | Epic 2 | **As a** Network Administrator, **I want** to approve pending devices into the whitelist registry, **so that** legitimate lab workstations receive persistent authorization. | `UC-03` | **3** | **Must Have** |
+| **PBI-04** | Epic 2 | **As a** Network Administrator, **I want** to inspect smart device profiles (resolving cryptic names like ESP_xxxx) and authorize them into the whitelist registry, **so that** legitimate lab workstations and student laptops receive recognized, persistent authorization. | `UC-03` | **3** | **Must Have** |
 | **PBI-05** | Epic 2 | **As a** Network Administrator, **I want** to perform a targeted port audit (FTP, SSH, Telnet, HTTP, SMB) on suspicious devices, **so that** I can identify unencrypted services or illegal file shares. | `UC-10` | **5** | **Should Have** |
 | **PBI-06** | Epic 3 | **As a** Student / Lab User, **I want** to access a local web onboarding portal on my browser, **so that** I can claim my hardware device by entering my Roll Number and Name. | `UC-07` | **5** | **Must Have** |
 | **PBI-07** | Epic 3 | **As a** Quarantined Student, **I want** to dispute an erroneous ban by providing proof of remediation, **so that** I can have my network connectivity restored if the verification succeeds. | `UC-07B` | **8** | **Must Have** |
@@ -71,7 +71,7 @@ graph TD
 | **PBI-13** | Epic 6 | **As a** Security Kernel, **I want** to record every state change into an immutable SHA-256 hash-chained ledger, **so that** historical security records cannot be retrospectively altered. | `UC-08` | **5** | **Must Have** |
 | **PBI-14** | Epic 6 | **As an** Auditor / Administrator, **I want** to inspect the audit ledger and verify mathematical chain integrity, **so that** I can prove compliance and detect database tampering. | `UC-05` | **3** | **Must Have** |
 | **PBI-15** | Epic 6 | **As a** Network Administrator, **I want** to export tamper-evident compliance reports to CSV/PDF, **so that** I can present forensic evidence to the department head. | `UC-06` | **3** | **Should Have** |
-| **PBI-16** | Epic 6 | **As a** Network Administrator, **I want** to generate encrypted, point-in-time database backups (`.nsbak`), **so that** all device records and audit chains are safe against host failure. | `UC-12` | **5** | **Could Have** |
+| **PBI-16** | Epic 4 | **As a** User / Administrator, **I want** to execute a 4-hop internet uplink diagnostic (NIC -> Gateway -> DNS -> WAN), **so that** I can instantly determine the root cause when 'Wi-Fi is connected but there is no internet' on institutional networks. | `UC-12` | **5** | **Must Have** |
 
 ---
 
