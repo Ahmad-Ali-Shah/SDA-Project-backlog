@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>NetShield: Research Grounding, Niche Definition, and Feature Backlog</title>
+<style>
+  @page {
+    size: A4;
+    margin: 18mm 16mm 18mm 16mm;
+    @bottom-center {
+      content: "Page " counter(page);
+      font-size: 9pt;
+      font-family: "Liberation Serif", "Times New Roman", serif;
+      color: #333333;
+    }
+  }
+  body {
+    font-family: "Liberation Serif", "Times New Roman", Times, serif;
+    font-size: 10.5pt;
+    line-height: 1.5;
+    color: #111111;
+    margin: 0;
+    padding: 0;
+  }
+  h1, h2, h3, h4 {
+    font-family: "Liberation Serif", "Times New Roman", Times, serif;
+    color: #000000;
+    font-weight: bold;
+    margin-top: 18pt;
+    margin-bottom: 6pt;
+    page-break-after: avoid;
+  }
+  h1 { font-size: 17pt; text-align: center; margin-top: 10pt; }
+  h2 { font-size: 13.5pt; border-bottom: 1px solid #111111; padding-bottom: 3pt; margin-top: 20pt; }
+  h3 { font-size: 11.5pt; margin-top: 14pt; }
+  h4 { font-size: 10.5pt; margin-top: 10pt; }
+  p {
+    margin-top: 0;
+    margin-bottom: 7pt;
+    text-align: justify;
+  }
+  .header-table {
+    width: 100%;
+    border-collapse: collapse;
+    border-bottom: 2px solid #000000;
+    padding-bottom: 8pt;
+    margin-bottom: 14pt;
+  }
+  .header-table td {
+    vertical-align: middle;
+    padding: 0;
+  }
+  .header-title {
+    text-align: center;
+    font-size: 12pt;
+    font-weight: bold;
+    line-height: 1.3;
+  }
+  .submission-block {
+    border: 1px solid #222222;
+    padding: 9pt 12pt;
+    margin: 12pt 0 18pt 0;
+    background-color: #fafafa;
+    page-break-inside: avoid;
+  }
+  .submission-block table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+  .submission-block td {
+    padding: 2pt 4pt;
+    font-size: 10pt;
+  }
+  .figure-box {
+    margin: 10pt auto 12pt auto;
+    text-align: center;
+    page-break-inside: avoid;
+  }
+  .figure-box img {
+    max-width: 90%;
+    height: auto;
+    border: 1px solid #444444;
+    display: block;
+    margin: 0 auto;
+  }
+  .figure-caption {
+    font-size: 9.5pt;
+    margin-top: 4pt;
+    text-align: center;
+    color: #222222;
+  }
+  .figure-explanation {
+    font-size: 10pt;
+    margin-top: 5pt;
+    text-align: justify;
+    line-height: 1.45;
+  }
+  table.data-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 10pt 0;
+    font-size: 9.5pt;
+    page-break-inside: avoid;
+  }
+  table.data-table th, table.data-table td {
+    border: 1px solid #444444;
+    padding: 5pt 7pt;
+    text-align: left;
+  }
+  table.data-table th {
+    background-color: #f0f0f0;
+    font-weight: bold;
+  }
+  .feature-list {
+    margin: 6pt 0;
+    padding-left: 18pt;
+  }
+  .feature-list li {
+    margin-bottom: 5pt;
+    text-align: justify;
+  }
+  .feature-title {
+    font-weight: bold;
+  }
+  .page-break {
+    page-break-before: always;
+  }
+</style>
+</head>
+<body>
+
+<table class="header-table">
+  <tr>
+    <td style="width: 18%; text-align: left;">
+      <img src="file:///home/ahmad-ali/Desktop/sdaBacklog/resruch Backlog/Images_Backlog/fast_nuces_logo.png" style="width: 65px; height: auto;" alt="FAST NUCES Logo" />
+    </td>
+    <td style="width: 64%; text-align: center;">
+      <div class="header-title">
+        FAST National University of Computer and Emerging Sciences<br />
+        Department of Computer Science, Islamabad Campus<br />
+        Software Design and Architecture (CS3004), Section E
+      </div>
+    </td>
+    <td style="width: 18%; text-align: right;">
+      <img src="file:///home/ahmad-ali/Desktop/sdaBacklog/resruch Backlog/Images_Backlog/netshield_shield_logo.png" style="width: 65px; height: auto;" alt="NetShield Logo" />
+    </td>
+  </tr>
+</table>
+
+<h1>NetShield: Research Grounding, Niche Definition, and Feature Backlog</h1>
+
+<div class="submission-block">
+  <table>
+    <tr>
+      <td style="width: 25%; font-weight: bold;">Project Title:</td>
+      <td style="width: 75%;">NetShield: Local Area Network Governance and Anomaly Sentinel</td>
+    </tr>
+    <tr>
+      <td style="font-weight: bold;">Submitted By:</td>
+      <td>Ahmad Ali Shah (Roll Number 25i 0817) and Muhammad Osaid Zahid (Roll Number 25i 0576)</td>
+    </tr>
+    <tr>
+      <td style="font-weight: bold;">Course and Section:</td>
+      <td>Software Design and Architecture (CS3004), Section E</td>
+    </tr>
+    <tr>
+      <td style="font-weight: bold;">Supervisor:</td>
+      <td>Course Instructor, Department of Computer Science</td>
+    </tr>
+    <tr>
+      <td style="font-weight: bold;">Date:</td>
+      <td>September 2026</td>
+    </tr>
+  </table>
+</div>
+
+<h2>1. Executive Summary and The Niche Definition</h2>
+<p>
+NetShield is an agentless, self hosted desktop application for local area network access management, device discovery, and security governance. In modern homes, university labs, and small business offices, between five and fifty networked devices operate simultaneously. Current consumer routers do not provide searchable records, real time event alerts, or local communication tools. Instead, network administrators must deal with complex router configuration pages that fail to prevent unauthorized access.
+</p>
+<p>
+NetShield solves this exact gap by combining three critical capabilities into a single JavaFX desktop cockpit:
+</p>
+<ul>
+  <li><b>Continuous Agentless Discovery:</b> Automatic discovery of every active smartphone, laptop, and smart appliance on the local subnet without installing software on client machines.</li>
+  <li><b>Hardware Identity Resolution and MAC Classification:</b> Distinguishing between physical factory hardware addresses and private randomized addresses used by modern mobile devices.</li>
+  <li><b>In Band Interaction and Tamper Evident Auditing:</b> Enabling administrators to verify device ownership directly across the local network while recording all events into an embedded SQLite database ledger.</li>
+</ul>
+
+<h2>2. Academic Research Grounding and Evidence</h2>
+<p>
+Following the research based requirement gathering methodology taught in our Software Design and Architecture curriculum, our requirements originate from peer reviewed scientific publications. Below is the detailed analysis of each research paper along with supporting diagrams.
+</p>
+
+<h3>Paper 1: Securing the Connected Home (Mohmmed and Sultan, IJFMR 2024)</h3>
+<p>
+This publication investigates security risks within smart homes and small local networks. The authors demonstrate that external perimeter firewalls cannot protect against rogue devices operating inside the local subnet. Protection requires an independent service layer that performs continuous monitoring and audit recording.
+</p>
+
+<div class="figure-box">
+  <img src="file:///home/ahmad-ali/Desktop/sdaBacklog/resruch Backlog/Images_Backlog/01_Paper1_SmartHome_Middleware_Architecture_HIGHLIGHTED.png" style="max-width: 75%;" />
+  <div class="figure-caption"><b>Figure 1:</b> Smart Home Middleware Architecture and Service Placement (Mohmmed and Sultan, 2024).</div>
+</div>
+<div class="figure-explanation">
+<b>Analysis and Takeaway for NetShield:</b> As highlighted in Figure 1, the authors prove that security services must exist as a dedicated middleware layer positioned between local connected devices and permanent data storage. In NetShield, our Java application acts as this exact middleware layer. It operates locally on the administrator computer, scans the subnet, applies governance policies, and writes records directly to a local SQLite database without requiring modifications to router firmware.
+</div>
+
+<div class="figure-box" style="margin-top: 14pt;">
+  <img src="file:///home/ahmad-ali/Desktop/sdaBacklog/resruch Backlog/Images_Backlog/03_Paper1_Fig1_1_IoT_Device_Growth.png" style="max-width: 80%;" />
+  <div class="figure-caption"><b>Figure 2:</b> Global Growth Forecast of Connected Devices Between 2018 and 2028 (Mohmmed and Sultan, 2024).</div>
+</div>
+<div class="figure-explanation">
+<b>Analysis and Takeaway for NetShield:</b> Figure 2 shows the exponential rise of connected endpoints, surpassing twenty nine billion devices. Because users continuously bring new mobile phones, tablets, and smart appliances into private networks, manual verification is impossible. NetShield implements automated scheduled background scans to detect every newly joined device instantly.
+</div>
+
+<div class="figure-box" style="margin-top: 14pt;">
+  <img src="file:///home/ahmad-ali/Desktop/sdaBacklog/resruch Backlog/Images_Backlog/02_Paper1_Table4_1_Security_Tech_Evaluation.png" style="max-width: 80%;" />
+  <div class="figure-caption"><b>Figure 3:</b> Comparative Evaluation of Security Technologies for Local Networks (Mohmmed and Sultan, 2024).</div>
+</div>
+<div class="figure-explanation">
+<b>Analysis and Takeaway for NetShield:</b> Figure 3 confirms that access control alone is incomplete without immutable audit trails and comprehensive activity logs. NetShield directly fulfills this requirement by establishing a relational SQLite database that maintains a permanent history of every device connection, IP address reassignment, and administrative decision.
+</div>
+
+<div class="page-break"></div>
+
+<h3>Papers 2 and 4: MAC Address Randomization and Analysis (Martin et al., 2017 and Fenske et al., 2021)</h3>
+<p>
+Modern mobile operating systems including Android, Apple iOS, and Microsoft Windows rotate hardware identifiers to protect user privacy. When a device joins a local network using a randomized address, traditional network tools fail because they misidentify the same physical smartphone as dozens of different intruder devices over time.
+</p>
+
+<div class="figure-box">
+  <img src="file:///home/ahmad-ali/Desktop/sdaBacklog/resruch Backlog/Images_Backlog/04_Paper2_Fig1_MAC_48bit_Address_Structure_HIGHLIGHTED.png" style="max-width: 55%;" />
+  <div class="figure-caption"><b>Figure 4:</b> IEEE 802 Standard 48 Bit MAC Address Structure (Martin et al., PoPETs 2017).</div>
+</div>
+<div class="figure-explanation">
+<b>Analysis and Mathematical Proof for NetShield:</b> Figure 4 illustrates the fundamental structure of an Ethernet and Wi-Fi hardware address. The first octet contains two control bits: bit zero defines unicast versus multicast, while bit one defines globally unique versus locally administered addresses. In NetShield, our Java classification engine inspects bit one programmatically:
+<br /><br />
+<center><code>boolean isRandomized = (firstOctet &amp; 0x02) != 0;</code></center>
+<br />
+If bit one is zero, NetShield queries the IEEE Organizationally Unique Identifier database to display the physical brand name such as Apple, Samsung, or Intel. If bit one is one, NetShield flags the device as a Private Randomized Address and prompts the administrator to verify ownership by hostname, eliminating duplicate phantom records.
+</div>
+
+<div class="figure-box" style="margin-top: 14pt;">
+  <img src="file:///home/ahmad-ali/Desktop/sdaBacklog/resruch Backlog/Images_Backlog/11_Paper4_Fig3_Android_Randomization_Trends_HIGHLIGHTED.png" style="max-width: 80%;" />
+  <div class="figure-caption"><b>Figure 5:</b> Industry Wide Adoption of MAC Address Randomization in Android (Fenske et al., PoPETs 2021).</div>
+</div>
+<div class="figure-explanation">
+<b>Analysis and Takeaway for NetShield:</b> As shown in Figure 5, modern operating systems have reached one hundred percent adoption of MAC address randomization. This empirical proof demonstrates that any network tool relying on static MAC address whitelists is obsolete. NetShield provides a dynamic identification model that tracks devices across randomized address rotations.
+</div>
+
+<div class="figure-box" style="margin-top: 14pt;">
+  <img src="file:///home/ahmad-ali/Desktop/sdaBacklog/resruch Backlog/Images_Backlog/05_Paper2_Fig3_80211_State_Diagram.png" style="max-width: 50%;" />
+  <div class="figure-caption"><b>Figure 6:</b> IEEE 802.11 Wireless Association State Machine (Martin et al., PoPETs 2017).</div>
+</div>
+<div class="figure-explanation">
+<b>Analysis and Takeaway for NetShield:</b> Figure 6 details the three states of wireless connectivity. Devices only receive an IP address and participate in ARP transactions once they reach State Three (Authenticated and Associated). This validates our architectural decision to perform active address resolution at Layer Two and Layer Three, capturing all devices currently interacting with the local subnet.
+</div>
+
+<div class="page-break"></div>
+
+<h3>Paper 3: SmartLens Rogue Device Detection (Halder et al., IEEE CNS 2023)</h3>
+<p>
+This research focuses on identifying rogue or unauthorized devices by evaluating network transmission behavior without installing client software agents.
+</p>
+
+<div class="figure-box">
+  <img src="file:///home/ahmad-ali/Desktop/sdaBacklog/resruch Backlog/Images_Backlog/07_Paper3_Fig1_SmartLens_Rogue_Detection_Architecture_HIGHLIGHTED.png" style="max-width: 85%;" />
+  <div class="figure-caption"><b>Figure 7:</b> High Level Architecture of the SmartLens Rogue Device Detection System (Halder et al., IEEE CNS 2023).</div>
+</div>
+<div class="figure-explanation">
+<b>Analysis and Architectural Pipeline for NetShield:</b> Figure 7 demonstrates an agentless detection pipeline consisting of a Traffic Collector, a Feature Extractor, and a Decision Maker. NetShield mirrors this design in its internal architecture: our Subnet Prober collects network responses, the Device State Evaluator extracts identity metrics, and the Policy Engine flags rogue or anomalous endpoints.
+</div>
+
+<div class="figure-box" style="margin-top: 14pt;">
+  <img src="file:///home/ahmad-ali/Desktop/sdaBacklog/resruch Backlog/Images_Backlog/08_Paper3_Table3_Rogue_Detection_Performance_HIGHLIGHTED.png" style="max-width: 85%;" />
+  <div class="figure-caption"><b>Figure 8:</b> Experimental Rogue Detection Performance Across Hardware Models (Halder et al., IEEE CNS 2023).</div>
+</div>
+<div class="figure-explanation">
+<b>Analysis and Benchmark for NetShield:</b> Figure 8 confirms that behavioral baseline monitoring achieves over ninety eight point five percent detection accuracy with a false positive rate under four point eight percent. This benchmark justifies NetShield's traffic monitoring capability, allowing the system to flag sudden data spikes that resemble denial of service attacks.
+</div>
+
+<h2>3. User Frustrations and Comparative Analysis</h2>
+<p>
+To ensure NetShield meets practical user needs, we examined discussions on technical forums including Reddit (r/homelab, r/HomeNetworking, r/sysadmin) and compared existing tools:
+</p>
+
+<table class="data-table">
+  <tr>
+    <th style="width: 20%;">Existing Solution</th>
+    <th style="width: 40%;">Practical User Frustration (Reddit Findings)</th>
+    <th style="width: 40%;">NetShield Architectural Advantage</th>
+  </tr>
+  <tr>
+    <td><b>NetAlertX (Pi.Alert)</b></td>
+    <td>Requires Docker containers, Linux server setup, or dedicated hardware. Non technical home users cannot easily install or run it.</td>
+    <td>Provides a standalone JavaFX desktop application. Runs with a simple double click on Windows, macOS, or Linux with zero configuration.</td>
+  </tr>
+  <tr>
+    <td><b>Fing Desktop</b></td>
+    <td>Aggressive cloud subscription paywalls. Uploads local private network data to external cloud servers, violating user privacy.</td>
+    <td>One hundred percent private and offline. All audit data remains stored in a local SQLite database on the administrator machine.</td>
+  </tr>
+  <tr>
+    <td><b>Angry IP Scanner</b></td>
+    <td>Completely stateless tool without a database. Loses all scan history once the program window is closed. Zero alerting capability.</td>
+    <td>Maintains a permanent relational audit ledger recording every connection event, IP address change, and administrative action.</td>
+  </tr>
+  <tr>
+    <td><b>LocalSend</b></td>
+    <td>Designed solely for peer to peer file transfers. Completely lacks network visibility, device discovery history, and security policies.</td>
+    <td>Combines device governance with in band administrative messaging, allowing direct communication across the local network.</td>
+  </tr>
+</table>
+
+<div class="page-break"></div>
+
+<h2>4. The Complete NetShield Feature Backlog (65 Granular Features)</h2>
+<p>
+Below is the exhaustive catalogue of sixty five features planned for NetShield. These features synthesize all our research papers, user discussions, and architectural requirements into a unified product backlog.
+</p>
+
+<h3>Module 1: Subnet Discovery and Active Probing</h3>
+<ol class="feature-list">
+  <li><span class="feature-title">Automatic Subnet Detection:</span> Automatically detects the active local network interface, subnet mask, and CIDR range on startup.</li>
+  <li><span class="feature-title">Non Blocking Subnet Sweep:</span> Executes asynchronous multithreaded ICMP echo and UDP ping sweeps across the entire subnet without freezing the user interface.</li>
+  <li><span class="feature-title">Configurable Sweep Interval:</span> Allows administrators to schedule automatic network sweeps at user defined intervals from one minute to twenty four hours.</li>
+  <li><span class="feature-title">Manual Refresh Trigger:</span> Provides a one click manual refresh button to immediately trigger an on demand subnet re-scan.</li>
+  <li><span class="feature-title">Host Latency Measurement:</span> Calculates and displays round trip ping latency in milliseconds for every responding network host.</li>
+  <li><span class="feature-title">System ARP Cache Integration:</span> Interacts safely with the operating system ARP table using ProcessBuilder to retrieve validated Layer Two hardware addresses.</li>
+  <li><span class="feature-title">Silent Host Discovery:</span> Employs direct broadcast pinging to elicit responses from non conversational network endpoints.</li>
+  <li><span class="feature-title">Network Adapter Switching:</span> Enables administrators to toggle between multiple active network interfaces such as Wi-Fi and Ethernet.</li>
+  <li><span class="feature-title">Gateway Health Watchdog:</span> Continuously monitors connection health to the default gateway router and alerts if the upstream link drops.</li>
+</ol>
+
+<h3>Module 2: Device Identity and Hardware Classification</h3>
+<ol class="feature-list" start="10">
+  <li><span class="feature-title">IEEE OUI Manufacturer Resolution:</span> Resolves the first three octets of physical MAC addresses against an embedded IEEE vendor database.</li>
+  <li><span class="feature-title">Bit Level MAC Randomization Classifier:</span> Mathematically evaluates bit one of the first MAC octet to classify addresses as global physical hardware or private randomized identifiers.</li>
+  <li><span class="feature-title">Hostname Resolution via Reverse DNS:</span> Automatically resolves local device hostnames using reverse DNS lookups on the local subnet.</li>
+  <li><span class="feature-title">Custom Device Nicknaming:</span> Allows administrators to assign persistent human friendly names such as Ahmad Personal Laptop or Living Room Smart TV.</li>
+  <li><span class="feature-title">Device Icon and Category Assignment:</span> Categorizes detected devices into intuitive visual types including Workstation, Mobile Phone, Printer, Smart TV, and IoT Sensor.</li>
+  <li><span class="feature-title">First Seen and Last Active Timestamps:</span> Tracks and displays the exact date and time a device was first observed and when it was last active.</li>
+  <li><span class="feature-title">IP Address Change History:</span> Detects when a known MAC address receives a new DHCP IP address and records the transition in historical logs.</li>
+  <li><span class="feature-title">Multi Homed Device Grouping:</span> Allows administrators to manually link multiple network interfaces belonging to the same physical computer.</li>
+  <li><span class="feature-title">Offline Device Retention:</span> Preserves records and configuration of disconnected devices instead of deleting them upon departure.</li>
+</ol>
+
+<h3>Module 3: Security Policies, Rogue Detection, and Quarantine</h3>
+<ol class="feature-list" start="19">
+  <li><span class="feature-title">Three Tier Trust Classification:</span> Categorizes every discovered device into one of three explicit states: Authorized, Guest, or Quarantined.</li>
+  <li><span class="feature-title">Instant Rogue Device Alerting:</span> Dispatches immediate visual and sound notifications whenever an unknown MAC address connects to the subnet.</li>
+  <li><span class="feature-title">MAC Spoofing Detection:</span> Alerts administrators if a single IP address is claimed by multiple distinct MAC addresses within a short timeframe.</li>
+  <li><span class="feature-title">Traffic Anomaly Spike Detection:</span> Analyzes per device packet rates and flags abnormal spikes indicative of denial of service attacks or unauthorized downloads.</li>
+  <li><span class="feature-title">Open Port Vulnerability Audit:</span> Conducts lightweight background port scans against selected internal devices to identify exposed management ports.</li>
+  <li><span class="feature-title">Quarantine Policy Enforcement:</span> Moves unauthorized or suspicious devices into an isolated state, triggering visual security warnings.</li>
+  <li><span class="feature-title">Router ACL Command Generator:</span> Generates copy and paste access control commands for popular router operating systems such as OpenWRT, MikroTik, and DD-WRT.</li>
+  <li><span class="feature-title">Unverified Identity Flagging:</span> Highlights devices utilizing randomized MAC addresses and prompts administrators to perform verification.</li>
+  <li><span class="feature-title">Automated Security Posture Score:</span> Computes an overall network security score based on authorized ratios, rogue alerts, and open vulnerabilities.</li>
+</ol>
+
+<div class="page-break"></div>
+
+<h3>Module 4: In Band LAN Communication and Local Peer Exchange</h3>
+<ol class="feature-list" start="28">
+  <li><span class="feature-title">Direct Peer Verification Ping:</span> Sends a lightweight verification challenge packet across the local network to confirm endpoint presence.</li>
+  <li><span class="feature-title">Administrative Subnet Announcement:</span> Broadcasts administrative text alerts across the local area network to inform users of scheduled maintenance.</li>
+  <li><span class="feature-title">Two Way Local Messaging:</span> Enables direct text communication between the administrator console and cooperating endpoints on the same Wi-Fi.</li>
+  <li><span class="feature-title">Zero Cloud LAN File Sharing:</span> Transfers files directly between devices on the local subnet using local sockets without routing data through external cloud servers.</li>
+  <li><span class="feature-title">Endpoint Identification Request:</span> Allows administrators to request user identity details directly from an unclassified laptop or smartphone.</li>
+  <li><span class="feature-title">Broadcast Warning Dispatch:</span> Emits an immediate warning notification to a specific endpoint informing the user of bandwidth overuse.</li>
+  <li><span class="feature-title">Encrypted Peer Channel:</span> Secures all in band peer messages and file transfers using local symmetric key encryption.</li>
+  <li><span class="feature-title">Peer Availability Handshake:</span> Verifies whether a destination device is active and willing to accept a file payload before transmission begins.</li>
+</ol>
+
+<h3>Module 5: Tamper Evident SQLite Audit Ledger</h3>
+<ol class="feature-list" start="36">
+  <li><span class="feature-title">Relational SQLite Persistence:</span> Stores all device entities, network profiles, and security policies in a local embedded SQLite database via JDBC.</li>
+  <li><span class="feature-title">Permanent Event Auditing:</span> Logs all administrative actions, device arrivals, status modifications, and alerts with millisecond timestamps.</li>
+  <li><span class="feature-title">Cryptographic Audit Checksumming:</span> Computes cryptographic hash chains across historical audit entries to guarantee record immutability.</li>
+  <li><span class="feature-title">Full Text Audit Search:</span> Allows administrators to search historical logs using keywords, IP addresses, MAC fragments, or event types.</li>
+  <li><span class="feature-title">Date and Time Range Filtering:</span> Filters system audit entries by custom calendar dates and time windows for targeted review.</li>
+  <li><span class="feature-title">Severity Level Tagging:</span> Tags each audit record with standardized severity levels including Information, Warning, Error, and Critical Security.</li>
+  <li><span class="feature-title">Automatic Database Optimization:</span> Executes automatic SQLite vacuuming and index maintenance during scheduled idle hours.</li>
+  <li><span class="feature-title">One Click Database Backup:</span> Enables administrators to export and restore complete encrypted database backup snapshots.</li>
+</ol>
+
+<h3>Module 6: JavaFX Presentation Layer and Visual Cockpit</h3>
+<ol class="feature-list" start="44">
+  <li><span class="feature-title">Interactive Device Card Grid:</span> Displays all network endpoints as responsive visual cards featuring vendor logos, IP coordinates, and status badges.</li>
+  <li><span class="feature-title">Topology Network Map View:</span> Renders an interactive node graph illustrating the relationships between the gateway router and connected endpoints.</li>
+  <li><span class="feature-title">Real Time Network Vital Signs:</span> Displays live status meters for total connected devices, authorized counts, guest numbers, and rogue alerts.</li>
+  <li><span class="feature-title">Slide Out Device Inspector:</span> Opens an inspector panel upon card selection, revealing complete historical timelines and action controls.</li>
+  <li><span class="feature-title">Live Activity Stream:</span> Features a scrolling real time event ticker showing network events as they occur.</li>
+  <li><span class="feature-title">Modern Dark and Light Themes:</span> Provides polished visual themes designed in JavaFX CSS for comfortable day and night monitoring.</li>
+  <li><span class="feature-title">Responsive Layout Scaling:</span> Automatically adapts user interface components across standard laptop screens and high resolution desktop monitors.</li>
+  <li><span class="feature-title">Quick Search and Filter Bar:</span> Instantly filters visible device cards by typing partial IP addresses, hostnames, or vendor names.</li>
+</ol>
+
+<div class="page-break"></div>
+
+<h3>Module 7: Reporting, Analysis, and Data Export</h3>
+<ol class="feature-list" start="52">
+  <li><span class="feature-title">PDF Audit Report Generation:</span> Generates formal, publication quality PDF network audit reports suitable for organizational compliance.</li>
+  <li><span class="feature-title">CSV and JSON Data Export:</span> Exports device rosters, scan snapshots, and event logs into standard CSV and JSON formats for spreadsheet analysis.</li>
+  <li><span class="feature-title">Daily Network Summary Report:</span> Produces an automated daily executive summary detailing peak device counts and security incidents.</li>
+  <li><span class="feature-title">Device Uptime Statistics:</span> Generates graphical percentage charts tracking availability and uptime records for critical network assets.</li>
+  <li><span class="feature-title">Historical Bandwidth Utilization Graph:</span> Plots historical traffic transmission patterns per device to visualize usage trends over time.</li>
+  <li><span class="feature-title">Audit Log Purging with Archive:</span> Allows archiving of historical logs older than user defined retention thresholds to preserve disk storage.</li>
+  <li><span class="feature-title">Compliance Certificate Generator:</span> Generates a signed local compliance summary certifying that all active devices are authorized.</li>
+</ol>
+
+<h3>Module 8: System Administration, Extensibility, and Security</h3>
+<ol class="feature-list" start="59">
+  <li><span class="feature-title">Administrator Authentication:</span> Secures application access using hashed and salted password credentials.</li>
+  <li><span class="feature-title">Session Timeout Lock:</span> Automatically locks the graphical dashboard after a configurable period of administrative inactivity.</li>
+  <li><span class="feature-title">System Tray Minimization:</span> Minimizes the application to the operating system system tray while continuing continuous background sweeps.</li>
+  <li><span class="feature-title">Native Desktop Notification Dispatch:</span> Sends native operating system notifications when critical security events occur while minimized.</li>
+  <li><span class="feature-title">External Webhook Integrations:</span> Dispatches formatted JSON alerts to external messaging webhooks such as Discord, Telegram, or Slack.</li>
+  <li><span class="feature-title">Self Contained Portable Execution:</span> Packages as a standalone executable JAR bundle requiring zero external database installations or cloud setup.</li>
+  <li><span class="feature-title">Comprehensive Unit and Cucumber Test Suite:</span> Enforces class level JUnit tests and human readable Cucumber acceptance scenarios for all core services.</li>
+</ol>
+
+</body>
+</html>
