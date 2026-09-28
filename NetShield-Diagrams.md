@@ -78,7 +78,7 @@ flowchart LR
         UC9(["UC-09: Diagnose Network Performance"])
         UC10(["UC-10: Audit Exposed Ports"])
         UC11(["UC-11: Broadcast Subnet Notice"])
-        UC12(["UC-12: Diagnose Internet Uplink"])
+        UC12(["UC-12: Diagnose and Remediate Internet Uplink"])
     end
 
     Admin --> UC1

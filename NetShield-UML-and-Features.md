@@ -36,7 +36,7 @@ Every use case defined in NetShield passes all three of Craig Larman's rigor tes
 | **UC-09** | Diagnose Network Performance | **PASS:** Isolates Wi-Fi lag, buffer bloat, and hogging application processes. | **PASS:** Single diagnostic test yielding actionable root cause. | **PASS:** 7 steps with multi-tier statistical calculations. |
 | **UC-10** | Audit Exposed Ports | **PASS:** Uncovers unencrypted services (Telnet/SMB) creating security risks. | **PASS:** Single security audit event for a target host. | **PASS:** 7 steps with socket banner inspection. |
 | **UC-11** | Broadcast Subnet Notice | **PASS:** Dispatches instant exam alerts or emergency instructions to all users. | **PASS:** Admin drafts and broadcasts message across LAN. | **PASS:** 7 steps with dual-channel delivery. |
-| **UC-12** | Diagnose Internet Uplink & Gateway Health | **PASS:** Resolves 'Connected without Internet' failures by pinpointing the failing hop across gateway, DNS, or ISP uplink. | **PASS:** Single diagnostic test executing 4 concurrent probes and returning root cause. | **PASS:** 6 steps with multi-hop status isolation. |
+| **UC-12** | Diagnose and Remediate Internet Uplink | **PASS:** Resolves 'Connected without Internet' by pinpointing the failing hop and executing automated self-healing remediation (DNS shift, DHCP renew, RFC 8952 captive bypass). | **PASS:** Discrete diagnostic and remediation event leaving network in verified operational state. | **PASS:** 8 steps with multi-hop isolation and automated recovery. |
 
 ---
 

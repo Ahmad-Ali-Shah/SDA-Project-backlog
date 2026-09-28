@@ -71,7 +71,7 @@ graph TD
 | **PBI-13** | Epic 6 | **As a** Security Kernel, **I want** to record every state change into an immutable SHA-256 hash-chained ledger, **so that** historical security records cannot be retrospectively altered. | `UC-08` | **5** | **Must Have** |
 | **PBI-14** | Epic 6 | **As an** Auditor / Administrator, **I want** to inspect the audit ledger and verify mathematical chain integrity, **so that** I can prove compliance and detect database tampering. | `UC-05` | **3** | **Must Have** |
 | **PBI-15** | Epic 6 | **As a** Network Administrator, **I want** to export tamper-evident compliance reports to CSV/PDF, **so that** I can present forensic evidence to the department head. | `UC-06` | **3** | **Should Have** |
-| **PBI-16** | Epic 4 | **As a** User / Administrator, **I want** to execute a 4-hop internet uplink diagnostic (NIC -> Gateway -> DNS -> WAN), **so that** I can instantly determine the root cause when 'Wi-Fi is connected but there is no internet' on institutional networks. | `UC-12` | **5** | **Must Have** |
+| **PBI-16** | Epic 4 | **As a** User / Administrator, **I want** to execute a 4-hop internet uplink diagnostic and automated self-healing remediation (auto-fixing DNS, DHCP leases, and RFC 8952 captive portal traps), **so that** I can instantly solve the issue when 'Wi-Fi is connected but there is no internet' without human intervention. | `UC-12` | **5** | **Must Have** |
 
 ---
 

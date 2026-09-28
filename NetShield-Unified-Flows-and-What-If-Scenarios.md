@@ -336,10 +336,10 @@ This document unifies the **complete end-to-end operational flow** of NetShield.
 
 ---
 
-## 🌐 Flow 12: UC-12 — Diagnose Internet Uplink & Gateway Health
+## 🌐 Flow 12: UC-12 — Diagnose and Remediate Internet Uplink
 
 ### 🟢 Base Flow (Happy Path)
-1. User or Administrator clicks **"Diagnose Internet Uplink"** (or diagnostic is automatically triggered when latency spikes or connection drops).
+1. User or Administrator clicks **"Diagnose and Fix Internet Uplink"** (or diagnostic is automatically triggered when latency spikes or connection drops).
 2. NetShield initializes its concurrent 4-hop diagnostic probe sequence:
    * **Hop 1 (Local NIC):** Validates the local loopback (`127.0.0.1`) and active network interface binding.
    * **Hop 2 (Default Gateway):** Sends an ICMP echo and Layer-2 ARP probe to the default gateway router (e.g., `192.168.1.1`).
@@ -347,7 +347,8 @@ This document unifies the **complete end-to-end operational flow** of NetShield.
    * **Hop 4 (Global WAN Uplink):** Dispatches a non-blocking HTTP HEAD request to a high-availability global endpoint (`http://connectivitycheck.gstatic.com/generate_204` and `https://1.1.1.1:443`).
 3. NetShield analyzes responses across all 4 hops concurrently within 1.5 seconds.
 4. NetShield renders a visual **4-Node Hop Ladder Cockpit** with green status badges, per-hop latency readouts, and a plain-English diagnosis: *"All 4 Hops Healthy — Local NIC, Gateway, DNS, and Global WAN are fully operational."*
-5. NetShield invokes `UC-08: Log Audit Event` to record the diagnostic telemetry in the audit ledger.
+5. NetShield matches any detected failure states against NetPrints Change Trees, automatically applies the corresponding self-healing cure (DNS auto-switch, DHCP lease renew, or RFC 8952 captive portal launch), and verifies connectivity restoration.
+6. NetShield invokes `UC-08: Log Audit Event` to record the diagnostic and remediation telemetry in the immutable SHA-256 audit ledger.
 
 ---
 
@@ -355,19 +356,23 @@ This document unifies the **complete end-to-end operational flow** of NetShield.
 
 * **What If 12.1: The user sees 'Wi-Fi Connected, No Internet' because an institutional captive portal requires login?**
   * *System Detection:* Hops 1, 2, and 3 pass, but Hop 4 (HTTP HEAD) receives an HTTP 302/307 Redirect response pointing to a campus authentication gateway (e.g., `https://portal.nu.edu.pk/login`).
-  * *NetShield Resolution:* NetShield identifies the exact captive portal state, marks Hop 4 as "Captive Interception (Yellow)", and presents a one-click button: *"Institutional Login Required — Click to open browser sign-in page"*.
+  * *NetShield Automated Remediation:* NetShield identifies the RFC 8952 captive portal state, bypasses browser HSTS/SSL warnings, and automatically launches the campus authentication session (or executes headless auto-login if student credentials are saved in SQLite).
 
-* **What If 12.2: The local Wi-Fi router / default gateway crashes or drops connections under heavy exam load?**
-  * *System Detection:* Hop 1 passes, but Hop 2 (Gateway `192.168.1.1`) fails with 100% packet loss and timeout.
-  * *NetShield Resolution:* NetShield highlights Hop 2 in bright red and diagnoses: *"Local Gateway Unreachable — Your Wi-Fi router is unresponsive or has dropped your IP lease. Advise restarting access point or re-authenticating Wi-Fi."*
-
-* **What If 12.3: Upstream DNS fails while direct IP internet routing remains operational?**
+* **What If 12.2: Upstream DNS fails while direct IP internet routing remains operational?**
   * *System Detection:* Hops 1 and 2 pass; Hop 4 direct IP ping (`1.1.1.1`) passes; but Hop 3 DNS hostname resolution times out or returns `SERVFAIL`.
-  * *NetShield Resolution:* NetShield highlights Hop 3 in red and diagnoses: *"DNS Server Failure — Internet uplink is physically alive, but configured DNS is offline. Suggest switching local adapter DNS to Cloudflare (1.1.1.1) or Google (8.8.8.8)."*
+  * *NetShield Automated Remediation:* Applying NetPrints Change Trees, NetShield automatically mutates local adapter DNS to Cloudflare (`1.1.1.1`) and flushes the OS DNS resolver cache, restoring web browsing in under 1 second without user intervention.
 
-* **What If 12.4: The ISP's external fiber cable is cut or upstream provider has a blackout?**
+* **What If 12.3: Stale IP lease or DHCP collision occurs when walking between university access points?**
+  * *System Detection:* Hop 1 detects APIPA (`169.254.x.x`) or an unroutable local gateway assignment.
+  * *NetShield Automated Remediation:* NetShield automatically executes an asynchronous DHCP lease release and renew (`ipconfig /renew` / netlink DHCP request), re-acquiring a valid IP from the local pool.
+
+* **What If 12.4: The local Wi-Fi router / default gateway crashes or drops connections under heavy exam load?**
+  * *System Detection:* Hop 1 passes, but Hop 2 (Gateway `192.168.1.1`) fails with 100% packet loss and timeout.
+  * *NetShield Automated Remediation:* NetShield checks for an active secondary network adapter (such as mobile hotspot or USB tethering) and automatically updates OS route metrics to restore instant connectivity, while dispatching a proctor alert via `UC-11`.
+
+* **What If 12.5: The ISP's external fiber cable is cut or upstream provider has a blackout?**
   * *System Detection:* Hops 1 and 2 (Local Gateway) pass with sub-2ms ping, but Hops 3 and 4 fail with `Network Unreachable` / timeouts.
-  * *NetShield Resolution:* NetShield confirms the local LAN and router are 100% healthy, isolates the root cause to external WAN, and displays: *"External ISP Uplink Outage — Local Wi-Fi is functional, but upstream ISP provider connection is disconnected."*
+  * *NetShield Automated Remediation:* NetShield isolates the root cause exclusively to the external WAN, prevents the user from making damaging local configuration changes, and generates an exportable, signed ISP Outage Telemetry Report with exact failure timestamps.
 
 ---
 
@@ -387,4 +392,4 @@ This document unifies the **complete end-to-end operational flow** of NetShield.
 | **UC-09 (Diagnose)** | Telemetry & Process Attribution| Wi-Fi vs. ISP buffer bloat differentiation, Steam/Torrent bandwidth hog PID isolation, total link loss. |
 | **UC-10 (Port Audit)** | Vulnerability Probing | Cleartext Telnet 23 sniffing risks, open SMB 445 code sharing during exams, service banner grabbing. |
 | **UC-11 (Broadcast)** | In-Band LAN Messaging | Wi-Fi client isolation bypass (UDP + SSE fallback), targeted single-student private notices. |
-| **UC-12 (Diagnose Uplink)** | Internet & Gateway Health Trace| 4-hop isolation (NIC $\rightarrow$ Gateway $\rightarrow$ DNS $\rightarrow$ WAN), captive portal redirect detection, ISP fiber blackout, DNS server failure. |
+| **UC-12 (Self-Healing Uplink)**| Auto-Remediate Internet Uplink | 4-hop trace + automated self-healing (NetPrints DNS shift, DHCP lease renew, RFC 8952 captive bypass, backup tethering failover). |

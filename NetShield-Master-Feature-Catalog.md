@@ -318,28 +318,28 @@ This document serves as the comprehensive, granular encyclopedia of all **100+ f
 
 ---
 
-## 🌐 13. UC-12: Diagnose Internet Uplink & Gateway Health (Multi-Hop Connectivity Sentinel)
+## 🌐 13. UC-12: Diagnose and Remediate Internet Uplink (Self-Healing Multi-Hop Sentinel)
 
 * **Concurrent 4-Hop Diagnostic Pipeline:** Probes 4 distinct connectivity tiers simultaneously in under 1.5 seconds: Local NIC loopback, Default Gateway, Public DNS Resolver, and Global WAN HTTP endpoint.
-  * **Linked Use Case:** `UC-12: Diagnose Internet Uplink & Gateway Health`
+  * **Linked Use Case:** `UC-12: Diagnose and Remediate Internet Uplink`
 * **Local Gateway Reachability & ARP Health Check:** Sends ICMP echo packets and Layer-2 ARP pings to the default router IP (e.g. `192.168.1.1`) to verify local switch and Wi-Fi access point health.
-  * **Linked Use Case:** `UC-12: Diagnose Internet Uplink & Gateway Health`
+  * **Linked Use Case:** `UC-12: Diagnose and Remediate Internet Uplink`
 * **Public DNS Resolver Responsiveness Probe:** Tests unauthenticated UDP port 53 socket resolution against redundant global DNS servers (`8.8.8.8` and `1.1.1.1`) to isolate domain lookup failures from raw routing issues.
-  * **Linked Use Case:** `UC-12: Diagnose Internet Uplink & Gateway Health`
+  * **Linked Use Case:** `UC-12: Diagnose and Remediate Internet Uplink`
 * **Global WAN Uplink Reachability Check:** Dispatches non-blocking HTTP HEAD requests to high-reliability global endpoints (`http://connectivitycheck.gstatic.com/generate_204` and `https://1.1.1.1:443`) to confirm end-to-end internet transit.
-  * **Linked Use Case:** `UC-12: Diagnose Internet Uplink & Gateway Health`
-* **Captive Portal Redirection Interception Detector:** Analyzes HTTP status codes (such as HTTP 302/307 redirects or university landing pages) to detect when "No Internet" is caused by an unauthenticated institutional captive portal.
-  * **Linked Use Case:** `UC-12: Diagnose Internet Uplink & Gateway Health`
-* **Zero-Credentials Diagnostic Operation:** Operates completely without needing router administrative passwords, SNMP community strings, or cloud management API keys.
-  * **Linked Use Case:** `UC-12: Diagnose Internet Uplink & Gateway Health`
-* **Root-Cause Plain-English Diagnostic Engine:** Synthesizes multi-hop results into clear, actionable recommendations (e.g., *"Local Gateway is healthy, but upstream ISP provider fiber connection is down"*).
-  * **Linked Use Case:** `UC-12: Diagnose Internet Uplink & Gateway Health`
-* **Interactive 4-Node Visual Hop Ladder Cockpit:** Renders a visual schematic showing the 4 connectivity hops with intuitive color-coded badges (Green = Healthy, Yellow = Degraded/Captive, Red = Failed) and exact round-trip latencies.
-  * **Linked Use Case:** `UC-12: Diagnose Internet Uplink & Gateway Health`
-* **Automated Background Gateway Health Heartbeat:** Periodically runs lightweight uplink health checks in the background, immediately flagging dropouts before users file support complaints.
-  * **Linked Use Case:** `UC-12: Diagnose Internet Uplink & Gateway Health`
-* **Uplink Diagnostic Audit Logging:** Commits every diagnostic execution, per-hop latency, and failure state to the SHA-256 tamper-evident ledger via `UC-08`.
-  * **Linked Use Case:** `UC-12: Diagnose Internet Uplink & Gateway Health`
+  * **Linked Use Case:** `UC-12: Diagnose and Remediate Internet Uplink`
+* **RFC 8952 Captive Portal Interception Detector:** Analyzes HTTP 302/307 redirects and query parameters to detect when "No Internet" is caused by an unauthenticated institutional captive portal, bypassing browser HSTS/SSL security warnings.
+  * **Linked Use Case:** `UC-12: Diagnose and Remediate Internet Uplink`
+* **NetPrints Automated DNS Auto-Shift & Flush:** Implements automated configuration Change Trees: if local DNS fails while the gateway is alive, NetShield automatically mutates adapter settings to Cloudflare (`1.1.1.1`) and flushes OS resolver cache with zero user friction.
+  * **Linked Use Case:** `UC-12: Diagnose and Remediate Internet Uplink`
+* **Automated DHCP Lease Renewal & Socket Re-bind:** Automatically detects APIPA (`169.254.x.x`) or IP lease conflicts when roaming between access points, triggering an automated release and renewal (`ipconfig /renew` / netlink DHCP request).
+  * **Linked Use Case:** `UC-12: Diagnose and Remediate Internet Uplink`
+* **RFC 8952 Direct / Headless Portal Authentication:** Automatically extracts the captive portal authentication URI and opens an isolated sign-in window (or performs headless login if student credentials are saved in SQLite).
+  * **Linked Use Case:** `UC-12: Diagnose and Remediate Internet Uplink`
+* **Automated Backup Interface Metric Failover:** If local Wi-Fi or router fails completely, NetShield checks for secondary interfaces (e.g., mobile hotspot or USB tethering) and automatically updates route metrics to restore immediate connectivity.
+  * **Linked Use Case:** `UC-12: Diagnose and Remediate Internet Uplink`
+* **Self-Healing Action Audit Logging:** Commits every diagnostic execution, per-hop latency, and automated remediation action to the SHA-256 tamper-evident ledger via `UC-08`.
+  * **Linked Use Case:** `UC-12: Diagnose and Remediate Internet Uplink`
 
 ---
 
@@ -359,5 +359,5 @@ This document serves as the comprehensive, granular encyclopedia of all **100+ f
 | **UC-09: Diagnose Network Performance** | **12** | Ping, jitter variance, packet loss, local app PID attribution. |
 | **UC-10: Audit Exposed Ports** | **10** | Telnet/SMB/FTP socket probe, service banners, risk scoring. |
 | **UC-11: Broadcast Subnet Notice** | **10** | In-band UDP broadcast, browser Server-Sent Events, exam timers. |
-| **UC-12: Diagnose Internet Uplink** | **10** | 4-hop probe (NIC $\rightarrow$ Gateway $\rightarrow$ DNS $\rightarrow$ WAN), captive portal check, ISP drop isolation. |
+| **UC-12: Diagnose & Remediate Uplink** | **10** | 4-hop probe + NetPrints Change Tree auto-healing (DNS, DHCP, RFC 8952 captive portal). |
 | **TOTAL ADVANCED FEATURES** | **124** | **100% Traceable to the 12 Core Use Cases** |

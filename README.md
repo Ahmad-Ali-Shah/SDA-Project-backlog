@@ -35,7 +35,7 @@ Engineered specifically for university computer laboratories and private organiz
 7. **Tamper-Evident SHA-256 Audit Ledger (`UC-05`, `UC-08`):** Implements cryptographic hash chaining:  
    `Hash[n] = SHA-256(BlockID[n] || Timestamp[n] || EventType[n] || Actor[n] || Payload[n] || Hash[n-1])`  
    Guarantees mathematically verifiable, non-repudiable audit trails for all security actions.
-8. **Multi-Hop Internet Uplink & Gateway Diagnostics (`UC-12`):** Directly resolves the widespread *"Connected without Internet"* failure across shared and institutional Wi-Fi via a 4-hop probe (NIC $\rightarrow$ Gateway $\rightarrow$ DNS $\rightarrow$ WAN), isolating router crashes, captive portal login requirements, and ISP fiber cuts without router admin credentials.
+8. **Multi-Hop Internet Uplink Diagnostics & Automated Self-Healing (`UC-12`):** Directly resolves the widespread *"Connected without Internet"* failure across shared and institutional Wi-Fi via a 4-hop probe (NIC $\rightarrow$ Gateway $\rightarrow$ DNS $\rightarrow$ WAN). Beyond diagnosis, NetShield executes **automated self-healing remediation** (NetPrints Change Trees: auto-switch DNS to 1.1.1.1, auto-renew DHCP socket leases, bypass RFC 8952 captive portal HSTS traps, or shift to backup tethering).
 
 ---
 
@@ -104,7 +104,7 @@ flowchart TB
 | **UC-09** | **Diagnose Network Performance**| User & Administrator | Primary Goal | Measures Wi-Fi ping, jitter, and packet loss while isolating culprit application processes. |
 | **UC-10** | **Audit Exposed Ports** | Network Administrator | Extends `UC-01` | Probes suspicious hosts for unencrypted Telnet 23, FTP 21, SMB 445, or plaintext HTTP. |
 | **UC-11** | **Broadcast Subnet Notice** | Network Administrator | Base Admin | Pushes urgent broadcast advisories (e.g. exam start, maintenance) via UDP + Web SSE. |
-| **UC-12** | **Diagnose Internet Uplink & Gateway Health** | Administrator & User | Base Goal | 4-hop diagnostic (NIC -> Gateway -> DNS -> WAN) diagnosing 'Connected without Internet' on shared Wi-Fi. |
+| **UC-12** | **Diagnose and Remediate Internet Uplink** | Administrator & User | Base Goal | 4-hop trace (NIC -> Gateway -> DNS -> WAN) with automated self-healing cures (DNS auto-shift, lease renew, RFC 8952 captive launch). |
 
 ---
 
