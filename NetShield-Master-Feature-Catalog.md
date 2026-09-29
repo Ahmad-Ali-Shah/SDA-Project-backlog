@@ -115,6 +115,8 @@ This document serves as the comprehensive, granular encyclopedia of all **100+ f
   * **Linked Use Case:** `UC-04: Monitor Subnet Traffic`
 * **Automated Sentinel Incident Auto-Logging:** Automatically packages confirmed network anomalies into JSON payloads and dispatches them to the cryptographic audit kernel.
   * **Linked Use Case:** `UC-04: Monitor Subnet Traffic`
+* **Datadog Watchdog-Style Dynamic Adaptive Baselines (3-Sigma Anomaly Engine):** Continuously learns the moving average and variance of subnet packet rates per hour/day, suppressing false alarms and firing alerts only when traffic surges exceed $3\sigma$ (standard deviations) above baseline.
+  * **Linked Use Case:** `UC-04: Monitor Subnet Traffic`
 
 ---
 
@@ -139,6 +141,8 @@ This document serves as the comprehensive, granular encyclopedia of all **100+ f
 * **Corrupt Block Quarantine Mechanism:** Flags tampered blocks without crashing the database, ensuring valid historical events remain inspectable.
   * **Linked Use Case:** `UC-05: Inspect Audit Ledger`
 * **Offline Ledger Verification Verifier:** Exports a standalone verification script so third-party auditors can verify the cryptographic chain on any computer without installing NetShield.
+  * **Linked Use Case:** `UC-05: Inspect Audit Ledger`
+* **Google Cloud-Style Temporal Digital Twin & "Time-Travel" Topology Playback:** Leverages time-versioned ledger entries in SQLite to provide an interactive historical timeline slider, letting administrators reconstruct the exact subnet topology and connected devices at any minute in the past (e.g., during an exam).
   * **Linked Use Case:** `UC-05: Inspect Audit Ledger`
 
 ---
@@ -210,6 +214,8 @@ This document serves as the comprehensive, granular encyclopedia of all **100+ f
 * **Disciplinary Evidence Package Builder:** Compiles the student's Roll Number, timestamp, violating port number, and socket connection proof into an incident dossier for the university disciplinary committee.
   * **Linked Use Case:** `UC-07B: Appeal Device Quarantine`
 * **Appeal Rate Limiter:** Limits students to 2 appeal attempts per 30 minutes to prevent malicious automated brute-force spamming of the verification engine.
+  * **Linked Use Case:** `UC-07B: Appeal Device Quarantine`
+* **NetBrain Triple-Defense Dispute Lifecycle (Assess-Probe-Verify):** Enforces a 3-stage validation pipeline: (1) *Assess Before* (matches appeal claims against historical ban rules), (2) *Probe During* (active non-blocking socket sweep against flagged port), and (3) *Verify After* (confirms compliance before lifting quarantine, or permanently commits fraudster MAC to blacklist).
   * **Linked Use Case:** `UC-07B: Appeal Device Quarantine`
 
 ---
@@ -340,6 +346,12 @@ This document serves as the comprehensive, granular encyclopedia of all **100+ f
   * **Linked Use Case:** `UC-12: Diagnose and Remediate Internet Uplink`
 * **Self-Healing Action Audit Logging:** Commits every diagnostic execution, per-hop latency, and automated remediation action to the SHA-256 tamper-evident ledger via `UC-08`.
   * **Linked Use Case:** `UC-12: Diagnose and Remediate Internet Uplink`
+* **Shanmughan/Verizon 5-Phase Closed-Loop Verification & Auto-Rollback:** After applying an autonomous configuration mutation (DNS switch or DHCP renew), NetShield re-queries the global WAN canary within 500ms. If connectivity is restored, the cure is verified; if the fix fails, NetShield automatically rolls back to original adapter settings to guarantee zero system damage.
+  * **Linked Use Case:** `UC-12: Diagnose and Remediate Internet Uplink`
+* **Datadog Watchdog Causal Chain RCA Graph Generator:** Constructs and renders an end-to-end causal chain diagram on the UI ($H_{NIC} \rightarrow H_{GW} \rightarrow H_{DNS} \rightarrow H_{WAN}$), separating root causes from cascading browser symptoms so users instantly understand why internet failed.
+  * **Linked Use Case:** `UC-12: Diagnose and Remediate Internet Uplink`
+* **TM Forum Level-3 Autonomy Maturity Monitor:** Displays a real-time autonomy gauge in the UI header confirming NetShield's active operational status as a TM Forum Level 3 Conditional Autonomous Network for edge subnets.
+  * **Linked Use Case:** `UC-12: Diagnose and Remediate Internet Uplink`
 
 ---
 
@@ -360,4 +372,4 @@ This document serves as the comprehensive, granular encyclopedia of all **100+ f
 | **UC-10: Audit Exposed Ports** | **10** | Telnet/SMB/FTP socket probe, service banners, risk scoring. |
 | **UC-11: Broadcast Subnet Notice** | **10** | In-band UDP broadcast, browser Server-Sent Events, exam timers. |
 | **UC-12: Diagnose & Remediate Uplink** | **10** | 4-hop probe + NetPrints Change Tree auto-healing (DNS, DHCP, RFC 8952 captive portal). |
-| **TOTAL ADVANCED FEATURES** | **124** | **100% Traceable to the 12 Core Use Cases** |
+| **TOTAL ADVANCED FEATURES** | **130+** | **100% Traceable to the 12 Core Use Cases (2026 Enhanced)** |
