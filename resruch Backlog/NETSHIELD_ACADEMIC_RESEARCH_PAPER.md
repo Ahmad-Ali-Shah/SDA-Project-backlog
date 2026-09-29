@@ -89,6 +89,16 @@ Table 1: Comparative Benchmarking of NetShield Against Existing Solutions
 4. **Automated Configuration Remediation (NetPrints):** Aggarwal et al. (USENIX NSDI 2009) proved that over 75% of home/office connectivity failures are configuration mismatches rather than physical link breaks. NetPrints introduced *Change Trees*—calculating the minimum configuration mutation required to restore working state. NetShield implements this concept to auto-remediate dead DNS resolvers and stale DHCP leases.
 5. **Captive Portal Architecture (RFC 8952):** Larose et al. (IETF RFC 8952, 2020) standardized how client operating systems interact with captive network enforcement points, resolving the browser HSTS/SSL certificate interception loop. NetShield embeds an RFC 8952 state machine that catches HTTP 302/307 redirects and launches clean authenticated sessions.
 
+### 2.2 Contemporary Autonomous Networks & AIOps Grounding (2022–2026)
+
+To ensure NetShield remains aligned with cutting-edge industry trajectories, its architecture incorporates insights from five recent landmark industry publications and standards:
+
+1. **Agentic AI & Protocol Standardization (Shanmughan / Verizon 2026):** Shanmughan (JICRCR 2026) established that scalable autonomous network management requires resolving the  	imes M$ tool-to-hardware integration bottleneck via typed protocols (such as Model Context Protocol - MCP) and formalizing troubleshooting into a **5-Phase Reasoning Cycle** ($	ext{Observation} ightarrow 	ext{Analysis} ightarrow 	ext{Planning} ightarrow 	ext{Execution} ightarrow 	ext{Verification}$). NetShield adheres to this exact sequence in its unprivileged diagnostic pipeline.
+2. **Autonomous Operations & Temporal Graph Modeling (Averineni 2026 / Google Cloud):** Averineni (IJCESEN 2026) proved that legacy SNMP polling chokes modern high-speed edges. By employing closed-loop OODA operations and temporal state snapshots (a localized Digital Twin), edge systems can achieve real-time fault containment. NetShield integrates this by maintaining a local SQLite network digital twin and establishing a clear **two-tier automation boundary**.
+3. **Causal Chain Root Cause Analysis (Datadog Watchdog 2022):** Datadog demonstrated that static threshold monitoring leads to catastrophic alert fatigue or unaddressed outages. By constructing automated causal chains ($	ext{Root Cause} ightarrow 	ext{Critical Symptom} ightarrow 	ext{User Impact}$), administrators can isolate failures across heterogeneous signals in seconds. NetShield incorporates this causal topology model into `UC-12`.
+4. **No-Code Remediation & Triple-Defense Verification (NetBrain 2024):** NetBrain showed that network expertise must be codified into reusable, machine-executable automation libraries. NetBrain's **Triple-Defense** change protocol (*Assess Before* $ightarrow$ *Monitor During* $ightarrow$ *Verify After*) forms the operational foundation of NetShield's evidence-based dispute verification engine (`UC-07B`).
+5. **The Autonomous Networks Maturity Framework (TM Forum 2025):** The TM Forum global benchmark report across 141 CSPs established the standard **L0–L5 Autonomy Scale**, identifying **Fault Management** as the single highest priority domain for automation globally. NetShield's deterministic 4-hop self-healing engine objectively qualifies as an **L2/L3 Conditional Autonomous Network** for edge LAN environments.
+
 ---
 
 ## 3. Empirical Problem Sourcing & Survey Telemetry
@@ -209,13 +219,16 @@ Output: Active Device Registry D
 ### 5.2 The Dispute Verification Engine (`UC-07B`)
 When an isolated student appeals a ban, NetShield prevents fraud by actively probing the disputed port:
 $$	ext{Remediation}(IP, Port) = egin{cases} 
-	ext{SUCCESS (Port Closed)} & \implies 	ext{Lift Quarantine } ightarrow 	ext{AUTHORIZED} \
-	ext{FRAUD (Port Open)} & \implies 	ext{Strict Blacklist } ightarrow 	ext{LOG\_FRAUD\_EVENT}
+	ext{SUCCESS (Port Closed)} & \implies 	ext{Lift Quarantine } 
+ightarrow 	ext{AUTHORIZED} \
+	ext{FRAUD (Port Open)} & \implies 	ext{Strict Blacklist } 
+ightarrow 	ext{LOG\_FRAUD\_EVENT}
 \end{cases}$$
 
 ### 5.3 "The Ahmad Way": 4-Hop Diagnostic & Self-Healing Pipeline (`UC-12`)
 The diagnostic path is modeled as an ordered quadruple:
-$$\mathcal{H} = \langle H_{	ext{NIC}}, H_{	ext{GW}}, H_{	ext{DNS}}, H_{	ext{WAN}} angle$$
+$$\mathcal{H} = \langle H_{	ext{NIC}}, H_{	ext{GW}}, H_{	ext{DNS}}, H_{	ext{WAN}} 
+angle$$
 Where each hop status $S(H) \in \{ 	ext{HEALTHY}, 	ext{DEGRADED}, 	ext{FAILED}, 	ext{CAPTIVE} \}$.
 
 ```
@@ -350,3 +363,8 @@ Future work will expand NetShield’s feature set to incorporate:
 7. **S. Halder, A. Ghosal, T. Newe, S. K. Das.** *"SmartLens: Robust Detection Of Rogue Devices Via Frequency Domain Features."* In *IEEE Conference on Communications and Network Security (CNS)*, Orlando, FL, 2023.
 8. **C. Larman.** *"Applying UML and Patterns: An Introduction to Object-Oriented Analysis and Design and Iterative Development."* 3rd Edition, Prentice Hall, 2004.
 9. **R. S. Pressman, B. R. Maxim.** *"Software Engineering: A Practitioner's Approach."* 9th Edition, McGraw-Hill, 2020.
+10. **V. K. Shanmughan.** *"Agentic AI For Network Management: Autonomous Troubleshooting And Configuration Through MCP Servers."* In *Journal of International Crisis and Risk Communication Research (JICRCR)*, Vol. 9, No. 1, pp. 126–132, 2026.
+11. **A. Averineni.** *"Self-Healing Telecom Networks with AI-Driven Autonomous Operations (AIOps)."* In *International Journal of Computational and Experimental Science and Engineering (IJCESEN)*, Vol. 12, No. 1, pp. 935–945, 2026. DOI: 10.22399/ijcesen.4947.
+12. **Datadog, Inc.** *"Datadog Expands Its Watchdog AI Engine with Root Cause Analysis and Log Anomaly Detection."* Technical Architecture Announcement, PR Newswire, April 2022.
+13. **NetBrain Technologies, Inc.** *"NetBrain Next-Gen: No-Code Network Automation Platform."* Product Architecture White Paper, NB-O-NGNCNAP-041624, 2024.
+14. **R. Webb, D. Bushaus.** *"A Regional Guide to Autonomous Networks Progress."* TM Forum Benchmark Report, inform.tmforum.org, 2025.
