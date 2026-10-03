@@ -1,14 +1,51 @@
-# Use Case UC-10: Audit Exposed Ports (Vulnerability Inspection)<br>
-| Use Case Section | Comment |
-| :--- | :--- |
-| **Use Case Name:** | Audit Exposed Ports (Vulnerability Inspection) |
-| **Scope:** | NetShield LAN Sentinel Desktop Application |
-| **Level:** | User-Goal |
-| **Primary Actor:** | Network Administrator (IT / Proctor) |
-| **Stakeholders and Interests:** | Network Administrator: Demands fast, non-intrusive security audits of suspicious or unclassified devices to detect dangerous services (unencrypted Telnet, SMB shares, vulnerable HTTP servers).<br>Subnet Devices: Must not experience denial of service or crashing due to malformed socket floods.<br>Compliance Auditor: Requires documented proof of open ports and protocol versions for forensic records. |
-| **Main Success Scenario:** | <table style="width:100%; border-collapse: collapse;"><thead><tr style="background-color:#4a154b; color:white;"><th style="padding:6px; border:1px solid #ccc; width:50%;">Actor Action</th><th style="padding:6px; border:1px solid #ccc; width:50%;">System Response</th></tr></thead><tbody><tr><td style="padding:6px; border:1px solid #ccc; vertical-align:top;">1-Administrator selects an active endpoint from the discovered device roster and triggers 'Audit Exposed Ports'.</td><td style="padding:6px; border:1px solid #ccc; vertical-align:top;"></td></tr><tr><td style="padding:6px; border:1px solid #ccc; vertical-align:top;"></td><td style="padding:6px; border:1px solid #ccc; vertical-align:top;">2-System loads the targeted port profile (Curated Fast Profile: 21-FTP, 22-SSH, 23-Telnet, 80-HTTP, 443-HTTPS, 445-SMB, 3389-RDP, 8080-AltHTTP).</td></tr><tr><td style="padding:6px; border:1px solid #ccc; vertical-align:top;"></td><td style="padding:6px; border:1px solid #ccc; vertical-align:top;">3-System creates a non-blocking asynchronous Java SocketChannel worker pool and initiates parallel TCP connection attempts with a 500ms timeout per port.</td></tr><tr><td style="padding:6px; border:1px solid #ccc; vertical-align:top;"></td><td style="padding:6px; border:1px solid #ccc; vertical-align:top;">4-For each established socket, system grabs the service greeting banner (if emitted) to extract protocol headers.</td></tr><tr><td style="padding:6px; border:1px solid #ccc; vertical-align:top;"></td><td style="padding:6px; border:1px solid #ccc; vertical-align:top;">5-System evaluates open ports against security risk rules (e.g. Telnet 23 = Critical Cleartext, SMB 445 = High Lateral Movement Risk).</td></tr><tr><td style="padding:6px; border:1px solid #ccc; vertical-align:top;"></td><td style="padding:6px; border:1px solid #ccc; vertical-align:top;">6-System includes UC-08: Log Audit Event to commit vulnerability findings into the tamper-evident SHA-256 audit ledger.</td></tr><tr><td style="padding:6px; border:1px solid #ccc; vertical-align:top;"></td><td style="padding:6px; border:1px solid #ccc; vertical-align:top;">7-System presents the vulnerability scorecard in the device inspector modal, highlighting critical security flags.</td></tr></tbody></table> |
-| **Extensions:** | • 3a. Target endpoint firewall drops packets silently, causing connection timeouts:<br>   3a.1. System marks port as 'Filtered / Silent Drop' after 500ms threshold without blocking subsequent probes.<br>   3a.2. Scan proceeds to next port in queue.<br><br>• 4a. Service banner contains binary or unrecognized handshake characters:<br>   4a.1. System sanitizes payload to alphanumeric hex representation.<br>   4a.2. System tags service as 'Unknown Custom Protocol' with recorded port number.<br><br>• 5a. Critical unencrypted port detected (e.g., Telnet 23 or unauthenticated SMB):<br>   5a.1. System flags device with a high-priority security badge.<br>   5a.2. System suggests immediate quarantine via UC-02: Quarantine Rogue Device.<br><br> |
-| **Pre-conditions:** | 1. Target endpoint is active on the local subnet with a verified IP address.<br>2. NetShield possesses local socket creation privileges on the host OS. |
-| **Post conditions:** | 1. Port scan results and service banner details are updated in the SQLite `device_ports` table.<br>2. Device risk score is recomputed based on detected exposed services.<br>3. An immutable audit entry is committed via UC-08: Log Audit Event. |
-| **Special Requirements:** | 1. Rapid execution: 8-port security profile scan must complete in under 1.5 seconds per endpoint.<br>2. Rate-limited non-aggressive probing: sockets must be closed cleanly via `socket.close()` immediately following handshake to prevent host socket starvation.<br>3. Zero payload exploitation: no penetration payloads sent; probe strictly limited to RFC connection handshakes. |
-| **Technology and Data Variations List:** | 1. Asynchronous socket probing via `java.nio.channels.SocketChannel` using `Selector` event loops.<br>2. Configurable port inspection profiles: Standard IT (8 ports) vs Complete Lab Scan (top 100 ports). |
+# Use Case UC-10: Audit Exposed Ports (Vulnerability Inspection)
+
+## Use Case Details
+
+- **Use Case Name:** Audit Exposed Ports (Vulnerability Inspection)
+- **Scope:** NetShield  Desktop Application
+- **Level:** User-Goal
+- **Primary Actor:** Network Administrator (IT / Proctor)
+
+## Stakeholders and Interests
+
+- **Network Administrator:** Demands fast, non-intrusive security audits of suspicious or unclassified devices to detect dangerous services..
+- **Devices:** Must not experience denial of service.
+- **Compliance Auditor:** Requires documented proof of open ports and protocol versions for forensic records.
+
+## Pre-conditions
+
+1. Target endpoint is active on the local subnet with a verified IP address.
+2. NetShield possesses local socket creation privileges on the host OS.
+
+## Main Success Scenario
+
+| Actor Action |
+| :--- |
+| 1. Administrator selects an active endpoint from the discovered device roster and triggers 'Audit Exposed Ports'. |
+| 2. System loads the targeted port profile. | |
+| 3. System evaluates open ports against security risk rules. |
+| 4. System audit event to commit vulnerability findings into the tamper-evident SHA-256 audit ledger. |
+| 5. System presents the vulnerability scorecard in the device inspector modal, highlighting critical security flags. |
+
+## Extensions
+
+
+- **3a. Critical unencrypted port detected:**
+  - 3a.1. System flags device with a high-priority security badge.
+  - 3a.2. System suggests immediate quarantine via Quarantine Rogue Device.
+
+## Post-conditions
+
+1. Port scan results and service banner details are updated in the DB.
+2. Device risk score is recomputed based on detected exposed services.
+3. The event is audited
+
+## Special Requirements
+
+1. Rapid execution: 8-port security profile scan must complete in under 1.5 seconds per endpoint.
+3. Zero payload exploitation:probe strictly limited to RFC connection handshakes.
+
+## Technology and Data Variations List
+
+1. Desktop Application

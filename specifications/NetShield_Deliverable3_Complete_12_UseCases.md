@@ -1,26 +1,26 @@
-# NetShield: Local Area Network Governance & Anomaly Sentinel
+# NetShield: Local Area Network Governance and Anomaly Sentinel
 
-## Deliverable 3: Complete Use Case Model & Specifications (12 Use Cases)<br>
-**Course:** Software Design and Architecture (CS-3004), Section E  
-**Institution:** FAST National University of Computer and Emerging Sciences, Islamabad  
-**Group Members:**
-- **Ahmad Ali Shah** (Roll Number: `25i-0817`)
-- **Muhammad Osaid Zahid** (Roll Number: `25i-0576`)  
-**Date:** September 2026  <br>
+## Deliverable 3: Complete Use Case Model and Specifications (12 Use Cases)
+
+- **Course:** Software Design and Architecture (CS-3004), Section E
+- **Institution:** FAST National University of Computer and Emerging Sciences, Islamabad
+- **Group Members:**
+  - **Ahmad Ali Shah** (Roll Number: `25i-0817`)
+  - **Muhammad Osaid Zahid** (Roll Number: `25i-0576`)
+- **Date:** September 2026
 
 ---
 
-# Part One: Use Case Diagram & Architecture Model (20 Marks)<br>
-
+## Part One: Use Case Diagram and Architecture Model 
 ### 1.1 Diagram Specifications
-- **System Boundary:** Highlighted by the enclosing rectangle labeled **"NetShield LAN Sentinel & Governance System Boundary"**.
+- **System Boundary:** Highlighted by the enclosing rectangle labeled **"NetShield LAN Sentinel and Governance System Boundary"**.
 - **Actors Involved:**
   - **`Network Administrator (Primary IT Operator / Proctor)`:** Primary desktop operator managing network sentinel policies, device authorization, rogue quarantine, exposed port audits, database backups, and broadcast notices.
   - **`User (Student / Lab Device Owner)`:** Primary client-side operator utilizing self-service identity onboarding and multi-tier network performance diagnostics (Wi-Fi ping, jitter, and process attribution).
   - **`OS Network System <<system>>`:** Secondary external system actor providing low-level socket counters and ARP cache tables.
 - **Actor Associations:** Clean, non-crossing direct associations connecting actors strictly to their base operational goals.
 - **Use Case Relationships:**
-  - `<<include>>`: Factored-out mandatory subfunction (`UC-08: Log Audit Event`) called by security-critical use cases (`UC-02: Quarantine Rogue Device`, `UC-10: Audit Exposed Ports`, `UC-12: Diagnose Internet Uplink & Gateway Health`).
+  - `<<include>>`: Factored-out mandatory subfunction (`UC-08: Log Audit Event`) called by security-critical use cases (`UC-02: Quarantine Rogue Device`, `UC-10: Audit Exposed Ports`, `UC-12: Diagnose Internet Uplink and Gateway Health`).
   - `<<extend>>`: Conditional branching from base use cases with explicit business triggers:
     - `UC-02: Quarantine Rogue Device` extends `UC-01` on condition `[Unrecognized Device Detected]`.
     - `UC-03: Profile and Authorize Device` extends `UC-01` on condition `[Device Approved]`.
@@ -28,229 +28,731 @@
     - `UC-06: Export Compliance Report` extends `UC-05` on condition `[on export request]`.
 - **Group Member Identification:** Prominently placed in the dedicated metadata box in the lower-right quadrant of the diagram.
 
-### 1.2 Diagram Files
-- **XML Modeling File:** Located at `Untitled Diagram.drawio.xml` (ready to open/export in [diagrams.net](https://app.diagrams.net)).
-- **High-Resolution Visual Preview:** Located at `NetShield_Deliverable3_Masterpiece_Diagram.png`.
-
 ---
 
-# Part Two: Fully Dressed Use Case Specifications (120 Marks)<br>
+## Part Two: Fully Dressed Use Case Specifications 
 Below are the **exactly 12 complete use cases** formatted strictly according to Craig Larman's *Applying UML and Patterns (3rd Edition)* and the course lecture slide template (featuring the exact two-column **Actor Action** vs. **System Response** layout).
 
 ---
 
 
-# Use Case UC-01: Scan Network Devices (Audit Subnet Endpoints)<br>
-| Use Case Section | Comment |
-| :--- | :--- |
-| **Use Case Name:** | Scan Network Devices (Audit Subnet Endpoints) |
-| **Scope:** | NetShield LAN Sentinel Desktop Application |
-| **Level:** | User-Goal |
-| **Primary Actor:** | Network Administrator (IT / Proctor) |
-| **Stakeholders and Interests:** | Network Administrator: Demands complete, real-time visibility into all active physical and virtual hardware endpoints attached to the local subnet.<br>Device Owners (Students / Staff): Require accurate representation of their connected hardware without false-positive rogue alerts.<br>External / Supporting Actor (OS Network System): Provides low-level ARP cache and network interface socket bindings. |
-| **Main Success Scenario:** | <table style="width:100%; border-collapse: collapse;"><thead><tr style="background-color:#4a154b; color:white;"><th style="padding:6px; border:1px solid #ccc; width:50%;">Actor Action</th><th style="padding:6px; border:1px solid #ccc; width:50%;">System Response</th></tr></thead><tbody><tr><td style="padding:6px; border:1px solid #ccc; vertical-align:top;">1-Administrator initiates the subnet audit by selecting the 'Scan Subnet' action on the dashboard.</td><td style="padding:6px; border:1px solid #ccc; vertical-align:top;"></td></tr><tr><td style="padding:6px; border:1px solid #ccc; vertical-align:top;"></td><td style="padding:6px; border:1px solid #ccc; vertical-align:top;">2-System queries the local network adapter to obtain the subnet CIDR block, local IP, and gateway coordinates.</td></tr><tr><td style="padding:6px; border:1px solid #ccc; vertical-align:top;">3-Administrator confirms the target CIDR range or inputs custom subnet parameters.</td><td style="padding:6px; border:1px solid #ccc; vertical-align:top;"></td></tr><tr><td style="padding:6px; border:1px solid #ccc; vertical-align:top;"></td><td style="padding:6px; border:1px solid #ccc; vertical-align:top;">4-System executes non-blocking asynchronous ICMP/UDP echo sweeps across all hosts in the target CIDR.</td></tr><tr><td style="padding:6px; border:1px solid #ccc; vertical-align:top;"></td><td style="padding:6px; border:1px solid #ccc; vertical-align:top;">5-System queries the OS ARP cache table to extract Layer-2 MAC addresses for all responding IP endpoints.</td></tr><tr><td style="padding:6px; border:1px solid #ccc; vertical-align:top;"></td><td style="padding:6px; border:1px solid #ccc; vertical-align:top;">6-System inspects the IEEE OUI database to resolve manufacturer identity and evaluates Bit-1 of the first MAC octet to classify address type (Global vs Locally Administered / Randomized).</td></tr><tr><td style="padding:6px; border:1px solid #ccc; vertical-align:top;"></td><td style="padding:6px; border:1px solid #ccc; vertical-align:top;">7-System renders the updated active device roster in the JavaFX cockpit, highlighting newly discovered and rogue endpoints.</td></tr></tbody></table> |
-| **Extensions:** | • 3a. Custom CIDR range is malformed or outside active network mask:<br>   3a.1. System highlights invalid subnet syntax and prompts for correction.<br>   3a.2. Administrator corrects CIDR and resumes scan.<br><br>• 4a. ICMP ping sweep is blocked by client personal firewalls:<br>   4a.1. System automatically falls back to lightweight UDP port 53/137 discovery packets to trigger passive ARP table population.<br>   4a.2. System proceeds to harvest responding ARP entries.<br><br>• 5a. Operating system ARP table read returns empty or permission denied:<br>   5a.1. System logs OS access warning and retries via local Java `InetAddress.isReachable()` fallback.<br>   5a.2. System displays partial Layer-3 results.<br><br> |
-| **Pre-conditions:** | 1. NetShield application is launched with local network interface access permissions.<br>2. Host machine is connected to an active Layer-2/Layer-3 IPv4 subnet.<br>3. Local SQLite database connection is established. |
-| **Post conditions:** | 1. Discovered active endpoints are updated in the SQLite `devices` registry with IP, MAC, hostname, and timestamp.<br>2. Bit-1 of each MAC address is evaluated to classify hardware as Physical vs Randomized.<br>3. Any newly discovered unrecognized MAC addresses trigger staged security alerts. |
-| **Special Requirements:** | 1. Subnet sweep of a standard /24 subnet (254 hosts) must complete in under 5.0 seconds.<br>2. User interface must remain responsive at 60 FPS during sweep execution via JavaFX background Task threads.<br>3. Zero network packet flooding: probe rates capped at 100 packets/sec to prevent network congestion. |
-| **Technology and Data Variations List:** | 1. OS ARP retrieval via `ProcessBuilder('arp -a')` or `ip neigh` on Linux/macOS/Windows.<br>2. IEEE OUI lookup via embedded SQLite local vendor prefix index (`oui_vendors.db`). |
+### Use Case UC-01: Scan Network Devices (Audit Subnet Endpoints)
+
+#### Use Case Details
+
+- **Use Case Name:** Scan Network Devices (Audit Subnet Endpoints)
+- **Scope:** NetShield Desktop Application
+- **Level:** User-Goal
+- **Primary Actor:** Network Administrator (IT / Proctor)
+
+#### Stakeholders and Interests
+
+- **Network Administrator:** Demands complete, real-time visibility iof the network.
+- **Device Owners (Students / Staff):** Require accurate representation of their connected hardware without false-positive rogue alerts.
+
+#### Pre-conditions
+
+1. NetShield application is launched with local network interface access permissions.
+2. Host machine is connected to an active IPv4 subnet.
+3. Local SQLite database connection is established.
+
+#### Main Success Scenario
+
+| Actor Action |
+| :--- |
+| 1. Administrator initiates the subnet audit by selecting the 'Scan Subnet' action on the dashboard. |
+| 2. System queries the local network adapter to obtain the subnet , local IP, and deafult gateway. |
+| 3. Administrator confirms the target subnet range or inputs custom subnet parameters. |
+| 4. System executes ICMP echo sweeps across all hosts in the target subnet. |
+| 5. System queries the OS ARP cache table to extract MAC addresses for all responding IP endpoints. |
+| 6. System inspects the database to resolve manufacturer identity and classifies address type (Global vs Locally Administered / Randomized). |
+| 7. System renders the updated active device roster in the UI, highlighting newly discovered and rogue endpoints. |
+
+#### Extensions
+
+- **3a. Custom CIDR range is malformed or outside active network mask:**
+  - 3a.1. System highlights invalid subnet syntax and prompts for correction.
+  - 3a.2. Administrator corrects CIDR and resumes scan.
+- **4a. ICMP ping sweep is blocked by client personal firewalls:**
+  - 4a.1. System automatically falls back to lightweight UDP port 53/137 discovery packets for ARP table population.
+  - 4a.2. System proceeds to harvest responding ARP entries.
+
+#### Post-conditions
+
+1. Discovered active endpoints are updated in the SQLite `devices` registry with IP, MAC, hostname, and timestamp.
+2. Bit-1 of each MAC address is evaluated to classify hardware as Physical vs Randomized.
+3. Any newly discovered unrecognized MAC addresses trigger staged security alerts.
+
+#### Special Requirements
+
+1. Subnet sweep of a standard /24 subnet (254 hosts) must complete in under 5.0 seconds.
+
+#### Technology and Data Variations List
+
+1. Desktop Application
 
 ---
 
 
-# Use Case UC-02: Quarantine Rogue Device<br>
-| Use Case Section | Comment |
-| :--- | :--- |
-| **Use Case Name:** | Quarantine Rogue Device |
-| **Scope:** | NetShield LAN Sentinel Desktop Application |
-| **Level:** | User-Goal |
-| **Primary Actor:** | Network Administrator (IT / Proctor) |
-| **Stakeholders and Interests:** | Network Administrator: Wants immediate, fail-safe isolation of unauthorized or suspicious devices to protect network resources.<br>Compliance Auditor: Requires non-repudiable audit records of all isolation actions.<br>Target Device Owner: Is alerted to unauthorized status upon connection attempt. |
-| **Main Success Scenario:** | <table style="width:100%; border-collapse: collapse;"><thead><tr style="background-color:#4a154b; color:white;"><th style="padding:6px; border:1px solid #ccc; width:50%;">Actor Action</th><th style="padding:6px; border:1px solid #ccc; width:50%;">System Response</th></tr></thead><tbody><tr><td style="padding:6px; border:1px solid #ccc; vertical-align:top;">1-Administrator selects an unrecognized or high-risk device from the cockpit roster.</td><td style="padding:6px; border:1px solid #ccc; vertical-align:top;"></td></tr><tr><td style="padding:6px; border:1px solid #ccc; vertical-align:top;"></td><td style="padding:6px; border:1px solid #ccc; vertical-align:top;">2-System displays the device security inspector detailing MAC address, randomized status, IP history, and risk score.</td></tr><tr><td style="padding:6px; border:1px solid #ccc; vertical-align:top;">3-Administrator commands the system to isolate the endpoint by triggering 'Quarantine Device'.</td><td style="padding:6px; border:1px solid #ccc; vertical-align:top;"></td></tr><tr><td style="padding:6px; border:1px solid #ccc; vertical-align:top;"></td><td style="padding:6px; border:1px solid #ccc; vertical-align:top;">4-System prompts the administrator to select a quarantine policy profile (e.g. Total Blacklist, Captive Portal Redirect, or Bandwidth Restrict).</td></tr><tr><td style="padding:6px; border:1px solid #ccc; vertical-align:top;">5-Administrator specifies policy parameters and confirms the quarantine command.</td><td style="padding:6px; border:1px solid #ccc; vertical-align:top;"></td></tr><tr><td style="padding:6px; border:1px solid #ccc; vertical-align:top;"></td><td style="padding:6px; border:1px solid #ccc; vertical-align:top;">6-System updates the device entity status to 'QUARANTINED' in local SQLite persistence.</td></tr><tr><td style="padding:6px; border:1px solid #ccc; vertical-align:top;"></td><td style="padding:6px; border:1px solid #ccc; vertical-align:top;">7-System invokes UC-08 (Log Audit Event) to record the cryptographic tamper-evident quarantine record.</td></tr><tr><td style="padding:6px; border:1px solid #ccc; vertical-align:top;"></td><td style="padding:6px; border:1px solid #ccc; vertical-align:top;">8-System generates copy-ready gateway ACL / iptables isolation scripts and displays visual quarantine confirmation on the cockpit.</td></tr></tbody></table> |
-| **Extensions:** | • 5a. Administrator cancels the quarantine action before confirmation:<br>   5a.1. System aborts rule generation and restores cockpit view without state alteration.<br><br>• 7a. UC-08 (Log Audit Event) encounters persistent database write lock contention:<br>   7a.1. System caches audit event in encrypted in-memory fail-safe queue and displays warning.<br>   7a.2. System proceeds to step 8.<br><br> |
-| **Pre-conditions:** | 1. At least one unverified, unrecognized, or policy-violating device is displayed in the active device roster.<br>2. NetShield rule generation engine is initialized. |
-| **Post conditions:** | 1. Target device state in the SQLite registry is updated to 'QUARANTINED'.<br>2. Staged gateway isolation rules (iptables / MikroTik RouterOS ACLs / ARP lockdown commands) are generated and exported.<br>3. UC-08 (Log Audit Event) is executed, cryptographically recording the isolation event in the SHA-256 audit ledger. |
-| **Special Requirements:** | 1. Zero client software required on quarantined target endpoint (agentless governance).<br>2. Staged ACL generation must support OpenWRT, MikroTik RouterOS, and Linux iptables syntax.<br>3. State change must reflect on UI within 100 milliseconds. |
-| **Technology and Data Variations List:** | 1. Isolation script formats: RouterOS `/ip firewall filter add chain=forward src-mac-address=... action=drop`, Linux `iptables -A FORWARD -m mac --mac-source ... -j DROP`. |
+### Use Case UC-02: Quarantine Rogue Device
+
+#### Use Case Details
+
+- **Use Case Name:** Quarantine Rogue Device
+- **Scope:** NetShield Desktop Application
+- **Level:** User-Goal
+- **Primary Actor:** Network Administrator (IT / Proctor)
+
+#### Stakeholders and Interests
+
+- **Network Administrator:** Wants immediate, fail-safe isolation of unauthorized or suspicious devices to protect network resources.
+- **Compliance Auditor:** Requires non-repudiable audit records of all isolation actions.
+- **Target Device Owner:** Is alerted to unauthorized status upon connection attempt.
+
+#### Pre-conditions
+
+1. At least one unverified, unrecognized, or policy-violating device is displayed in the active device roster.
+
+#### Main Success Scenario
+
+| Actor Action |
+| :--- |
+| 1. Administrator selects an unrecognized or high-risk device from the roster. |
+| 2. System displays the device security inspector detailing MAC address, randomized status, IP history, and risk score. |
+| 3. Administrator commands the system to isolate the device by triggering 'Quarantine Device'. |
+| 4. System prompts the administrator to select a quarantine policy profile (e.g. Total Blacklist, Captive Portal Redirect, or Bandwidth Restrict). |
+| 5. Administrator specifies policy parameters and confirms the quarantine command. |
+| 6. System updates the device entity status to 'QUARANTINED' . |
+| 7. System audits the event. |
+| 8. System generates ACL and displays visual quarantine confirmation on the cockpit. |
+
+#### Extensions
+
+- **5a. Administrator cancels the quarantine action before confirmation:**
+  - 5a.1. System aborts rule generation and restores cockpit view without state alteration.
+
+#### Post-conditions
+
+1. Target device state in the DB is updated.
+2. Staged gateway isolation rules are generated and exported.
+3. The event is recorded
+
+#### Special Requirements
+
+3. State change must reflect on UI within 100 milliseconds.
+
+#### Technology and Data Variations List
+
+Desktop Application
 
 ---
 
 
-# Use Case UC-03: Profile and Authorize Device<br>
-| Use Case Section | Comment |
-| :--- | :--- |
-| **Use Case Name:** | Profile and Authorize Device |
-| **Scope:** | NetShield LAN Sentinel Desktop Application |
-| **Level:** | User-Goal |
-| **Primary Actor:** | Network Administrator (IT / Proctor) |
-| **Stakeholders and Interests:** | Network Administrator: Needs an organized, accountable mechanism to approve legitimate laptops, lab equipment, and mobile devices.<br>Device Owner: Requires unrestricted access to local subnet resources and Internet gateway. |
-| **Main Success Scenario:** | <table style="width:100%; border-collapse: collapse;"><thead><tr style="background-color:#4a154b; color:white;"><th style="padding:6px; border:1px solid #ccc; width:50%;">Actor Action</th><th style="padding:6px; border:1px solid #ccc; width:50%;">System Response</th></tr></thead><tbody><tr><td style="padding:6px; border:1px solid #ccc; vertical-align:top;">1-Administrator identifies an unverified or newly claimed device in the cockpit pending queue.</td><td style="padding:6px; border:1px solid #ccc; vertical-align:top;"></td></tr><tr><td style="padding:6px; border:1px solid #ccc; vertical-align:top;"></td><td style="padding:6px; border:1px solid #ccc; vertical-align:top;">2-System displays endpoint hardware metrics, reverse DNS hostname, and user identity claim details if present.</td></tr><tr><td style="padding:6px; border:1px solid #ccc; vertical-align:top;">3-Administrator inputs or validates the device nickname, user association, and granted access role (e.g. Student, Faculty, Lab Equipment).</td><td style="padding:6px; border:1px solid #ccc; vertical-align:top;"></td></tr><tr><td style="padding:6px; border:1px solid #ccc; vertical-align:top;">4-Administrator confirms the authorization approval.</td><td style="padding:6px; border:1px solid #ccc; vertical-align:top;"></td></tr><tr><td style="padding:6px; border:1px solid #ccc; vertical-align:top;"></td><td style="padding:6px; border:1px solid #ccc; vertical-align:top;">5-System commits the authorization record to the SQLite `devices` table with updated status and timestamp.</td></tr><tr><td style="padding:6px; border:1px solid #ccc; vertical-align:top;"></td><td style="padding:6px; border:1px solid #ccc; vertical-align:top;">6-System invokes UC-08 (Log Audit Event) to cryptographically seal the authorization event in the ledger.</td></tr><tr><td style="padding:6px; border:1px solid #ccc; vertical-align:top;"></td><td style="padding:6px; border:1px solid #ccc; vertical-align:top;">7-System updates cockpit status badge to 'AUTHORIZED' and dismisses pending onboarding alerts.</td></tr></tbody></table> |
-| **Extensions:** | • 3a. Device utilizes a randomized MAC address:<br>   3a.1. System warns administrator that randomized addresses may rotate, causing future phantom unverified alerts.<br>   3a.2. Administrator opts to bind device via permanent hostname or user account identity.<br>   3a.3. System proceeds to Step 4.<br><br>• 4a. Duplicate MAC or conflicting IP assignment detected:<br>   4a.1. System flags potential MAC spoofing anomaly.<br>   4a.2. Administrator investigates hardware identity and confirms override or aborts.<br><br> |
-| **Pre-conditions:** | 1. Target device is present in the SQLite database registry under 'UNVERIFIED', 'QUARANTINED', or 'CLAIMED' status. |
-| **Post conditions:** | 1. Device state in database is updated to 'AUTHORIZED'.<br>2. Device nickname, owner identity, and role assignment are persisted.<br>3. UC-08 (Log Audit Event) is executed to record the authorization approval. |
-| **Special Requirements:** | 1. Database transaction must be atomic: rollback state if logging fails.<br>2. Cockpit grid must refresh authorized card badge instantly without page reload. |
-| **Technology and Data Variations List:** | 1. Roles supported: Administrator, Student, Faculty, Guest, IoT Equipment.<br>2. SQLite JDBC transactional updates. |
+### Use Case UC-03: Profile and Authorize Device
+
+#### Use Case Details
+
+- **Use Case Name:** Profile and Authorize Device
+- **Scope:** NetShield Desktop Application
+- **Level:** User-Goal
+- **Primary Actor:** Network Administrator
+
+#### Stakeholders and Interests
+
+- **Network Administrator:** Needs to resolve device names , inspect full hardware profiles, and approve legitimate laptops, lab equipment, and mobile devices.
+- **Device Owner / Student:** Requires recognition of their hardware and persistent, unrestricted access to local subnet resources and Internet gateway.
+
+#### Pre-conditions
+
+1. Target device is present in the database registry under 'UNVERIFIED', 'PENDING', or 'CLAIMED' status.
+
+#### Main Success Scenario
+
+| Actor Action |
+| :--- |
+| 1. Administrator clicks on an unverified, newly discovered, or claimed device in the cockpit pending queue to inspect its profile. |
+| 2. System opens Device Profile Inspector modal, displaying full details. |
+| 3. Administrator validates the resolved hardware identity, assigns/updates friendly nickname (e.g. 'Lab2-Row3-Desk12' or 'Ahmad-ThinkPad'), binds student Roll Number, and selects access role (Student, Faculty, Lab Equipment). |
+| 4. Administrator confirms authorization approval. |
+| 5. System updates the DB. |
+| 6. System logs the event. |
+| 7. System displays updated information. |
+
+#### Extensions
+
+- **2a. Cryptic or obscure hostname detected (e.g., 'ESP_4920', 'Unknown-01'):**
+  - 2a.1. System queries IEEE OUI hardware registry and mDNS service probes to deduce device type (IoT Controller, Smartphone, or Desktop).
+  - 2a.2. System presents suggested smart recognition tag to administrator.
+- **3a. Device utilizes a randomized MAC address (Bit-1 set):**
+  - 3a.1. System warns administrator that randomized addresses may rotate, causing future phantom unverified alerts.
+  - 3a.2. Administrator opts to bind device via permanent student Roll Number or hardware hostname.
+  - 3a.3. System proceeds to Step 4.
+- **4a. Duplicate MAC or conflicting IP assignment detected:**
+  - 4a.1. System flags potential MAC spoofing anomaly.
+  - 4a.2. Administrator investigates hardware identity and confirms override or aborts.
+
+#### Post-conditions
+
+1. Device state in database is updated to 'AUTHORIZED'.
+2. Device nickname, owner identity, seat tag, and role assignment are persisted.
+3. Event is logged.
+
+#### Special Requirements
+
+2. Profile Inspector modal must render complete device intelligence in under 300 ms.
+3. Cockpit grid must refresh authorized card badge instantly without page reload.
+
+#### Technology and Data Variations List
+
+Desktop
 
 ---
 
 
-# Use Case UC-04: Monitor Subnet Traffic<br>
-| Use Case Section | Comment |
-| :--- | :--- |
-| **Use Case Name:** | Monitor Subnet Traffic |
-| **Scope:** | NetShield LAN Sentinel Desktop Application |
-| **Level:** | User-Goal |
-| **Primary Actor:** | Network Administrator (IT / Proctor) |
-| **Stakeholders and Interests:** | Network Administrator: Demands real-time visibility into subnet bandwidth utilization and instant alerts on DDoS/packet flood anomalies.<br>Network Users: Depend on stable network availability free from bandwidth hogs and network storms.<br>OS Network System (Supporting Actor): Supplies raw socket telemetry and packet flow counters. |
-| **Main Success Scenario:** | <table style="width:100%; border-collapse: collapse;"><thead><tr style="background-color:#4a154b; color:white;"><th style="padding:6px; border:1px solid #ccc; width:50%;">Actor Action</th><th style="padding:6px; border:1px solid #ccc; width:50%;">System Response</th></tr></thead><tbody><tr><td style="padding:6px; border:1px solid #ccc; vertical-align:top;">1-Administrator activates the 'Traffic Monitor' cockpit telemetry module.</td><td style="padding:6px; border:1px solid #ccc; vertical-align:top;"></td></tr><tr><td style="padding:6px; border:1px solid #ccc; vertical-align:top;"></td><td style="padding:6px; border:1px solid #ccc; vertical-align:top;">2-System interrogates OS network socket telemetry to initiate asynchronous packet rate sampling.</td></tr><tr><td style="padding:6px; border:1px solid #ccc; vertical-align:top;"></td><td style="padding:6px; border:1px solid #ccc; vertical-align:top;">3-System displays real-time visual throughput graphs (bytes/sec, packet rates) per active subnet endpoint.</td></tr><tr><td style="padding:6px; border:1px solid #ccc; vertical-align:top;">4-Administrator configures or adjusts traffic anomaly sensitivity thresholds (e.g. >500 pkts/sec or >20 MB/s per host).</td><td style="padding:6px; border:1px solid #ccc; vertical-align:top;"></td></tr><tr><td style="padding:6px; border:1px solid #ccc; vertical-align:top;"></td><td style="padding:6px; border:1px solid #ccc; vertical-align:top;">5-System evaluates continuous traffic flows against the baseline threshold model.</td></tr><tr><td style="padding:6px; border:1px solid #ccc; vertical-align:top;"></td><td style="padding:6px; border:1px solid #ccc; vertical-align:top;">6-Upon detecting an abnormal traffic spike, system highlights the offending host in red, emits an audio alert, and records the anomaly in the event stream.</td></tr></tbody></table> |
-| **Extensions:** | • 2a. OS socket sampling access restricted or unsupported:<br>   2a.1. System falls back to polling network interface statistics via Java NetworkInterface MBeans.<br>   2a.2. System informs administrator of aggregated telemetry mode.<br><br>• 6a. Anomaly matches denial-of-service / rogue flood pattern:<br>   6a.1. System offers one-click shortcut to invoke UC-02 (Quarantine Rogue Device) against the offending host.<br>   6a.2. Administrator confirms isolation shortcut or dismisses alert.<br><br> |
-| **Pre-conditions:** | 1. NetShield traffic telemetry engine is bound to the active local network interface.<br>2. Anomaly detection baseline thresholds are defined in configuration. |
-| **Post conditions:** | 1. Bandwidth utilization counters (packets/sec, bytes/sec) are sampled and displayed in real time.<br>2. Anomaly detection engine evaluates traffic against baseline rates and triggers warnings on threshold breaches. |
-| **Special Requirements:** | 1. Real-time telemetry graph must refresh at 1 Hz with under 2% host CPU overhead.<br>2. Anomaly detection algorithms based on SmartLens empirical threshold benchmarks. |
-| **Technology and Data Variations List:** | 1. Java NetworkInterface traffic counters, JMX MBeans, or PCAP socket integration. |
+### Use Case UC-04: Monitor Subnet Traffic
+
+#### Use Case Details
+
+- **Use Case Name:** Monitor Subnet Traffic
+- **Scope:** NetShield Desktop Application
+- **Level:** User-Goal
+- **Primary Actor:** Network Administrator (IT / Proctor)
+
+#### Stakeholders and Interests
+
+- **Network Administrator:** Demands real-time visibility into subnet bandwidth utilization and instant alerts on DDoS/packet flood anomalies.
+- **Network Users:** Depend on stable network availability free from bandwidth hogs and network storms.
+
+#### Pre-conditions
+
+1. NetShield is permitted to the active local network interface.
+2. Anomaly detection baseline thresholds are defined in configuration.
+
+#### Main Success Scenario
+
+| Actor Action |
+| :--- |
+| 1. Administrator activates the 'Traffic Monitor' module. |
+| 3. System displays real-time visual throughput graphs (bytes/sec, packet rates) per active subnet endpoint. |
+| 4. Administrator configures or adjusts traffic anomaly sensitivity thresholds (e.g. >500 pkts/sec or >20 MB/s per host). |
+| 5. System evaluates continuous traffic flows against the baseline threshold model. |
+| 6. Upon detecting an abnormal traffic spike, system highlights the offending host in red, emits an audio alert, and records the anomaly in the event stream. |
+
+#### Extensions
+
+- **6a. Anomaly matches denial-of-service / rogue flood pattern:**
+  - 6a.1. System offers one-click shortcut to invoke UC-02 (Quarantine Rogue Device) against the offending host.
+  - 6a.2. Administrator confirms isolation shortcut or dismisses alert.
+
+#### Post-conditions
+
+1. Bandwidth utilization counters (packets/sec, bytes/sec) are sampled and displayed in real time.
+2. Anomaly detection engine evaluates traffic against baseline rates and triggers warnings on threshold breaches.
+
+#### Special Requirements
+
+None
+
+#### Technology and Data Variations List
+
+Desktop Application
 
 ---
 
 
-# Use Case UC-05: Inspect Audit Ledger<br>
-| Use Case Section | Comment |
-| :--- | :--- |
-| **Use Case Name:** | Inspect Audit Ledger |
-| **Scope:** | NetShield LAN Sentinel Desktop Application |
-| **Level:** | User-Goal |
-| **Primary Actor:** | Network Administrator (IT / Proctor) |
-| **Stakeholders and Interests:** | Network Administrator: Needs to search, review, and forensically verify all historical security interventions and subnet events.<br>Compliance Auditor: Relies on cryptographic verification of log integrity. |
-| **Main Success Scenario:** | <table style="width:100%; border-collapse: collapse;"><thead><tr style="background-color:#4a154b; color:white;"><th style="padding:6px; border:1px solid #ccc; width:50%;">Actor Action</th><th style="padding:6px; border:1px solid #ccc; width:50%;">System Response</th></tr></thead><tbody><tr><td style="padding:6px; border:1px solid #ccc; vertical-align:top;">1-Administrator navigates to the 'Audit Ledger' module in NetShield.</td><td style="padding:6px; border:1px solid #ccc; vertical-align:top;"></td></tr><tr><td style="padding:6px; border:1px solid #ccc; vertical-align:top;"></td><td style="padding:6px; border:1px solid #ccc; vertical-align:top;">2-System retrieves historical audit events and populates the paginated forensic table.</td></tr><tr><td style="padding:6px; border:1px solid #ccc; vertical-align:top;">3-Administrator enters filter criteria (e.g. Date Range, Event Type, Target MAC, Severity Level).</td><td style="padding:6px; border:1px solid #ccc; vertical-align:top;"></td></tr><tr><td style="padding:6px; border:1px solid #ccc; vertical-align:top;"></td><td style="padding:6px; border:1px solid #ccc; vertical-align:top;">4-System queries SQLite and displays matching records with millisecond UTC timestamps and cryptographic hashes.</td></tr><tr><td style="padding:6px; border:1px solid #ccc; vertical-align:top;">5-Administrator requests ledger integrity verification by triggering 'Verify Chain Integrity'.</td><td style="padding:6px; border:1px solid #ccc; vertical-align:top;"></td></tr><tr><td style="padding:6px; border:1px solid #ccc; vertical-align:top;"></td><td style="padding:6px; border:1px solid #ccc; vertical-align:top;">6-System recalculates the forward SHA-256 hash chain from the genesis block across all records to the head.</td></tr><tr><td style="padding:6px; border:1px solid #ccc; vertical-align:top;"></td><td style="padding:6px; border:1px solid #ccc; vertical-align:top;">7-System displays forensic verification banner certifying 100% cryptographic ledger consistency.</td></tr></tbody></table> |
-| **Extensions:** | • 3a. No records match filter criteria:<br>   3a.1. System displays informational message 'No audit events found matching specified parameters' and offers to reset filters.<br><br>• 6a. Cryptographic hash mismatch detected (unauthorized manual edit of database):<br>   6a.1. System displays severe red alert 'CRITICAL: Forensic Hash Chain Broken at Record #N'.<br>   6a.2. System highlights tampered row and generates forensic integrity breach report.<br><br> |
-| **Pre-conditions:** | 1. SQLite database `netshield.db` containing `audit_ledger` table is available. |
-| **Post conditions:** | 1. Filtered audit events are displayed in a searchable, paginated forensic view.<br>2. SHA-256 cryptographic chain integrity status (Valid / Broken) is explicitly verified. |
-| **Special Requirements:** | 1. Cryptographic chain recalculation must verify 10,000 records in under 200 ms.<br>2. Search queries must use indexed SQLite columns for sub-second retrieval. |
-| **Technology and Data Variations List:** | 1. Forward SHA-256 hash chaining: `SHA-256(RecordID + Timestamp + Actor + Action + Payload + PrevHash)`. |
+### Use Case UC-05: Inspect Audit Ledger
+
+#### Use Case Details
+
+- **Use Case Name:** Inspect Audit Ledger
+- **Scope:** NetShield Desktop Application
+- **Level:** User-Goal
+- **Primary Actor:** Network Administrator (IT / Proctor)
+
+#### Stakeholders and Interests
+
+- **Network Administrator:** Needs to search, review, and forensically verify all historical security interventions and subnet events.
+- **Compliance Auditor:** Relies on cryptographic verification of log integrity.
+
+#### Pre-conditions
+
+1. Database is available.
+
+#### Main Success Scenario
+
+| Actor Action |
+| :--- |
+| 1. Administrator navigates to the 'Audit Ledger' module in NetShield. |
+| 2. System retrieves historical audit events and populates the paginated forensic table. |
+| 3. Administrator enters filter criteria (e.g. Date Range, Event Type, Target MAC, Severity Level). |
+| 4. System queries and displays matching records with timestamps and cryptographic hashes. |
+| 5. Administrator requests ledger integrity verification by triggering 'Verify Chain Integrity'. |
+| 6. System recalculates the forward hash chain across all records to the head. |
+| 7. System displays forensic verification banner certifying 100% cryptographic ledger consistency. |
+
+#### Extensions
+
+- **3a. No records match filter criteria:**
+  - 3a.1. System displays informational message 'No audit events found matching specified parameters' and offers to reset filters.
+- **6a. Cryptographic hash mismatch detected (unauthorized manual edit of database):**
+  - 6a.1. System displays severe red alert 'CRITICAL: Forensic Hash Chain Broken at Record #N'.
+  - 6a.2. System highlights tampered row and generates forensic integrity breach report.
+
+#### Post-conditions
+
+1. Filtered audit events are displayed in a searchable, paginated forensic view.
+2. SHA-256 cryptographic chain integrity status (Valid / Broken) is explicitly verified.
+
+#### Special Requirements
+
+1. Cryptographic chain recalculation must verify 10,000 records in under 200 ms.
+
+#### Technology and Data Variations List
+
+1. Desktop Application
 
 ---
 
 
-# Use Case UC-06: Export Compliance Report<br>
-| Use Case Section | Comment |
-| :--- | :--- |
-| **Use Case Name:** | Export Compliance Report |
-| **Scope:** | NetShield LAN Sentinel Desktop Application |
-| **Level:** | User-Goal |
-| **Primary Actor:** | Network Administrator (IT / Proctor) |
-| **Stakeholders and Interests:** | Network Administrator: Requires official, exportable compliance documentation for institutional audits.<br>External Auditor / Management: Requires formal PDF/CSV proof of network hygiene and authorized access control. |
-| **Main Success Scenario:** | <table style="width:100%; border-collapse: collapse;"><thead><tr style="background-color:#4a154b; color:white;"><th style="padding:6px; border:1px solid #ccc; width:50%;">Actor Action</th><th style="padding:6px; border:1px solid #ccc; width:50%;">System Response</th></tr></thead><tbody><tr><td style="padding:6px; border:1px solid #ccc; vertical-align:top;">1-Administrator clicks 'Export Compliance Report' within the Audit Ledger view.</td><td style="padding:6px; border:1px solid #ccc; vertical-align:top;"></td></tr><tr><td style="padding:6px; border:1px solid #ccc; vertical-align:top;"></td><td style="padding:6px; border:1px solid #ccc; vertical-align:top;">2-System opens report configuration modal prompting for export format (PDF / CSV / JSON) and date scope.</td></tr><tr><td style="padding:6px; border:1px solid #ccc; vertical-align:top;">3-Administrator selects format (e.g. PDF), specifies destination path, and confirms export.</td><td style="padding:6px; border:1px solid #ccc; vertical-align:top;"></td></tr><tr><td style="padding:6px; border:1px solid #ccc; vertical-align:top;"></td><td style="padding:6px; border:1px solid #ccc; vertical-align:top;">4-System aggregates network inventory statistics, quarantine actions, authorization logs, and cryptographic verification status.</td></tr><tr><td style="padding:6px; border:1px solid #ccc; vertical-align:top;"></td><td style="padding:6px; border:1px solid #ccc; vertical-align:top;">5-System compiles and writes the formatted compliance report to the designated local file path.</td></tr><tr><td style="padding:6px; border:1px solid #ccc; vertical-align:top;"></td><td style="padding:6px; border:1px solid #ccc; vertical-align:top;">6-System invokes UC-08 (Log Audit Event) to document the compliance export generation.</td></tr><tr><td style="padding:6px; border:1px solid #ccc; vertical-align:top;"></td><td style="padding:6px; border:1px solid #ccc; vertical-align:top;">7-System displays file save confirmation and provides an option to open the exported file in the default viewer.</td></tr></tbody></table> |
-| **Extensions:** | • 3a. Designated destination path is read-only or out of disk space:<br>   3a.1. System displays file system error dialog prompting administrator to select alternative path.<br>   3a.2. Administrator chooses valid path and resumes export.<br><br>• 5a. Export generation exceeds timeout threshold:<br>   5a.1. System cancels export task, cleans temporary files, and displays diagnostic error.<br><br> |
-| **Pre-conditions:** | 1. User is currently viewing the Audit Ledger (UC-05).<br>2. Local filesystem has write permissions for target export directory. |
-| **Post conditions:** | 1. Formatted compliance document (PDF or CSV) is generated containing certified audit events and summary statistics.<br>2. Export action is logged into the audit ledger via UC-08. |
-| **Special Requirements:** | 1. PDF report must include university/organization header, generation timestamp, total endpoints, and cryptographic ledger hash.<br>2. PDF generation must be executed on background worker thread. |
-| **Technology and Data Variations List:** | 1. PDF rendering via iText / OpenPDF or Apache PDFBox.<br>2. Standard comma-separated CSV formatting. |
+### Use Case UC-06: Export Compliance Report
+
+#### Use Case Details
+
+- **Use Case Name:** Export Compliance Report
+- **Scope:** NetShield Desktop Application
+- **Level:** User-Goal
+- **Primary Actor:** Network Administrator (IT / Proctor)
+
+#### Stakeholders and Interests
+
+- **Network Administrator:** Requires official, exportable compliance documentation for audits.
+- **External Auditor / Management:** Requires formal proof of network hygiene and authorized access control.
+
+#### Pre-conditions
+
+1. User is currently viewing the Audit Ledger.
+2. Local filesystem has write permissions for target export directory.
+
+#### Main Success Scenario
+
+| Actor Action |
+| :--- |
+| 1. Administrator clicks 'Export Compliance Report' within the Audit Ledger view. |
+| 2. System opens report configuration modal prompting for export format and date scope. |
+| 3. Administrator selects format, specifies destination path, and confirms export. |
+| 4. System aggregates network inventory statistics, quarantine actions, authorization logs, and cryptographic verification status. |
+| 5. System compiles and writes the formatted compliance report to the designated local file path. |
+| 6. System logs the event. |
+
+#### Extensions
+
+- **5a. Export generation exceeds timeout threshold:**
+  - 5a.1. System cancels export task, cleans temporary files, and displays diagnostic error.
+
+#### Post-conditions
+
+1. Formatted compliance document is generated containing certified audit events and summary statistics.
+2. Export action is logged into the audit ledger.
+
+#### Special Requirements
+
+1. PDF report must include university/organization header, generation timestamp, total endpoints, and cryptographic ledger hash.
+2. PDF generation must be executed on background worker thread.
+
+#### Technology and Data Variations List
+
+Desktop Application
 
 ---
 
 
-# Use Case UC-07: Claim Device Identity<br>
-| Use Case Section | Comment |
-| :--- | :--- |
-| **Use Case Name:** | Claim Device Identity |
-| **Scope:** | NetShield LAN Sentinel (Client Onboarding Portal) |
-| **Level:** | User-Goal |
-| **Primary Actor:** | User (Student / Employee / Guest Device Owner) |
-| **Stakeholders and Interests:** | User (Student / Guest): Wants fast, self-service device registration to gain authorized campus LAN and Wi-Fi access without manual IT office visits.<br>Network Administrator: Demands authenticated identity attribution linking physical hardware to student roll numbers or employee IDs. |
-| **Main Success Scenario:** | <table style="width:100%; border-collapse: collapse;"><thead><tr style="background-color:#4a154b; color:white;"><th style="padding:6px; border:1px solid #ccc; width:50%;">Actor Action</th><th style="padding:6px; border:1px solid #ccc; width:50%;">System Response</th></tr></thead><tbody><tr><td style="padding:6px; border:1px solid #ccc; vertical-align:top;">1-User opens web browser on their device and navigates to the NetShield onboarding URL (e.g. `http://netshield.local:8080/onboard`).</td><td style="padding:6px; border:1px solid #ccc; vertical-align:top;"></td></tr><tr><td style="padding:6px; border:1px solid #ccc; vertical-align:top;"></td><td style="padding:6px; border:1px solid #ccc; vertical-align:top;">2-System detects client IP from the HTTP socket connection, resolves Layer-2 MAC address, and displays the self-service onboarding form.</td></tr><tr><td style="padding:6px; border:1px solid #ccc; vertical-align:top;">3-User enters personal credentials (Student ID / Roll Number, Full Name, Department) and assigns a device label (e.g. 'Ahmad Dell XPS 15').</td><td style="padding:6px; border:1px solid #ccc; vertical-align:top;"></td></tr><tr><td style="padding:6px; border:1px solid #ccc; vertical-align:top;">4-User submits the registration claim.</td><td style="padding:6px; border:1px solid #ccc; vertical-align:top;"></td></tr><tr><td style="padding:6px; border:1px solid #ccc; vertical-align:top;"></td><td style="padding:6px; border:1px solid #ccc; vertical-align:top;">5-System validates input syntax, checks for conflicting active claims, and binds user details to the detected MAC address.</td></tr><tr><td style="padding:6px; border:1px solid #ccc; vertical-align:top;"></td><td style="padding:6px; border:1px solid #ccc; vertical-align:top;">6-System persists claim record in SQLite database under 'CLAIMED' status.</td></tr><tr><td style="padding:6px; border:1px solid #ccc; vertical-align:top;"></td><td style="padding:6px; border:1px solid #ccc; vertical-align:top;">7-System triggers live desktop notification on administrator cockpit and displays claim confirmation receipt with tracking token on user's browser.</td></tr></tbody></table> |
-| **Extensions:** | • 2a. Client MAC address cannot be resolved from HTTP request:<br>   2a.1. System prompts user to verify connection to the local intranet Wi-Fi rather than mobile cellular data.<br>   2a.2. User re-connects Wi-Fi and reloads page.<br><br>• 5a. Mandatory fields missing or Student Roll Number format invalid:<br>   5a.1. System highlights invalid fields with descriptive error messages.<br>   5a.2. User corrects entries and re-submits form.<br><br>• 5b. Device is already registered and authorized:<br>   5b.1. System displays status card 'Device Already Authorized' with existing ownership information.<br><br> |
-| **Pre-conditions:** | 1. NetShield embedded self-service HTTP onboarding service is active on port 8080.<br>2. User device is associated with the local Wi-Fi / Ethernet subnet. |
-| **Post conditions:** | 1. Device claim record is inserted into SQLite linking MAC, IP, Student Roll No, Full Name, and Device Nickname.<br>2. Device state is marked as 'CLAIMED' / 'PENDING_APPROVAL' for administrator review. |
-| **Special Requirements:** | 1. Lightweight responsive HTML5 web portal rendering seamlessly on mobile phones and laptops.<br>2. Zero client app or agent installation required on user device. |
-| **Technology and Data Variations List:** | 1. Embedded lightweight Java HTTP server (`com.sun.net.httpserver.HttpServer`).<br>2. Client IP extraction via socket `getRemoteAddress()`. |
+### Use Case UC-07: Claim Device Identity
+
+#### Use Case Details
+
+- **Use Case Name:** Claim Device Identity
+- **Scope:** NetShield Desktop Application
+- **Level:** User-Goal
+- **Primary Actor:** User (Student / Employee / Guest Device Owner)
+
+#### Stakeholders and Interests
+
+- **User (Student / Guest):** Wants fast, self-service device registration to gain authorized campus LAN and Wi-Fi access without manual IT office visits.
+- **Network Administrator:** Demands authenticated identity attribution linking physical hardware to student roll numbers or employee IDs.
+
+#### Pre-conditions
+
+1. NetShield onboarding service is active.
+2. User device is associated with the local Wi-Fi / Ethernet subnet.
+
+#### Main Success Scenario
+
+| Actor Action |
+| :--- |
+| 1. User opens web browser on their device and navigates to the NetShield onboarding URL (e.g. `http://netshield.local:8080/onboard`). |
+| 2. System detects client IP from the HTTP socket connection, resolves MAC address, and displays the self-service onboarding form. |
+| 3. User enters personal credentials (Student ID / Roll Number, Full Name, Department) and assigns a device label. |
+| 4. User submits the registration claim. |
+| 5. System validates input syntax and binds user details to the detected MAC address. |
+| 6. System updates DB. |
+| 7. System triggers live desktop notification on administrator cockpit and displays claim confirmation receipt . |
+
+#### Extensions
+
+- **2a. Client MAC address cannot be resolved from HTTP request:**
+  - 2a.1. System prompts user to verify connection to the local intranet Wi-Fi rather than mobile cellular data.
+  - 2a.2. User re-connects Wi-Fi and reloads page.
+- **5a. Mandatory fields missing or Student Roll Number format invalid:**
+  - 5a.1. System highlights invalid fields with descriptive error messages.
+  - 5a.2. User corrects entries and re-submits form.
+- **5b. Device is already registered and authorized:**
+  - 5b.1. System displays status card 'Device Already Authorized' with existing ownership information.
+
+#### Post-conditions
+
+1. Device claim record is inserted into SQLite linking MAC, IP, Student Roll No, Full Name, and Device Nickname.
+2. Device state is marked as 'CLAIMED' / 'PENDING_APPROVAL' for administrator review.
+
+#### Special Requirements
+
+1. Lightweight web portal for mobile phones and laptops.
+2. Zero client app or agent installation required on user device.
+
+#### Technology and Data Variations List
+
+1. Desktop Application
 
 ---
 
 
-# Use Case UC-08: Log Audit Event<br>
-| Use Case Section | Comment |
-| :--- | :--- |
-| **Use Case Name:** | Log Audit Event |
-| **Scope:** | NetShield Security Subsystem |
-| **Level:** | Subfunction |
-| **Primary Actor:** | NetShield Security Kernel (Invoked internally by UC-02, UC-03, UC-05, UC-11, UC-12) |
-| **Stakeholders and Interests:** | Network Administrator: Demands immutable non-repudiable logs of administrative interventions.<br>Compliance Auditor: Requires forward-chained SHA-256 cryptographic integrity guaranteeing no logs were tampered with. |
-| **Main Success Scenario:** | <table style="width:100%; border-collapse: collapse;"><thead><tr style="background-color:#4a154b; color:white;"><th style="padding:6px; border:1px solid #ccc; width:50%;">Actor Action</th><th style="padding:6px; border:1px solid #ccc; width:50%;">System Response</th></tr></thead><tbody><tr><td style="padding:6px; border:1px solid #ccc; vertical-align:top;">1-Calling use case invokes `Log Audit Event` subfunction with event payload (`actor_id`, `event_type`, `target_mac`, `details`).</td><td style="padding:6px; border:1px solid #ccc; vertical-align:top;"></td></tr><tr><td style="padding:6px; border:1px solid #ccc; vertical-align:top;"></td><td style="padding:6px; border:1px solid #ccc; vertical-align:top;">2-System queries SQLite ledger to fetch the cryptographic hash of the latest committed entry (`previous_hash`).</td></tr><tr><td style="padding:6px; border:1px solid #ccc; vertical-align:top;"></td><td style="padding:6px; border:1px solid #ccc; vertical-align:top;">3-System captures monotonic high-precision UTC timestamp from the system clock (`ISO-8601`).</td></tr><tr><td style="padding:6px; border:1px solid #ccc; vertical-align:top;"></td><td style="padding:6px; border:1px solid #ccc; vertical-align:top;">4-System canonicalizes event attributes and computes SHA-256 digest: `SHA256(ID + Timestamp + Actor + Action + Target + Payload + PrevHash)`.</td></tr><tr><td style="padding:6px; border:1px solid #ccc; vertical-align:top;"></td><td style="padding:6px; border:1px solid #ccc; vertical-align:top;">5-System opens an atomic transaction and executes SQL `INSERT INTO audit_ledger VALUES (...)` with computed hash.</td></tr><tr><td style="padding:6px; border:1px solid #ccc; vertical-align:top;"></td><td style="padding:6px; border:1px solid #ccc; vertical-align:top;">6-System commits database transaction and updates in-memory chain head pointer.</td></tr><tr><td style="padding:6px; border:1px solid #ccc; vertical-align:top;"></td><td style="padding:6px; border:1px solid #ccc; vertical-align:top;">7-System returns execution acknowledgment (`AuditReceipt`) to invoking base use case.</td></tr></tbody></table> |
-| **Extensions:** | • 2a. Ledger is empty (cold initialization / genesis event):<br>   2a.1. System initializes `previous_hash` to canonical 64-zero genesis constant.<br>   2a.2. System proceeds to Step 3.<br><br>• 5a. SQLite database file write lock contention (`SQLITE_BUSY`):<br>   5a.1. System executes exponential backoff retry loop (up to 3 attempts across 150 ms).<br>   5a.2. If contention clears, transaction completes; if failure persists, system diverts record to encrypted fail-safe memory queue.<br><br> |
-| **Pre-conditions:** | 1. Local SQLite connection pool is active.<br>2. Preceding record SHA-256 hash is resolved in memory (or genesis hash `0000...0000`).<br>3. Calling use case supplies populated `AuditEventRecord` DTO. |
-| **Post conditions:** | 1. An immutable audit record is committed to SQLite `audit_ledger` table.<br>2. Record contains ISO-8601 UTC timestamp, actor ID, action category, target endpoint attributes, payload, and computed SHA-256 digest.<br>3. Audit receipt returned to caller. |
-| **Special Requirements:** | 1. Subfunction persistence must complete in under 15 milliseconds under SQLite WAL mode.<br>2. Strict forward cryptographic chaining guaranteeing tamper evidence. |
-| **Technology and Data Variations List:** | 1. Java Security standard `MessageDigest.getInstance('SHA-256')`.<br>2. SQLite Write-Ahead Logging (WAL). |
+### Use Case UC-07B: Appeal Device Quarantine (Dispute Ban And Submit Evidence)
+
+#### Use Case Details
+
+- **Use Case Name:** Appeal Device Quarantine
+- **Scope:** NetShield Desktop Application
+- **Level:** User-Goal
+- **Primary Actor:** User (Student / Lab Device Owner)
+
+#### Stakeholders and Interests
+
+- **Quarantined Student:** Requires a fair, transparent mechanism to dispute an erroneous quarantine (e.g. false-positive alert or unintentional file share) and restore academic network connectivity.
+- **Network Administrator / Lab Proctor:** Demands automated, verifiable evidence that the security violation has ceased before restoring access, preventing repeat offenders.
+
+#### Pre-conditions
+
+1. Device is in 'QUARANTINED' state in the NetShield database.
+2. HTTP server is active and intercepting client HTTP port 80/8080 traffic.
+3. Student is connected to the local subnet.
+
+#### Main Success Scenario
+
+| Actor Action |
+| :--- |
+| 1. Quarantined user connects to the network, opens a web browser, and isshowed quarantine status and violation reason. |
+| 2. User selects 'Dispute Quarantine and Submit Remediation Evidence'. |
+| 3. System displays the Appeal Verification Form, requiring student Roll Number (e.g., '25i-0817'), Full Name, device description, and remediation checklist. |
+| 4. User fills in the required credentials, checks the remediation affirmations, and clicks 'Submit Evidence for Verification'. |
+| 5. System validates student credentials against the institutional enrollment registry. |
+| 6. System confirms that the offending port/service is closed, packet flood has ceased, and no ARP spoofing signatures exist. |
+| 7. System transitions device state from 'QUARANTINED' to 'AUTHORIZED' . |
+| 8. System audits the event. |
+| 9. System displays 'Appeal Approved: Network Access Restored' on the student's browser and redirects to the standard campus network. |
+
+#### Extensions
+
+- **4a. Student enters an unregistered or invalid Roll Number format:**
+  - 4a.1. System displays 'Invalid Student Roll Number' and requires correction.
+  - 4a.2. User re-enters valid roll number.
+- **5a. CRITICAL FAILURE: Re-verification Probe Detects Policy Violation Still Active (Proof Fails):**
+  - 5a.1. System probe detects offending service is STILL open and leaking packets.
+  - 5a.2. System immediately rejects the appeal and updates the captive portal: 'Appeal Rejected: Re-verification Failed. Illegal share is still active on your host.'
+  - 5a.3. System logs a high severity alert.
+  - 5a.4. System dispatches a high-priority alert to the Administrator Cockpit flagging the student for manual academic disciplinary review.
+- **5b. Roll Number is already linked to another active, authorized hardware MAC:**
+  - 5b.1. System flags possible credential sharing or identity theft.
+  - 5b.2. System freezes appeal and routes ticket to Administrator manual review queue.
+- **7a. Administrator has enabled 'Mandatory Proctor Approval' for all quarantine releases:**
+  - 7a.1. System places device in 'Appeal Pending IT Approval' state.
+  - 7a.2. System alerts Administrator cockpit with the student's verification scorecard.
+  - 7a.3. Administrator clicks 'Approve' to release quarantine.
+
+#### Post-conditions
+
+**On Success:**
+
+1. Device state transitions to 'AUTHORIZED' with full network access restored.
+2. Student Roll Number is bound to the device MAC in DB
+3. Successful remediation event is audited.
+
+#### Special Requirements
+
+3. Strict rate limiting: a device cannot submit more than 3 failed appeals.
+
+#### Technology and Data Variations List
+
+1. Desktop Application
 
 ---
 
 
-# Use Case UC-09: Diagnose Network Performance (Wi-Fi Ping, Jitter & App Attribution)<br>
-| Use Case Section | Comment |
-| :--- | :--- |
-| **Use Case Name:** | Diagnose Network Performance (Wi-Fi Ping, Jitter & App Attribution) |
-| **Scope:** | NetShield LAN Sentinel Desktop Application |
-| **Level:** | User-Goal |
-| **Primary Actor:** | User (Student / Lab Device Owner) & Network Administrator |
-| **Stakeholders and Interests:** | User (Student / Lab Member): Demands immediate, transparent diagnosis of network degradation (lag, ping spikes, buffer bloat) and actionable guidance on whether the root cause is local Wi-Fi, uplink ISP, or a specific local background process hogging bandwidth.<br>Network Administrator: Needs standardized endpoint diagnostic metrics to eliminate frivolous network tickets and identify rogue endpoint saturation.<br>External Supporting Actor (OS Network System): Provides network socket counters (`netstat`/`ss`), routing table metrics, and process execution handles. |
-| **Main Success Scenario:** | <table style="width:100%; border-collapse: collapse;"><thead><tr style="background-color:#4a154b; color:white;"><th style="padding:6px; border:1px solid #ccc; width:50%;">Actor Action</th><th style="padding:6px; border:1px solid #ccc; width:50%;">System Response</th></tr></thead><tbody><tr><td style="padding:6px; border:1px solid #ccc; vertical-align:top;">1-User launches the Network Diagnostic Sentinel and selects 'Run Multi-Tier Diagnostic'.</td><td style="padding:6px; border:1px solid #ccc; vertical-align:top;"></td></tr><tr><td style="padding:6px; border:1px solid #ccc; vertical-align:top;"></td><td style="padding:6px; border:1px solid #ccc; vertical-align:top;">2-System dispatches a burst of 10 ICMP/UDP echo probes to the local default gateway to measure local link latency, jitter, and packet loss.</td></tr><tr><td style="padding:6px; border:1px solid #ccc; vertical-align:top;"></td><td style="padding:6px; border:1px solid #ccc; vertical-align:top;">3-System dispatches parallel probes to a public upstream DNS resolver (1.1.1.1 / 8.8.8.8) to measure WAN uplink round-trip time and packet loss.</td></tr><tr><td style="padding:6px; border:1px solid #ccc; vertical-align:top;"></td><td style="padding:6px; border:1px solid #ccc; vertical-align:top;">4-System computes statistical metrics: Minimum RTT, Maximum RTT, Average RTT, Jitter standard deviation, and Packet Loss percentage.</td></tr><tr><td style="padding:6px; border:1px solid #ccc; vertical-align:top;"></td><td style="padding:6px; border:1px solid #ccc; vertical-align:top;">5-System queries active OS socket bindings (`ss -tupn` or `netstat -ano`) and maps socket counts to running application processes via Java ProcessHandle API.</td></tr><tr><td style="padding:6px; border:1px solid #ccc; vertical-align:top;"></td><td style="padding:6px; border:1px solid #ccc; vertical-align:top;">6-System correlates the latency spike with process socket volume, isolating whether the root cause is local Wi-Fi interference, ISP congestion, or local background app bandwidth hogging.</td></tr><tr><td style="padding:6px; border:1px solid #ccc; vertical-align:top;"></td><td style="padding:6px; border:1px solid #ccc; vertical-align:top;">7-System renders the diagnostic dashboard with color-coded health indicators (Green/Yellow/Red) and specific root-cause remediation advice.</td></tr></tbody></table> |
-| **Extensions:** | • 2a. Gateway ICMP echo probe experiences 100% timeout:<br>   2a.1. System automatically falls back to TCP SYN probe against gateway port 80/443.<br>   2a.2. If TCP succeeds, system computes TCP handshake latency; if both fail, system alerts user that local Wi-Fi/Ethernet link is disconnected.<br><br>• 5a. OS permission restrictions prevent reading process executable names for non-admin accounts:<br>   5a.1. System groups socket telemetry into user-accessible PID tables and displays socket count without elevated binary signatures.<br>   5a.2. System informs user that running NetShield as administrator provides granular process names.<br><br>• 6a. Severe local jitter (>80ms) detected while gateway latency is <2ms:<br>   6a.1. System diagnoses upstream ISP buffer bloat and suggests throttling concurrent video streaming/torrent applications.<br><br> |
-| **Pre-conditions:** | 1. User machine has an active IPv4/IPv6 network interface.<br>2. OS socket query utilities (`netstat`, `ss`, or Java NIO) are available to the runtime. |
-| **Post conditions:** | 1. Diagnostic metrics (RTT min/avg/max, jitter, packet loss %, high-socket process list) are saved to local session history.<br>2. Root-cause classification (Local Wi-Fi, ISP WAN, or Local App) is rendered to the user.<br>3. An optional diagnostic telemetry summary can be shared with the lab administrator for troubleshooting. |
-| **Special Requirements:** | 1. Diagnostic execution sweep must complete within 3.5 seconds.<br>2. Jitter computation must use standard statistical variance: Jitter = (1/(N-1)) * SUM(|RTT_i - RTT_{i-1}|).<br>3. UI graph must render real-time ping wave updates at 60 FPS using JavaFX LineChart. |
-| **Technology and Data Variations List:** | 1. Cross-platform socket discovery: `netstat -ano` on Windows; `ss -tupn` or `/proc/net/tcp` on Linux; `netstat -p tcp` on macOS.<br>2. Process attribution via Java 9+ `ProcessHandle.of(pid).map(ProcessHandle::info)`. |
+### Use Case UC-08: Log Audit Event
+
+#### Use Case Details
+
+- **Use Case Name:** Log Audit Event
+- **Scope:** NetShield Desktop Application
+- **Level:** User Goal
+- **Primary Actor:** System
+
+#### Stakeholders and Interests
+
+- **Network Administrator:** Demands immutable non-repudiable logs of administrative interventions.
+- **Compliance Auditor:** Requires forward-chained SHA-256 cryptographic integrity guaranteeing no logs were tampered with.
+
+#### Pre-conditions
+
+1. Local DB is active.
+
+#### Main Success Scenario
+
+| Actor Action |
+| :--- |
+| 1. When a event occurs, it is logged. |
+| 2. System queries SQLite ledger to fetch the cryptographic hash of the latest committed entry. |
+| 3. System captures timestamp from the system clock. |
+| 4. System canonicalizes event attributes and computes SHA-256 digest. |
+| 5. System commits database. |
+| 6. System returns execution acknowledgment to invoking base use case. |
+
+#### Extensions
+
+- **2a. Ledger is empty (cold initialization / genesis event):**
+  - 2a.1. System initializes `previous_hash` to canonical 64-zero genesis constant.
+  - 2a.2. System proceeds to Step 3.
+
+#### Post-conditions
+
+1. An immutable audit record is committed to SQLite table.
+2. Record containstimestamp, actor ID, action category, target endpoint attributes, payload, and computed SHA-256 digest.
+3. Audit receipt returned to caller.
+
+#### Special Requirements
+
+2. Strict forward cryptographic chaining guaranteeing tamper evidence.
+
+#### Technology and Data Variations List
+
+1. Desktop Application
 
 ---
 
 
-# Use Case UC-10: Audit Exposed Ports (Vulnerability Inspection)<br>
-| Use Case Section | Comment |
-| :--- | :--- |
-| **Use Case Name:** | Audit Exposed Ports (Vulnerability Inspection) |
-| **Scope:** | NetShield LAN Sentinel Desktop Application |
-| **Level:** | User-Goal |
-| **Primary Actor:** | Network Administrator (IT / Proctor) |
-| **Stakeholders and Interests:** | Network Administrator: Demands fast, non-intrusive security audits of suspicious or unclassified devices to detect dangerous services (unencrypted Telnet, SMB shares, vulnerable HTTP servers).<br>Subnet Devices: Must not experience denial of service or crashing due to malformed socket floods.<br>Compliance Auditor: Requires documented proof of open ports and protocol versions for forensic records. |
-| **Main Success Scenario:** | <table style="width:100%; border-collapse: collapse;"><thead><tr style="background-color:#4a154b; color:white;"><th style="padding:6px; border:1px solid #ccc; width:50%;">Actor Action</th><th style="padding:6px; border:1px solid #ccc; width:50%;">System Response</th></tr></thead><tbody><tr><td style="padding:6px; border:1px solid #ccc; vertical-align:top;">1-Administrator selects an active endpoint from the discovered device roster and triggers 'Audit Exposed Ports'.</td><td style="padding:6px; border:1px solid #ccc; vertical-align:top;"></td></tr><tr><td style="padding:6px; border:1px solid #ccc; vertical-align:top;"></td><td style="padding:6px; border:1px solid #ccc; vertical-align:top;">2-System loads the targeted port profile (Curated Fast Profile: 21-FTP, 22-SSH, 23-Telnet, 80-HTTP, 443-HTTPS, 445-SMB, 3389-RDP, 8080-AltHTTP).</td></tr><tr><td style="padding:6px; border:1px solid #ccc; vertical-align:top;"></td><td style="padding:6px; border:1px solid #ccc; vertical-align:top;">3-System creates a non-blocking asynchronous Java SocketChannel worker pool and initiates parallel TCP connection attempts with a 500ms timeout per port.</td></tr><tr><td style="padding:6px; border:1px solid #ccc; vertical-align:top;"></td><td style="padding:6px; border:1px solid #ccc; vertical-align:top;">4-For each established socket, system grabs the service greeting banner (if emitted) to extract protocol headers.</td></tr><tr><td style="padding:6px; border:1px solid #ccc; vertical-align:top;"></td><td style="padding:6px; border:1px solid #ccc; vertical-align:top;">5-System evaluates open ports against security risk rules (e.g. Telnet 23 = Critical Cleartext, SMB 445 = High Lateral Movement Risk).</td></tr><tr><td style="padding:6px; border:1px solid #ccc; vertical-align:top;"></td><td style="padding:6px; border:1px solid #ccc; vertical-align:top;">6-System includes UC-08: Log Audit Event to commit vulnerability findings into the tamper-evident SHA-256 audit ledger.</td></tr><tr><td style="padding:6px; border:1px solid #ccc; vertical-align:top;"></td><td style="padding:6px; border:1px solid #ccc; vertical-align:top;">7-System presents the vulnerability scorecard in the device inspector modal, highlighting critical security flags.</td></tr></tbody></table> |
-| **Extensions:** | • 3a. Target endpoint firewall drops packets silently, causing connection timeouts:<br>   3a.1. System marks port as 'Filtered / Silent Drop' after 500ms threshold without blocking subsequent probes.<br>   3a.2. Scan proceeds to next port in queue.<br><br>• 4a. Service banner contains binary or unrecognized handshake characters:<br>   4a.1. System sanitizes payload to alphanumeric hex representation.<br>   4a.2. System tags service as 'Unknown Custom Protocol' with recorded port number.<br><br>• 5a. Critical unencrypted port detected (e.g., Telnet 23 or unauthenticated SMB):<br>   5a.1. System flags device with a high-priority security badge.<br>   5a.2. System suggests immediate quarantine via UC-02: Quarantine Rogue Device.<br><br> |
-| **Pre-conditions:** | 1. Target endpoint is active on the local subnet with a verified IP address.<br>2. NetShield possesses local socket creation privileges on the host OS. |
-| **Post conditions:** | 1. Port scan results and service banner details are updated in the SQLite `device_ports` table.<br>2. Device risk score is recomputed based on detected exposed services.<br>3. An immutable audit entry is committed via UC-08: Log Audit Event. |
-| **Special Requirements:** | 1. Rapid execution: 8-port security profile scan must complete in under 1.5 seconds per endpoint.<br>2. Rate-limited non-aggressive probing: sockets must be closed cleanly via `socket.close()` immediately following handshake to prevent host socket starvation.<br>3. Zero payload exploitation: no penetration payloads sent; probe strictly limited to RFC connection handshakes. |
-| **Technology and Data Variations List:** | 1. Asynchronous socket probing via `java.nio.channels.SocketChannel` using `Selector` event loops.<br>2. Configurable port inspection profiles: Standard IT (8 ports) vs Complete Lab Scan (top 100 ports). |
+### Use Case UC-09: Diagnose Network Performance (Wi-Fi Ping, Jitter And App Attribution)
+
+#### Use Case Details
+
+- **Use Case Name:** Diagnose Network Performance (Wi-Fi Ping, Jitter And App Attribution)
+- **Scope:** NetShield LAN Sentinel Desktop Application
+- **Level:** User-Goal
+- **Primary Actor:** User (Student / Lab Device Owner) And Network Administrator
+
+#### Stakeholders and Interests
+
+- **User (Student / Lab Member):** Demands immediate, transparent diagnosis of network degradation (lag, ping spikes, buffer bloat) and actionable guidance.
+- **Network Administrator:** Needs standardized endpoint diagnostic metrics to eliminate frivolous network tickets and identify rogue endpoint saturation.
+
+#### Pre-conditions
+
+1. User machine has an active network interface.
+
+#### Main Success Scenario
+
+| Actor Action |
+| :--- |
+| 1. User launches the Network Diagnostic Sentinel and selects 'Run Multi-Tier Diagnostic'. |
+| 2. System dispatches a burst of 10 ICMP/UDP echo probes to measure local link latency, jitter, and packet loss. |
+| 3. System dispatches parallel probes t measure WAN uplink round-trip time and packet loss. |
+| 4. System computes statistical metrics: Minimum RTT, Maximum RTT, Average RTT, Jitter standard deviation, and Packet Loss percentage. |
+| 5. System queries active OS socket bindings and maps socket counts to running application processes. |
+| 6. System correlates the latency spike with process socket volume, isolating whether the root cause is local Wi-Fi interference, ISP congestion, or local background app bandwidth hogging. |
+| 7. System renders the diagnostic dashboard with color-coded health indicators (Green/Yellow/Red) and specific root-cause remediation advice. |
+
+#### Extensions
+
+#### Post-conditions
+
+1. Diagnostic metrics (RTT min/avg/max, jitter, packet loss %, high-socket process list) are saved to local session history.
+2. Root-cause classification (Local Wi-Fi, ISP WAN, or Local App) is rendered to the user.
+3. An optional diagnostic telemetry summary can be shared with the administrator for troubleshooting.
+
+#### Special Requirements
+
+1. Diagnostic execution sweep must complete within 3.5 seconds.
+3. UI graph must render real-time ping wave.
+
+#### Technology and Data Variations List
+
+1. Desktop Application
 
 ---
 
 
-# Use Case UC-11: Broadcast Subnet Notice (In-Band Network Advisory)<br>
-| Use Case Section | Comment |
-| :--- | :--- |
-| **Use Case Name:** | Broadcast Subnet Notice (In-Band Network Advisory) |
-| **Scope:** | NetShield LAN Sentinel Desktop Application |
-| **Level:** | User-Goal |
-| **Primary Actor:** | Network Administrator (IT / Proctor) |
-| **Stakeholders and Interests:** | Network Administrator: Requires immediate, reliable mechanism to push urgent broadcast notifications (e.g. "Lab Exam Starting - Close All Unauthorized Browsers", "Bandwidth Maintenance at 4:00 PM", "Malware Alert on IP 192.168.1.45") directly to all connected users.<br>Students / Lab Users: Need authoritative, real-time administrative instructions delivered to their onboarding portal or desktop notifications without checking email.<br>IT Department: Demands verifiable audit trail of broadcast dispatch time, message text, and target subnet. |
-| **Main Success Scenario:** | <table style="width:100%; border-collapse: collapse;"><thead><tr style="background-color:#4a154b; color:white;"><th style="padding:6px; border:1px solid #ccc; width:50%;">Actor Action</th><th style="padding:6px; border:1px solid #ccc; width:50%;">System Response</th></tr></thead><tbody><tr><td style="padding:6px; border:1px solid #ccc; vertical-align:top;">1-Administrator navigates to the 'Subnet Broadcast' section of the NetShield cockpit.</td><td style="padding:6px; border:1px solid #ccc; vertical-align:top;"></td></tr><tr><td style="padding:6px; border:1px solid #ccc; vertical-align:top;"></td><td style="padding:6px; border:1px solid #ccc; vertical-align:top;">2-System loads the current connected device count and presents the broadcast template composer (Severity: Advisory, Alert, Urgent Quarantine Notice).</td></tr><tr><td style="padding:6px; border:1px solid #ccc; vertical-align:top;">3-Administrator drafts the advisory title, message body, target recipient scope (Entire Subnet or Specific Device Group), and selects 'Transmit Broadcast'.</td><td style="padding:6px; border:1px solid #ccc; vertical-align:top;"></td></tr><tr><td style="padding:6px; border:1px solid #ccc; vertical-align:top;"></td><td style="padding:6px; border:1px solid #ccc; vertical-align:top;">4-System signs the message with NetShield instance private key / administrator session token.</td></tr><tr><td style="padding:6px; border:1px solid #ccc; vertical-align:top;"></td><td style="padding:6px; border:1px solid #ccc; vertical-align:top;">5-System dispatches the advisory via dual-channel broadcast: (a) UDP broadcast datagrams on port 45454 to local NetShield listening endpoints, and (b) in-band Server-Sent Events (SSE) / WebSocket push to active browser sessions on the embedded onboarding portal.</td></tr><tr><td style="padding:6px; border:1px solid #ccc; vertical-align:top;"></td><td style="padding:6px; border:1px solid #ccc; vertical-align:top;">6-System includes UC-08: Log Audit Event to commit broadcast dispatch details to the SHA-256 audit ledger.</td></tr><tr><td style="padding:6px; border:1px solid #ccc; vertical-align:top;"></td><td style="padding:6px; border:1px solid #ccc; vertical-align:top;">7-System displays broadcast transmission confirmation with delivery acknowledgment statistics.</td></tr></tbody></table> |
-| **Extensions:** | • 3a. Administrator attempts to send empty message body or invalid character payload:<br>   3a.1. System prompts administrator that message body must contain at least 5 characters.<br>   3a.2. Administrator provides valid text.<br><br>• 5a. UDP broadcast is filtered by switch or virtual bridge isolation:<br>   5a.1. System relies on embedded HTTP portal SSE/WebSocket fallback channel.<br>   5a.2. Connected browser portal sessions render the alert modal seamlessly.<br><br>• 5b. High network packet loss causes missing UDP datagrams:<br>   5b.1. System transmits datagram in 3 consecutive bursts with 100ms intervals to maximize reception reliability.<br><br> |
-| **Pre-conditions:** | 1. Administrator is authenticated in the NetShield desktop application.<br>2. Local network adapter is connected with broadcast permission (`java.net.DatagramSocket` broadcast enabled).<br>3. Embedded portal server is active. |
-| **Post conditions:** | 1. Broadcast notice is recorded in SQLite `broadcast_history` table.<br>2. Active student portal sessions display the administrative alert modal.<br>3. An immutable SHA-256 audit entry is logged via UC-08. |
-| **Special Requirements:** | 1. Broadcast delivery across a /24 subnet must occur within 500 milliseconds.<br>2. Broadcast payload must not exceed 512 bytes to avoid UDP fragmentation.<br>3. Alert UI on client portals must display a prominent dismiss button and timestamp. |
-| **Technology and Data Variations List:** | 1. Transport Layer: UDP Broadcast on `255.255.255.255:45454` or subnet directed broadcast (e.g. `192.168.1.255`).<br>2. Web Transport: Server-Sent Events (SSE) via embedded Java `HttpServer` (`/api/notices/stream`). |
+### Use Case UC-10: Audit Exposed Ports (Vulnerability Inspection)
+
+#### Use Case Details
+
+- **Use Case Name:** Audit Exposed Ports (Vulnerability Inspection)
+- **Scope:** NetShield Desktop Application
+- **Level:** User-Goal
+- **Primary Actor:** Network Administrator (IT / Proctor)
+
+#### Stakeholders and Interests
+
+- **Network Administrator:** Demands fast, non-intrusive security audits of suspicious or unclassified devices to detect dangerous services..
+- **Devices:** Must not experience denial of service.
+- **Compliance Auditor:** Requires documented proof of open ports and protocol versions for forensic records.
+
+#### Pre-conditions
+
+1. Target endpoint is active on the local subnet with a verified IP address.
+2. NetShield possesses local socket creation privileges on the host OS.
+
+#### Main Success Scenario
+
+| Actor Action |
+| :--- |
+| 1. Administrator selects an active endpoint from the discovered device roster and triggers 'Audit Exposed Ports'. |
+| 2. System loads the targeted port profile. |
+| 3. System evaluates open ports against security risk rules. |
+| 4. System audit event to commit vulnerability findings into the tamper-evident SHA-256 audit ledger. |
+| 5. System presents the vulnerability scorecard in the device inspector modal, highlighting critical security flags. |
+
+#### Extensions
+
+- **3a. Critical unencrypted port detected:**
+  - 3a.1. System flags device with a high-priority security badge.
+  - 3a.2. System suggests immediate quarantine via Quarantine Rogue Device.
+
+#### Post-conditions
+
+1. Port scan results and service banner details are updated in the DB.
+2. Device risk score is recomputed based on detected exposed services.
+3. The event is audited
+
+#### Special Requirements
+
+1. Rapid execution: 8-port security profile scan must complete in under 1.5 seconds per endpoint.
+3. Zero payload exploitation:probe strictly limited to RFC connection handshakes.
+
+#### Technology and Data Variations List
+
+1. Desktop Application
 
 ---
 
 
-# Use Case UC-12: Diagnose and Remediate Internet Uplink<br>
-| Use Case Section | Comment |
-| :--- | :--- |
-| **Use Case Name:** | Diagnose and Remediate Internet Uplink |
-| **Scope:** | NetShield LAN Sentinel Desktop Application |
-| **Level:** | User-Goal (Elementary Business Process) |
-| **Primary Actor:** | Network Administrator & User (Student / Lab Member / Home User) |
-| **Stakeholders and Interests:** | Network Administrator & User: Need not only to diagnose why 'Wi-Fi is connected but there is no internet', but to **automatically fix it on the spot** (flushing DNS, renewing leases, bypassing captive portal traps, or switching to backup links) without router admin passwords.<br>Exam Proctor: Needs instant automated verification of whether an exam outage is local Wi-Fi or ISP fiber, with automated ticket generation.<br>University IT Compliance: Requires verifiable SHA-256 logs of all self-healing network mutations. |
-| **Main Success Scenario:** | <table style="width:100%; border-collapse: collapse;"><thead><tr style="background-color:#4a154b; color:white;"><th style="padding:6px; border:1px solid #ccc; width:50%;">Actor Action</th><th style="padding:6px; border:1px solid #ccc; width:50%;">System Response</th></tr></thead><tbody><tr><td style="padding:6px; border:1px solid #ccc; vertical-align:top;">1-Actor initiates Internet Uplink Diagnostic and Self-Healing from the cockpit or student dashboard (or triggered automatically on connectivity drop).</td><td style="padding:6px; border:1px solid #ccc; vertical-align:top;"></td></tr><tr><td style="padding:6px; border:1px solid #ccc; vertical-align:top;"></td><td style="padding:6px; border:1px solid #ccc; vertical-align:top;">2-System executes Hop 1 (Local NIC): Verifies local network adapter state, assigned IP, subnet mask, and default gateway address.</td></tr><tr><td style="padding:6px; border:1px solid #ccc; vertical-align:top;"></td><td style="padding:6px; border:1px solid #ccc; vertical-align:top;">3-System executes Hop 2 (Default Gateway): Dispatches calibrated ARP and ICMP Echo micro-bursts to default gateway (e.g., `192.168.1.1`), measuring gateway response time and packet loss.</td></tr><tr><td style="padding:6px; border:1px solid #ccc; vertical-align:top;"></td><td style="padding:6px; border:1px solid #ccc; vertical-align:top;">4-System executes Hop 3 (DNS Resolution): Transmits non-blocking UDP 53 query to local and upstream resolvers (`1.1.1.1`, `8.8.8.8`), verifying domain name resolution speed and checking for DNS hijacking.</td></tr><tr><td style="padding:6px; border:1px solid #ccc; vertical-align:top;"></td><td style="padding:6px; border:1px solid #ccc; vertical-align:top;">5-System executes Hop 4 (Public WAN Uplink): Attempts lightweight HTTP/TCP handshake to global connectivity endpoints (`http://connectivitycheck.gstatic.com/generate_204`).</td></tr><tr><td style="padding:6px; border:1px solid #ccc; vertical-align:top;"></td><td style="padding:6px; border:1px solid #ccc; vertical-align:top;">6-System computes end-to-end path health and renders visual 4-hop diagnostic ladder with color-coded status badges and latency metrics.</td></tr><tr><td style="padding:6px; border:1px solid #ccc; vertical-align:top;"></td><td style="padding:6px; border:1px solid #ccc; vertical-align:top;">7-System evaluates diagnostic outcome against NetPrints Change Trees: if software-resolvable faults exist (DNS crash, stale lease, captive portal), System automatically initiates the corresponding automated remediation pipeline (or prompts user for one-click approval).</td></tr><tr><td style="padding:6px; border:1px solid #ccc; vertical-align:top;">8-Actor confirms or allows automatic execution of the recommended remediation cure.</td><td style="padding:6px; border:1px solid #ccc; vertical-align:top;"></td></tr><tr><td style="padding:6px; border:1px solid #ccc; vertical-align:top;"></td><td style="padding:6px; border:1px solid #ccc; vertical-align:top;">9-System executes remediation (e.g., flushes DNS cache and applies 1.1.1.1, renews DHCP lease, or opens RFC 8952 captive portal session), re-verifies connectivity, and appends a signed self-healing block to the SHA-256 audit ledger via UC-08.</td></tr></tbody></table> |
-| **Extensions:** | • 2a. Hop 1 fails (Stale DHCP lease or APIPA `169.254.x.x`):<br>   2a.1. System triggers automated DHCP socket refresh (`ipconfig /renew` or netlink lease release).<br>   2a.2. If fresh lease acquired, System resumes at Step 3; otherwise alerts user of physical cable disconnect.<br><br>• 3a. Hop 2 fails (Default gateway does not respond / AP frozen):<br>   3a.1. System confirms local router freeze; checks for secondary network adapter (mobile hotspot / backup Wi-Fi).<br>   3a.2. If backup interface available, System automatically switches route metric; otherwise dispatches incident alert to proctor.<br><br>• 4a. Hop 3 fails (DNS resolver offline / hijacked while Gateway is alive):<br>   4a.1. System applies NetPrints Change Tree: automatically mutates adapter DNS to Cloudflare (`1.1.1.1`) and flushes OS resolver cache.<br>   4a.2. System re-tests domain resolution and confirms restoration.<br><br>• 5a. Hop 4 receives HTTP 302/307 redirect instead of HTTP 204:<br>   5a.1. System detects RFC 8952 Captive Portal on institutional Wi-Fi.<br>   5a.2. System extracts authentication URL and launches authenticated sign-in session directly (or headless auto-login if student credentials are saved).<br><br>• 5b. Hop 4 times out while Hops 1–3 pass (Upstream ISP Fiber Cut):<br>   5b.1. System isolates failure exclusively to external WAN; generates signed ISP outage telemetry report.<br>   5b.2. System prevents user from making erroneous local settings changes.<br><br> |
-| **Pre-conditions:** | 1. NetShield host has an active network interface (Wi-Fi or Ethernet). |
-| **Post conditions:** | 1. 4-hop uplink trace is completed and displayed with exact latency figures.<br>2. Root cause of connectivity failure is explicitly diagnosed.<br>3. Software-resolvable faults (DNS, DHCP, Captive Portal) are automatically remediated.<br>4. Remediated or escalated state is recorded in the SHA-256 audit ledger via UC-08. |
-| **Special Requirements:** | 1. Complete 4-hop diagnostic and remediation cycle must execute in under 2.5 seconds.<br>2. Client-side operation requires zero router administrator credentials.<br>3. Automated fixes must be atomic and reversible (rollback to previous adapter settings if fix fails). |
-| **Technology and Data Variations List:** | 1. NetPrints automated Change Trees for DNS/DHCP socket mutations.<br>2. IETF RFC 8952 Captive Portal Architecture and HTTP 204 canary protocols.<br>3. Non-blocking Java `SocketChannel` and asynchronous `CompletableFuture` pipelines. |
+### Use Case UC-11: Broadcast Subnet Notice
+
+#### Use Case Details
+
+- **Use Case Name:** Broadcast Subnet Notice
+- **Scope:** NetShield Desktop Application
+- **Level:** User-Goal
+- **Primary Actor:** Network Administrator (IT / Proctor)
+
+#### Stakeholders and Interests
+
+- **Network Administrator:** Requires immediate, reliable mechanism to push urgent broadcast notifications directly to all connected users.
+- **Students / Lab Users:** Need authoritative, real-time administrative instructions delivered to their onboarding portal or desktop notifications without checking email.
+
+#### Pre-conditions
+
+1. Administrator is authenticated in the NetShield desktop application.
+3. Embedded portal server is active.
+
+#### Main Success Scenario
+
+| Actor Action |
+| :--- |
+| 1. Administrator navigates to the 'Subnet Broadcast' section of the NetShield cockpit. |
+| 2. System loads the current connected device count and presents the broadcast template composer. |
+| 3. Administrator drafts the advisory title, message body, target recipient scope, and selects 'Transmit Broadcast'. |
+| 4. System signs the message with NetShield instance private key / administrator session token. |
+| 5. System dispatches the advisory on the embedded onboarding portal. |
+| 6. System audits the event. |
+| 7. System displays broadcast transmission confirmation with delivery acknowledgment statistics. |
+
+#### Extensions
+
+- **3a. Administrator attempts to send empty message body or invalid character payload:**
+  - 3a.1. System prompts administrator that message body must contain at least 5 characters.
+  - 3a.2. Administrator provides valid text.
+
+#### Post-conditions
+
+1. Broadcast notice is recorded in DB.
+2. Active student portal sessions display the administrative alert modal.
+3. An event is logged.
+
+#### Special Requirements
+
+1. Broadcast delivery across a /24 subnet must occur within 500 milliseconds.
+3. Alert UI on client portals must display a prominent dismiss button and timestamp.
+
+#### Technology and Data Variations List
+
+1. Desktop Application
+
+---
+
+
+### Use Case UC-12: Diagnose and Remediate Internet Uplink
+
+#### Use Case Details
+
+- **Use Case Name:** Diagnose and Remediate Internet Uplink
+- **Scope:** NetShield LAN Sentinel Desktop Application
+- **Level:** User-Goal
+- **Primary Actor:** Network Administrator And User (Student / Lab Member / Home User)
+
+#### Stakeholders and Interests
+
+- **Network Administrator AndUser:** Need not only to diagnose why 'Wi-Fi is connected but there is no internet', but to automatically fix it on the spot.
+- **Exam Proctor:** Needs instant automated verification of whether an exam outage is local Wi-Fi or ISP fiber, with automated ticket generation.
+- **University IT Compliance:** Requires verifiable SHA-256 logs of all self-healing network mutations.
+
+#### Pre-conditions
+
+1. NetShield host has an active network interface (Wi-Fi or Ethernet).
+
+#### Main Success Scenario
+
+| Actor Action |
+| :--- |
+| 1. Actor initiates Internet Uplink Diagnostic and Self-Healing from the cockpit or student dashboard. |
+| 2. System computes end-to-end path health and renders visual 4-hop diagnostic ladder with color-coded status badges and latency metrics. |
+| 3. System evaluates diagnostic outcome against NetPrints Change Trees. |
+| 4. Actor confirms or allows automatic execution of the recommended remediation cure. |
+| 5. System executes remediation. |
+| 6. System logs Event. |
+
+#### Extensions
+
+#### Post-conditions
+
+1. 4-hop uplink trace is completed and displayed with exact latency figures.
+2. Root cause of connectivity failure is explicitly diagnosed.
+3. Software-resolvable faultsare automatically remediated.
+4. Remediated or escalated state is recorded in the audit ledger.
+
+#### Special Requirements
+
+1. Complete 4-hop diagnostic and remediation cycle must execute in under 2.5 seconds.
+2. Client-side operation requires zero router administrator credentials.
+
+#### Technology and Data Variations List
+
+1. Desktop Application
 
 ---

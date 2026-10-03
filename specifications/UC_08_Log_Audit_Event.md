@@ -1,14 +1,48 @@
-# Use Case UC-08: Log Audit Event<br>
-| Use Case Section | Comment |
-| :--- | :--- |
-| **Use Case Name:** | Log Audit Event |
-| **Scope:** | NetShield Security Subsystem |
-| **Level:** | Subfunction |
-| **Primary Actor:** | NetShield Security Kernel (Invoked internally by UC-02, UC-03, UC-05, UC-11, UC-12) |
-| **Stakeholders and Interests:** | Network Administrator: Demands immutable non-repudiable logs of administrative interventions.<br>Compliance Auditor: Requires forward-chained SHA-256 cryptographic integrity guaranteeing no logs were tampered with. |
-| **Main Success Scenario:** | <table style="width:100%; border-collapse: collapse;"><thead><tr style="background-color:#4a154b; color:white;"><th style="padding:6px; border:1px solid #ccc; width:50%;">Actor Action</th><th style="padding:6px; border:1px solid #ccc; width:50%;">System Response</th></tr></thead><tbody><tr><td style="padding:6px; border:1px solid #ccc; vertical-align:top;">1-Calling use case invokes `Log Audit Event` subfunction with event payload (`actor_id`, `event_type`, `target_mac`, `details`).</td><td style="padding:6px; border:1px solid #ccc; vertical-align:top;"></td></tr><tr><td style="padding:6px; border:1px solid #ccc; vertical-align:top;"></td><td style="padding:6px; border:1px solid #ccc; vertical-align:top;">2-System queries SQLite ledger to fetch the cryptographic hash of the latest committed entry (`previous_hash`).</td></tr><tr><td style="padding:6px; border:1px solid #ccc; vertical-align:top;"></td><td style="padding:6px; border:1px solid #ccc; vertical-align:top;">3-System captures monotonic high-precision UTC timestamp from the system clock (`ISO-8601`).</td></tr><tr><td style="padding:6px; border:1px solid #ccc; vertical-align:top;"></td><td style="padding:6px; border:1px solid #ccc; vertical-align:top;">4-System canonicalizes event attributes and computes SHA-256 digest: `SHA256(ID + Timestamp + Actor + Action + Target + Payload + PrevHash)`.</td></tr><tr><td style="padding:6px; border:1px solid #ccc; vertical-align:top;"></td><td style="padding:6px; border:1px solid #ccc; vertical-align:top;">5-System opens an atomic transaction and executes SQL `INSERT INTO audit_ledger VALUES (...)` with computed hash.</td></tr><tr><td style="padding:6px; border:1px solid #ccc; vertical-align:top;"></td><td style="padding:6px; border:1px solid #ccc; vertical-align:top;">6-System commits database transaction and updates in-memory chain head pointer.</td></tr><tr><td style="padding:6px; border:1px solid #ccc; vertical-align:top;"></td><td style="padding:6px; border:1px solid #ccc; vertical-align:top;">7-System returns execution acknowledgment (`AuditReceipt`) to invoking base use case.</td></tr></tbody></table> |
-| **Extensions:** | • 2a. Ledger is empty (cold initialization / genesis event):<br>   2a.1. System initializes `previous_hash` to canonical 64-zero genesis constant.<br>   2a.2. System proceeds to Step 3.<br><br>• 5a. SQLite database file write lock contention (`SQLITE_BUSY`):<br>   5a.1. System executes exponential backoff retry loop (up to 3 attempts across 150 ms).<br>   5a.2. If contention clears, transaction completes; if failure persists, system diverts record to encrypted fail-safe memory queue.<br><br> |
-| **Pre-conditions:** | 1. Local SQLite connection pool is active.<br>2. Preceding record SHA-256 hash is resolved in memory (or genesis hash `0000...0000`).<br>3. Calling use case supplies populated `AuditEventRecord` DTO. |
-| **Post conditions:** | 1. An immutable audit record is committed to SQLite `audit_ledger` table.<br>2. Record contains ISO-8601 UTC timestamp, actor ID, action category, target endpoint attributes, payload, and computed SHA-256 digest.<br>3. Audit receipt returned to caller. |
-| **Special Requirements:** | 1. Subfunction persistence must complete in under 15 milliseconds under SQLite WAL mode.<br>2. Strict forward cryptographic chaining guaranteeing tamper evidence. |
-| **Technology and Data Variations List:** | 1. Java Security standard `MessageDigest.getInstance('SHA-256')`.<br>2. SQLite Write-Ahead Logging (WAL). |
+# Use Case UC-08: Log Audit Event
+
+## Use Case Details
+
+- **Use Case Name:** Log Audit Event
+- **Scope:** NetShield Desktop Application
+- **Level:** User Goal
+- **Primary Actor:** System
+## Stakeholders and Interests
+
+- **Network Administrator:** Demands immutable non-repudiable logs of administrative interventions.
+- **Compliance Auditor:** Requires forward-chained SHA-256 cryptographic integrity guaranteeing no logs were tampered with.
+
+## Pre-conditions
+
+1. Local DB is active.
+
+## Main Success Scenario
+
+| Actor Action |
+| :--- |
+| 1. When a event occurs, it is logged. |
+| 2. System queries SQLite ledger to fetch the cryptographic hash of the latest committed entry. |
+| 3. System captures  timestamp from the system clock. |
+| 4. System canonicalizes event attributes and computes SHA-256 digest. | |
+| 5. System commits database. |
+| 6. System returns execution acknowledgment to invoking base use case. |
+
+## Extensions
+
+- **2a. Ledger is empty (cold initialization / genesis event):**
+  - 2a.1. System initializes `previous_hash` to canonical 64-zero genesis constant.
+  - 2a.2. System proceeds to Step 3.
+
+## Post-conditions
+
+1. An immutable audit record is committed to SQLite table.
+2. Record containstimestamp, actor ID, action category, target endpoint attributes, payload, and computed SHA-256 digest.
+3. Audit receipt returned to caller.
+
+## Special Requirements
+
+
+2. Strict forward cryptographic chaining guaranteeing tamper evidence.
+
+## Technology and Data Variations List
+
+1. Desktop Application

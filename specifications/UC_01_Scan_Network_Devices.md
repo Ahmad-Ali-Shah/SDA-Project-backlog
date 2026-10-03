@@ -1,14 +1,54 @@
-# Use Case UC-01: Scan Network Devices (Audit Subnet Endpoints)<br>
-| Use Case Section | Comment |
-| :--- | :--- |
-| **Use Case Name:** | Scan Network Devices (Audit Subnet Endpoints) |
-| **Scope:** | NetShield LAN Sentinel Desktop Application |
-| **Level:** | User-Goal |
-| **Primary Actor:** | Network Administrator (IT / Proctor) |
-| **Stakeholders and Interests:** | Network Administrator: Demands complete, real-time visibility into all active physical and virtual hardware endpoints attached to the local subnet.<br>Device Owners (Students / Staff): Require accurate representation of their connected hardware without false-positive rogue alerts |
-| **Main Success Scenario:** | <table style="width:100%; border-collapse: collapse;"><thead><tr style="background-color:#4a154b; color:white;"><th style="padding:6px; border:1px solid #ccc; width:50%;">Actor Action</th><th style="padding:6px; border:1px solid #ccc; width:50%;">System Response</th></tr></thead><tbody><tr><td style="padding:6px; border:1px solid #ccc; vertical-align:top;">1-Administrator initiates the subnet audit by selecting the 'Scan Subnet' action on the dashboard.</td><td style="padding:6px; border:1px solid #ccc; vertical-align:top;"></td></tr><tr><td style="padding:6px; border:1px solid #ccc; vertical-align:top;"></td><td style="padding:6px; border:1px solid #ccc; vertical-align:top;">2-System queries the local network adapter to obtain the subnet CIDR block, local IP, and gateway coordinates.</td></tr><tr><td style="padding:6px; border:1px solid #ccc; vertical-align:top;">3-Administrator confirms the target CIDR range or inputs custom subnet parameters.</td><td style="padding:6px; border:1px solid #ccc; vertical-align:top;"></td></tr><tr><td style="padding:6px; border:1px solid #ccc; vertical-align:top;"></td><td style="padding:6px; border:1px solid #ccc; vertical-align:top;">4-System executes non-blocking asynchronous ICMP/UDP echo sweeps across all hosts in the target CIDR.</td></tr><tr><td style="padding:6px; border:1px solid #ccc; vertical-align:top;"></td><td style="padding:6px; border:1px solid #ccc; vertical-align:top;">5-System queries the OS ARP cache table to extract Layer-2 MAC addresses for all responding IP endpoints.</td></tr><tr><td style="padding:6px; border:1px solid #ccc; vertical-align:top;"></td><td style="padding:6px; border:1px solid #ccc; vertical-align:top;">6-System inspects the IEEE OUI database to resolve manufacturer identity and evaluates Bit-1 of the first MAC octet to classify address type (Global vs Locally Administered / Randomized).</td></tr><tr><td style="padding:6px; border:1px solid #ccc; vertical-align:top;"></td><td style="padding:6px; border:1px solid #ccc; vertical-align:top;">7-System renders the updated active device roster in the JavaFX cockpit, highlighting newly discovered and rogue endpoints.</td></tr></tbody></table> |
-| **Extensions:** | • 3a. Custom CIDR range is malformed or outside active network mask:<br>   3a.1. System highlights invalid subnet syntax and prompts for correction.<br>   3a.2. Administrator corrects CIDR and resumes scan.<br><br>• 4a. ICMP ping sweep is blocked by client personal firewalls:<br>   4a.1. System automatically falls back to lightweight UDP port 53/137 discovery packets to trigger passive ARP table population.<br>   4a.2. System proceeds to harvest responding ARP entries.<br><br>• 5a. Operating system ARP table read returns empty or permission denied:<br>   5a.1. System logs OS access warning and retries via local Java `InetAddress.isReachable()` fallback.<br>   5a.2. System displays partial Layer-3 results.<br><br> |
-| **Pre-conditions:** | 1. NetShield application is launched with local network interface access permissions.<br>2. Host machine is connected to an active Layer-2/Layer-3 IPv4 subnet.<br>3. Local SQLite database connection is established. |
-| **Post conditions:** | 1. Discovered active endpoints are updated in the SQLite `devices` registry with IP, MAC, hostname, and timestamp.<br>2. Bit-1 of each MAC address is evaluated to classify hardware as Physical vs Randomized.<br>3. Any newly discovered unrecognized MAC addresses trigger staged security alerts. |
-| **Special Requirements:** | 1. Subnet sweep of a standard /24 subnet (254 hosts) must complete in under 5.0 seconds.<br>2. User interface must remain responsive at 60 FPS during sweep execution via JavaFX background Task threads.<br>3. Zero network packet flooding: probe rates capped at 100 packets/sec to prevent network congestion. |
-| **Technology and Data Variations List:** | 1. OS ARP retrieval via `ProcessBuilder('arp -a')` or `ip neigh` on Linux/macOS/Windows.<br>2. IEEE OUI lookup via embedded SQLite local vendor prefix index (`oui_vendors.db`). |
+# Use Case UC-01: Scan Network Devices (Audit Subnet Endpoints)
+
+## Use Case Details
+
+- **Use Case Name:** Scan Network Devices (Audit Subnet Endpoints)
+- **Scope:** NetShield Desktop Application
+- **Level:** User-Goal
+- **Primary Actor:** Network Administrator (IT / Proctor)
+
+## Stakeholders and Interests
+
+- **Network Administrator:** Demands complete, real-time visibility iof the network.
+- **Device Owners (Students / Staff):** Require accurate representation of their connected hardware without false-positive rogue alerts.
+
+## Pre-conditions
+
+1. NetShield application is launched with local network interface access permissions.
+2. Host machine is connected to an active  IPv4 subnet.
+3. Local SQLite database connection is established.
+
+## Main Success Scenario
+
+| Actor Action |
+| :--- |
+| 1. Administrator initiates the subnet audit by selecting the 'Scan Subnet' action on the dashboard. |
+| 2. System queries the local network adapter to obtain the subnet , local IP, and deafult gateway. |
+| 3. Administrator confirms the target subnet range or inputs custom subnet parameters. |
+| 4. System executes  ICMP echo sweeps across all hosts in the target subnet. |
+| 5. System queries the OS ARP cache table to extract  MAC addresses for all responding IP endpoints. |
+| 6. System inspects the database to resolve manufacturer identity and classifies address type (Global vs Locally Administered / Randomized). |
+| 7. System renders the updated active device roster in the UI, highlighting newly discovered and rogue endpoints. |
+
+## Extensions
+
+- **3a. Custom CIDR range is malformed or outside active network mask:**
+  - 3a.1. System highlights invalid subnet syntax and prompts for correction.
+  - 3a.2. Administrator corrects CIDR and resumes scan.
+- **4a. ICMP ping sweep is blocked by client personal firewalls:**
+  - 4a.1. System automatically falls back to lightweight UDP port 53/137 discovery packets for ARP table population.
+  - 4a.2. System proceeds to harvest responding ARP entries.
+
+## Post-conditions
+
+1. Discovered active endpoints are updated in the SQLite `devices` registry with IP, MAC, hostname, and timestamp.
+2. Bit-1 of each MAC address is evaluated to classify hardware as Physical vs Randomized.
+3. Any newly discovered unrecognized MAC addresses trigger staged security alerts.
+
+## Special Requirements
+
+1. Subnet sweep of a standard /24 subnet (254 hosts) must complete in under 5.0 seconds.
+
+## Technology and Data Variations List
+
+1. Desktop Application

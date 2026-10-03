@@ -1,14 +1,49 @@
-# Use Case UC-06: Export Compliance Report<br>
-| Use Case Section | Comment |
-| :--- | :--- |
-| **Use Case Name:** | Export Compliance Report |
-| **Scope:** | NetShield LAN Sentinel Desktop Application |
-| **Level:** | User-Goal |
-| **Primary Actor:** | Network Administrator (IT / Proctor) |
-| **Stakeholders and Interests:** | Network Administrator: Requires official, exportable compliance documentation for institutional audits.<br>External Auditor / Management: Requires formal PDF/CSV proof of network hygiene and authorized access control. |
-| **Main Success Scenario:** | <table style="width:100%; border-collapse: collapse;"><thead><tr style="background-color:#4a154b; color:white;"><th style="padding:6px; border:1px solid #ccc; width:50%;">Actor Action</th><th style="padding:6px; border:1px solid #ccc; width:50%;">System Response</th></tr></thead><tbody><tr><td style="padding:6px; border:1px solid #ccc; vertical-align:top;">1-Administrator clicks 'Export Compliance Report' within the Audit Ledger view.</td><td style="padding:6px; border:1px solid #ccc; vertical-align:top;"></td></tr><tr><td style="padding:6px; border:1px solid #ccc; vertical-align:top;"></td><td style="padding:6px; border:1px solid #ccc; vertical-align:top;">2-System opens report configuration modal prompting for export format (PDF / CSV / JSON) and date scope.</td></tr><tr><td style="padding:6px; border:1px solid #ccc; vertical-align:top;">3-Administrator selects format (e.g. PDF), specifies destination path, and confirms export.</td><td style="padding:6px; border:1px solid #ccc; vertical-align:top;"></td></tr><tr><td style="padding:6px; border:1px solid #ccc; vertical-align:top;"></td><td style="padding:6px; border:1px solid #ccc; vertical-align:top;">4-System aggregates network inventory statistics, quarantine actions, authorization logs, and cryptographic verification status.</td></tr><tr><td style="padding:6px; border:1px solid #ccc; vertical-align:top;"></td><td style="padding:6px; border:1px solid #ccc; vertical-align:top;">5-System compiles and writes the formatted compliance report to the designated local file path.</td></tr><tr><td style="padding:6px; border:1px solid #ccc; vertical-align:top;"></td><td style="padding:6px; border:1px solid #ccc; vertical-align:top;">6-System invokes UC-08 (Log Audit Event) to document the compliance export generation.</td></tr><tr><td style="padding:6px; border:1px solid #ccc; vertical-align:top;"></td><td style="padding:6px; border:1px solid #ccc; vertical-align:top;">7-System displays file save confirmation and provides an option to open the exported file in the default viewer.</td></tr></tbody></table> |
-| **Extensions:** | • 3a. Designated destination path is read-only or out of disk space:<br>   3a.1. System displays file system error dialog prompting administrator to select alternative path.<br>   3a.2. Administrator chooses valid path and resumes export.<br><br>• 5a. Export generation exceeds timeout threshold:<br>   5a.1. System cancels export task, cleans temporary files, and displays diagnostic error.<br><br> |
-| **Pre-conditions:** | 1. User is currently viewing the Audit Ledger (UC-05).<br>2. Local filesystem has write permissions for target export directory. |
-| **Post conditions:** | 1. Formatted compliance document (PDF or CSV) is generated containing certified audit events and summary statistics.<br>2. Export action is logged into the audit ledger via UC-08. |
-| **Special Requirements:** | 1. PDF report must include university/organization header, generation timestamp, total endpoints, and cryptographic ledger hash.<br>2. PDF generation must be executed on background worker thread. |
-| **Technology and Data Variations List:** | 1. PDF rendering via iText / OpenPDF or Apache PDFBox.<br>2. Standard comma-separated CSV formatting. |
+# Use Case UC-06: Export Compliance Report
+
+## Use Case Details
+
+- **Use Case Name:** Export Compliance Report
+- **Scope:** NetShield Desktop Application
+- **Level:** User-Goal
+- **Primary Actor:** Network Administrator (IT / Proctor)
+
+## Stakeholders and Interests
+
+- **Network Administrator:** Requires official, exportable compliance documentation for audits.
+- **External Auditor / Management:** Requires formal proof of network hygiene and authorized access control.
+
+## Pre-conditions
+
+1. User is currently viewing the Audit Ledger.
+2. Local filesystem has write permissions for target export directory.
+
+## Main Success Scenario
+
+| Actor Action |
+| :--- |
+| 1. Administrator clicks 'Export Compliance Report' within the Audit Ledger view. |
+| 2. System opens report configuration modal prompting for export format  and date scope. |
+| 3. Administrator selects format, specifies destination path, and confirms export. |
+| 4. System aggregates network inventory statistics, quarantine actions, authorization logs, and cryptographic verification status. |
+| 5. System compiles and writes the formatted compliance report to the designated local file path. |
+| 6. System logs the event.  |
+
+## Extensions
+
+
+- **5a. Export generation exceeds timeout threshold:**
+  - 5a.1. System cancels export task, cleans temporary files, and displays diagnostic error.
+
+## Post-conditions
+
+1. Formatted compliance document is generated containing certified audit events and summary statistics.
+2. Export action is logged into the audit ledger.
+
+## Special Requirements
+
+1. PDF report must include university/organization header, generation timestamp, total endpoints, and cryptographic ledger hash.
+2. PDF generation must be executed on background worker thread.
+
+## Technology and Data Variations List
+
+Desktop Application

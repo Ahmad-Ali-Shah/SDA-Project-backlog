@@ -1,14 +1,50 @@
-# Use Case UC-05: Inspect Audit Ledger<br>
-| Use Case Section | Comment |
-| :--- | :--- |
-| **Use Case Name:** | Inspect Audit Ledger |
-| **Scope:** | NetShield LAN Sentinel Desktop Application |
-| **Level:** | User-Goal |
-| **Primary Actor:** | Network Administrator (IT / Proctor) |
-| **Stakeholders and Interests:** | Network Administrator: Needs to search, review, and forensically verify all historical security interventions and subnet events.<br>Compliance Auditor: Relies on cryptographic verification of log integrity. |
-| **Main Success Scenario:** | <table style="width:100%; border-collapse: collapse;"><thead><tr style="background-color:#4a154b; color:white;"><th style="padding:6px; border:1px solid #ccc; width:50%;">Actor Action</th><th style="padding:6px; border:1px solid #ccc; width:50%;">System Response</th></tr></thead><tbody><tr><td style="padding:6px; border:1px solid #ccc; vertical-align:top;">1-Administrator navigates to the 'Audit Ledger' module in NetShield.</td><td style="padding:6px; border:1px solid #ccc; vertical-align:top;"></td></tr><tr><td style="padding:6px; border:1px solid #ccc; vertical-align:top;"></td><td style="padding:6px; border:1px solid #ccc; vertical-align:top;">2-System retrieves historical audit events and populates the paginated forensic table.</td></tr><tr><td style="padding:6px; border:1px solid #ccc; vertical-align:top;">3-Administrator enters filter criteria (e.g. Date Range, Event Type, Target MAC, Severity Level).</td><td style="padding:6px; border:1px solid #ccc; vertical-align:top;"></td></tr><tr><td style="padding:6px; border:1px solid #ccc; vertical-align:top;"></td><td style="padding:6px; border:1px solid #ccc; vertical-align:top;">4-System queries SQLite and displays matching records with millisecond UTC timestamps and cryptographic hashes.</td></tr><tr><td style="padding:6px; border:1px solid #ccc; vertical-align:top;">5-Administrator requests ledger integrity verification by triggering 'Verify Chain Integrity'.</td><td style="padding:6px; border:1px solid #ccc; vertical-align:top;"></td></tr><tr><td style="padding:6px; border:1px solid #ccc; vertical-align:top;"></td><td style="padding:6px; border:1px solid #ccc; vertical-align:top;">6-System recalculates the forward SHA-256 hash chain from the genesis block across all records to the head.</td></tr><tr><td style="padding:6px; border:1px solid #ccc; vertical-align:top;"></td><td style="padding:6px; border:1px solid #ccc; vertical-align:top;">7-System displays forensic verification banner certifying 100% cryptographic ledger consistency.</td></tr></tbody></table> |
-| **Extensions:** | • 3a. No records match filter criteria:<br>   3a.1. System displays informational message 'No audit events found matching specified parameters' and offers to reset filters.<br><br>• 6a. Cryptographic hash mismatch detected (unauthorized manual edit of database):<br>   6a.1. System displays severe red alert 'CRITICAL: Forensic Hash Chain Broken at Record #N'.<br>   6a.2. System highlights tampered row and generates forensic integrity breach report.<br><br> |
-| **Pre-conditions:** | 1. SQLite database `netshield.db` containing `audit_ledger` table is available. |
-| **Post conditions:** | 1. Filtered audit events are displayed in a searchable, paginated forensic view.<br>2. SHA-256 cryptographic chain integrity status (Valid / Broken) is explicitly verified. |
-| **Special Requirements:** | 1. Cryptographic chain recalculation must verify 10,000 records in under 200 ms.<br>2. Search queries must use indexed SQLite columns for sub-second retrieval. |
-| **Technology and Data Variations List:** | 1. Forward SHA-256 hash chaining: `SHA-256(RecordID + Timestamp + Actor + Action + Payload + PrevHash)`. |
+# Use Case UC-05: Inspect Audit Ledger
+
+## Use Case Details
+
+- **Use Case Name:** Inspect Audit Ledger
+- **Scope:** NetShield Desktop Application
+- **Level:** User-Goal
+- **Primary Actor:** Network Administrator (IT / Proctor)
+
+## Stakeholders and Interests
+
+- **Network Administrator:** Needs to search, review, and forensically verify all historical security interventions and subnet events.
+- **Compliance Auditor:** Relies on cryptographic verification of log integrity.
+
+## Pre-conditions
+
+1. Database is available.
+
+## Main Success Scenario
+
+| Actor Action |
+| :--- |
+| 1. Administrator navigates to the 'Audit Ledger' module in NetShield. |
+| 2. System retrieves historical audit events and populates the paginated forensic table. |
+| 3. Administrator enters filter criteria (e.g. Date Range, Event Type, Target MAC, Severity Level). |
+| 4. System queries and displays matching records with timestamps and cryptographic hashes. |
+| 5. Administrator requests ledger integrity verification by triggering 'Verify Chain Integrity'. |
+| 6. System recalculates the forward hash chain across all records to the head. |
+| 7. System displays forensic verification banner certifying 100% cryptographic ledger consistency. |
+
+## Extensions
+
+- **3a. No records match filter criteria:**
+  - 3a.1. System displays informational message 'No audit events found matching specified parameters' and offers to reset filters.
+- **6a. Cryptographic hash mismatch detected (unauthorized manual edit of database):**
+  - 6a.1. System displays severe red alert 'CRITICAL: Forensic Hash Chain Broken at Record #N'.
+  - 6a.2. System highlights tampered row and generates forensic integrity breach report.
+
+## Post-conditions
+
+1. Filtered audit events are displayed in a searchable, paginated forensic view.
+2. SHA-256 cryptographic chain integrity status (Valid / Broken) is explicitly verified.
+
+## Special Requirements
+
+1. Cryptographic chain recalculation must verify 10,000 records in under 200 ms.
+## Technology and Data Variations List
+
+1. Desktop Application
+

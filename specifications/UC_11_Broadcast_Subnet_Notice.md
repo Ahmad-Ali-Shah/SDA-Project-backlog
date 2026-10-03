@@ -1,14 +1,51 @@
-# Use Case UC-11: Broadcast Subnet Notice (In-Band Network Advisory)<br>
-| Use Case Section | Comment |
-| :--- | :--- |
-| **Use Case Name:** | Broadcast Subnet Notice (In-Band Network Advisory) |
-| **Scope:** | NetShield LAN Sentinel Desktop Application |
-| **Level:** | User-Goal |
-| **Primary Actor:** | Network Administrator (IT / Proctor) |
-| **Stakeholders and Interests:** | Network Administrator: Requires immediate, reliable mechanism to push urgent broadcast notifications (e.g. "Lab Exam Starting - Close All Unauthorized Browsers", "Bandwidth Maintenance at 4:00 PM", "Malware Alert on IP 192.168.1.45") directly to all connected users.<br>Students / Lab Users: Need authoritative, real-time administrative instructions delivered to their onboarding portal or desktop notifications without checking email.<br>IT Department: Demands verifiable audit trail of broadcast dispatch time, message text, and target subnet. |
-| **Main Success Scenario:** | <table style="width:100%; border-collapse: collapse;"><thead><tr style="background-color:#4a154b; color:white;"><th style="padding:6px; border:1px solid #ccc; width:50%;">Actor Action</th><th style="padding:6px; border:1px solid #ccc; width:50%;">System Response</th></tr></thead><tbody><tr><td style="padding:6px; border:1px solid #ccc; vertical-align:top;">1-Administrator navigates to the 'Subnet Broadcast' section of the NetShield cockpit.</td><td style="padding:6px; border:1px solid #ccc; vertical-align:top;"></td></tr><tr><td style="padding:6px; border:1px solid #ccc; vertical-align:top;"></td><td style="padding:6px; border:1px solid #ccc; vertical-align:top;">2-System loads the current connected device count and presents the broadcast template composer (Severity: Advisory, Alert, Urgent Quarantine Notice).</td></tr><tr><td style="padding:6px; border:1px solid #ccc; vertical-align:top;">3-Administrator drafts the advisory title, message body, target recipient scope (Entire Subnet or Specific Device Group), and selects 'Transmit Broadcast'.</td><td style="padding:6px; border:1px solid #ccc; vertical-align:top;"></td></tr><tr><td style="padding:6px; border:1px solid #ccc; vertical-align:top;"></td><td style="padding:6px; border:1px solid #ccc; vertical-align:top;">4-System signs the message with NetShield instance private key / administrator session token.</td></tr><tr><td style="padding:6px; border:1px solid #ccc; vertical-align:top;"></td><td style="padding:6px; border:1px solid #ccc; vertical-align:top;">5-System dispatches the advisory via dual-channel broadcast: (a) UDP broadcast datagrams on port 45454 to local NetShield listening endpoints, and (b) in-band Server-Sent Events (SSE) / WebSocket push to active browser sessions on the embedded onboarding portal.</td></tr><tr><td style="padding:6px; border:1px solid #ccc; vertical-align:top;"></td><td style="padding:6px; border:1px solid #ccc; vertical-align:top;">6-System includes UC-08: Log Audit Event to commit broadcast dispatch details to the SHA-256 audit ledger.</td></tr><tr><td style="padding:6px; border:1px solid #ccc; vertical-align:top;"></td><td style="padding:6px; border:1px solid #ccc; vertical-align:top;">7-System displays broadcast transmission confirmation with delivery acknowledgment statistics.</td></tr></tbody></table> |
-| **Extensions:** | • 3a. Administrator attempts to send empty message body or invalid character payload:<br>   3a.1. System prompts administrator that message body must contain at least 5 characters.<br>   3a.2. Administrator provides valid text.<br><br>• 5a. UDP broadcast is filtered by switch or virtual bridge isolation:<br>   5a.1. System relies on embedded HTTP portal SSE/WebSocket fallback channel.<br>   5a.2. Connected browser portal sessions render the alert modal seamlessly.<br><br>• 5b. High network packet loss causes missing UDP datagrams:<br>   5b.1. System transmits datagram in 3 consecutive bursts with 100ms intervals to maximize reception reliability.<br><br> |
-| **Pre-conditions:** | 1. Administrator is authenticated in the NetShield desktop application.<br>2. Local network adapter is connected with broadcast permission (`java.net.DatagramSocket` broadcast enabled).<br>3. Embedded portal server is active. |
-| **Post conditions:** | 1. Broadcast notice is recorded in SQLite `broadcast_history` table.<br>2. Active student portal sessions display the administrative alert modal.<br>3. An immutable SHA-256 audit entry is logged via UC-08. |
-| **Special Requirements:** | 1. Broadcast delivery across a /24 subnet must occur within 500 milliseconds.<br>2. Broadcast payload must not exceed 512 bytes to avoid UDP fragmentation.<br>3. Alert UI on client portals must display a prominent dismiss button and timestamp. |
-| **Technology and Data Variations List:** | 1. Transport Layer: UDP Broadcast on `255.255.255.255:45454` or subnet directed broadcast (e.g. `192.168.1.255`).<br>2. Web Transport: Server-Sent Events (SSE) via embedded Java `HttpServer` (`/api/notices/stream`). |
+# Use Case UC-11: Broadcast Subnet Notice
+
+## Use Case Details
+
+- **Use Case Name:** Broadcast Subnet Notice 
+- **Scope:** NetShield Desktop Application
+- **Level:** User-Goal
+- **Primary Actor:** Network Administrator (IT / Proctor)
+
+## Stakeholders and Interests
+
+- **Network Administrator:** Requires immediate, reliable mechanism to push urgent broadcast notifications directly to all connected users.
+- **Students / Lab Users:** Need authoritative, real-time administrative instructions delivered to their onboarding portal or desktop notifications without checking email.
+
+## Pre-conditions
+
+1. Administrator is authenticated in the NetShield desktop application.
+3. Embedded portal server is active.
+
+## Main Success Scenario
+
+| Actor Action |
+| :--- |
+| 1. Administrator navigates to the 'Subnet Broadcast' section of the NetShield cockpit. |
+| 2. System loads the current connected device count and presents the broadcast template composer. |
+| 3. Administrator drafts the advisory title, message body, target recipient scope, and selects 'Transmit Broadcast'. |
+| 4. System signs the message with NetShield instance private key / administrator session token. |
+| 5. System dispatches the advisory  on the embedded onboarding portal. |
+| 6. System audits the event. |
+| 7. System displays broadcast transmission confirmation with delivery acknowledgment statistics. |
+
+## Extensions
+
+- **3a. Administrator attempts to send empty message body or invalid character payload:**
+  - 3a.1. System prompts administrator that message body must contain at least 5 characters.
+  - 3a.2. Administrator provides valid text.
+
+## Post-conditions
+
+1. Broadcast notice is recorded in DB.
+2. Active student portal sessions display the administrative alert modal.
+3. An event is logged.
+
+## Special Requirements
+
+1. Broadcast delivery across a /24 subnet must occur within 500 milliseconds.
+3. Alert UI on client portals must display a prominent dismiss button and timestamp.
+
+## Technology and Data Variations List
+
+1. Desktop Application

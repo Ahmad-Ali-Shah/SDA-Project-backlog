@@ -1,14 +1,69 @@
-# Use Case UC-07B: Appeal Device Quarantine (Dispute Ban & Submit Evidence)<br>
-| Use Case Section | Comment |
-| :--- | :--- |
-| **Use Case Name:** | Appeal Device Quarantine (Dispute Ban & Submit Evidence) |
-| **Scope:** | NetShield LAN Sentinel Desktop Application & Client Portal |
-| **Level:** | User-Goal |
-| **Primary Actor:** | User (Student / Lab Device Owner) |
-| **Stakeholders and Interests:** | Quarantined Student: Requires a fair, transparent mechanism to dispute an erroneous quarantine (e.g. false-positive alert or unintentional file share) and restore academic network connectivity.<br>Network Administrator / Lab Proctor: Demands automated, verifiable evidence that the security violation has ceased before restoring access, preventing repeat offenders.<br>FAST NUCES Academic Integrity Board: Requires tamper-evident logging of fraudulent appeal attempts where students falsify remediation. |
-| **Main Success Scenario:** | <table style="width:100%; border-collapse: collapse;"><thead><tr style="background-color:#4a154b; color:white;"><th style="padding:6px; border:1px solid #ccc; width:50%;">Actor Action</th><th style="padding:6px; border:1px solid #ccc; width:50%;">System Response</th></tr></thead><tbody><tr><td style="padding:6px; border:1px solid #ccc; vertical-align:top;">1-Quarantined user connects to the network, opens a web browser, and is intercepted by the NetShield Captive Portal showing quarantine status and violation reason (e.g., 'Illegal Open SMB Share / Unauthorized Port 445').</td><td style="padding:6px; border:1px solid #ccc; vertical-align:top;"></td></tr><tr><td style="padding:6px; border:1px solid #ccc; vertical-align:top;">2-User selects 'Dispute Quarantine & Submit Remediation Evidence'.</td><td style="padding:6px; border:1px solid #ccc; vertical-align:top;"></td></tr><tr><td style="padding:6px; border:1px solid #ccc; vertical-align:top;"></td><td style="padding:6px; border:1px solid #ccc; vertical-align:top;">3-System displays the Appeal Verification Form, requiring student Roll Number (e.g., '25i-0817'), Full Name, device description, and remediation checklist (e.g., 'I have stopped the illegal share / closed port 445').</td></tr><tr><td style="padding:6px; border:1px solid #ccc; vertical-align:top;">4-User fills in the required credentials, checks the remediation affirmations, and clicks 'Submit Evidence for Verification'.</td><td style="padding:6px; border:1px solid #ccc; vertical-align:top;"></td></tr><tr><td style="padding:6px; border:1px solid #ccc; vertical-align:top;"></td><td style="padding:6px; border:1px solid #ccc; vertical-align:top;">5-System validates student credentials against the institutional enrollment registry and executes an immediate automated non-intrusive re-verification socket probe against the quarantined IP.</td></tr><tr><td style="padding:6px; border:1px solid #ccc; vertical-align:top;"></td><td style="padding:6px; border:1px solid #ccc; vertical-align:top;">6-System confirms that the offending port/service is closed, packet flood has ceased, and no ARP spoofing signatures exist.</td></tr><tr><td style="padding:6px; border:1px solid #ccc; vertical-align:top;"></td><td style="padding:6px; border:1px solid #ccc; vertical-align:top;">7-System transitions device state from 'QUARANTINED' to 'AUTHORIZED' in the SQLite registry and stops Layer-2 ARP isolation.</td></tr><tr><td style="padding:6px; border:1px solid #ccc; vertical-align:top;"></td><td style="padding:6px; border:1px solid #ccc; vertical-align:top;">8-System includes UC-08: Log Audit Event to commit the successful appeal, student roll number, and re-verification evidence hash to the SHA-256 audit ledger.</td></tr><tr><td style="padding:6px; border:1px solid #ccc; vertical-align:top;"></td><td style="padding:6px; border:1px solid #ccc; vertical-align:top;">9-System displays 'Appeal Approved: Network Access Restored' on the student's browser and redirects to the standard campus network.</td></tr></tbody></table> |
-| **Extensions:** | • 4a. Student enters an unregistered or invalid Roll Number format:<br>   4a.1. System displays 'Invalid Student Roll Number' and requires correction.<br>   4a.2. User re-enters valid roll number.<br><br>• 5a. **CRITICAL FAILURE: Re-verification Probe Detects Policy Violation Still Active (Proof Fails)**:<br>   5a.1. System probe detects port 445 (SMB) or offending service is STILL open and leaking packets.<br>   5a.2. System immediately rejects the appeal and updates the captive portal: 'Appeal Rejected: Re-verification Failed. Illegal share is still active on your host.'<br>   5a.3. System escalates device quarantine from 'Soft Isolation' to 'Strict Blacklist' (blocking all portal communication for 60 minutes).<br>   5a.4. System includes UC-08: Log Audit Event to commit a high-severity security alert: 'FRAUDULENT_APPEAL_REJECTED' with student roll number, MAC, and timestamp.<br>   5a.5. System dispatches a high-priority alert to the Administrator Cockpit flagging the student for manual academic disciplinary review.<br><br>• 5b. Roll Number is already linked to another active, authorized hardware MAC:<br>   5b.1. System flags possible credential sharing or identity theft.<br>   5b.2. System freezes appeal and routes ticket to Administrator manual review queue.<br><br>• 7a. Administrator has enabled 'Mandatory Proctor Approval' for all quarantine releases:<br>   7a.1. System places device in 'Appeal Pending IT Approval' state.<br>   7a.2. System alerts Administrator cockpit with the student's verification scorecard.<br>   7a.3. Administrator clicks 'Approve' to release quarantine.<br><br> |
-| **Pre-conditions:** | 1. Device is in 'QUARANTINED' state in the NetShield database.<br>2. Embedded captive portal HTTP server is active and intercepting client HTTP port 80/8080 traffic.<br>3. Student is connected to the local subnet. |
-| **Post conditions:** | **On Success:**<br>1. Device state transitions to 'AUTHORIZED' with full Layer-2/Layer-3 network access restored.<br>2. Student Roll Number is bound to the device MAC in SQLite `devices` table.<br>3. Successful remediation event is permanently recorded in the SHA-256 audit ledger via UC-08.<br><br>**On Failure (Proof Fails):**<br>1. Appeal is marked 'REJECTED' and appeal counter incremented.<br>2. Device is escalated to strict Layer-2 blacklist.<br>3. Violation evidence snapshot and student identity are logged in the audit ledger and escalated to the Administrator cockpit. |
-| **Special Requirements:** | 1. Automated re-verification probe must complete within 2.0 seconds.<br>2. The captive portal must be responsive on mobile and desktop viewports.<br>3. Strict rate limiting: a device cannot submit more than 3 failed appeals within 1 hour to prevent brute-force attacks. |
-| **Technology and Data Variations List:** | 1. Captive portal redirection via DNS spoofing / HTTP 302 redirect in embedded `com.sun.net.httpserver.HttpServer`.<br>2. Automated socket verification probe via Java `SocketChannel` non-blocking connect loop. |
+# Use Case UC-07B: Appeal Device Quarantine (Dispute Ban And Submit Evidence)
+
+## Use Case Details
+
+- **Use Case Name:** Appeal Device Quarantine 
+- **Scope:** NetShield Desktop Application
+- **Level:** User-Goal
+- **Primary Actor:** User (Student / Lab Device Owner)
+
+## Stakeholders and Interests
+
+- **Quarantined Student:** Requires a fair, transparent mechanism to dispute an erroneous quarantine (e.g. false-positive alert or unintentional file share) and restore academic network connectivity.
+- **Network Administrator / Lab Proctor:** Demands automated, verifiable evidence that the security violation has ceased before restoring access, preventing repeat offenders.
+
+## Pre-conditions
+
+1. Device is in 'QUARANTINED' state in the NetShield database.
+
+2. HTTP server is active and intercepting client HTTP port 80/8080 traffic.
+3. Student is connected to the local subnet.
+
+## Main Success Scenario
+
+| Actor Action |
+| :--- |
+| 1. Quarantined user connects to the network, opens a web browser, and isshowed quarantine status and violation reason. |
+| 2. User selects 'Dispute Quarantine and Submit Remediation Evidence'. |
+| 3. System displays the Appeal Verification Form, requiring student Roll Number (e.g., '25i-0817'), Full Name, device description, and remediation checklist. |
+| 4. User fills in the required credentials, checks the remediation affirmations, and clicks 'Submit Evidence for Verification'. |
+| 5. System validates student credentials against the institutional enrollment registry. |
+| 6. System confirms that the offending port/service is closed, packet flood has ceased, and no ARP spoofing signatures exist. |
+| 7. System transitions device state from 'QUARANTINED' to 'AUTHORIZED' . |
+| 8. System audits the event. |
+| 9. System displays 'Appeal Approved: Network Access Restored' on the student's browser and redirects to the standard campus network. |
+
+## Extensions
+
+- **4a. Student enters an unregistered or invalid Roll Number format:**
+  - 4a.1. System displays 'Invalid Student Roll Number' and requires correction.
+  - 4a.2. User re-enters valid roll number.
+- **5a. CRITICAL FAILURE: Re-verification Probe Detects Policy Violation Still Active (Proof Fails):**
+  - 5a.1. System probe detects offending service is STILL open and leaking packets.
+  - 5a.2. System immediately rejects the appeal and updates the captive portal: 'Appeal Rejected: Re-verification Failed. Illegal share is still active on your host.'
+ 
+  - 5a.3. System logs a high severity alert.
+  - 5a.4. System dispatches a high-priority alert to the Administrator Cockpit flagging the student for manual academic disciplinary review.
+- **5b. Roll Number is already linked to another active, authorized hardware MAC:**
+  - 5b.1. System flags possible credential sharing or identity theft.
+  - 5b.2. System freezes appeal and routes ticket to Administrator manual review queue.
+- **7a. Administrator has enabled 'Mandatory Proctor Approval' for all quarantine releases:**
+  - 7a.1. System places device in 'Appeal Pending IT Approval' state.
+  - 7a.2. System alerts Administrator cockpit with the student's verification scorecard.
+  - 7a.3. Administrator clicks 'Approve' to release quarantine.
+
+## Post-conditions
+
+**On Success:**
+
+1. Device state transitions to 'AUTHORIZED' with full  network access restored.
+2. Student Roll Number is bound to the device MAC in DB
+3. Successful remediation event is audited.
+
+## Special Requirements
+
+
+3. Strict rate limiting: a device cannot submit more than 3 failed appeals.
+## Technology and Data Variations List
+
+1. Desktop Application
