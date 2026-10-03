@@ -1,0 +1,831 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[margin=1.8cm,top=1.8cm,bottom=1.8cm,headheight=14pt]{geometry}
+\usepackage{graphicx}
+\usepackage[table,xcdraw]{xcolor}
+\usepackage{tabularx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{hyperref}
+\usepackage{titlesec}
+\usepackage{wasysym}
+
+% Search paths for graphics/diagrams
+\graphicspath{{./}{Diagrams/}{resruch Backlog/Images_Backlog/}{output/cucumber_tests/}}
+
+% NetShield Brand Colors
+\definecolor{netshieldpurple}{HTML}{4A154B}
+\definecolor{lightgraybg}{HTML}{F8F9FA}
+\definecolor{bordergray}{HTML}{D1D5DB}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=netshieldpurple,
+    urlcolor=netshieldpurple
+}
+
+% Header and Footer
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\textbf{FAST NUCES, Islamabad} \textbar\ CS3004 Software Design \& Architecture}
+\fancyhead[R]{\small\textbf{NetShield Deliverable 3}}
+\fancyfoot[L]{\small\textbf{Ahmad Ali (25i-0817) \& Muhammad Osaid Zahid (25i-0576)}}
+\fancyfoot[R]{\thepage}
+\renewcommand{\headrulewidth}{0.6pt}
+\renewcommand{\footrulewidth}{0.4pt}
+
+% Table column configurations
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\renewcommand{\arraystretch}{1.18}
+
+\begin{document}
+
+% ==========================================
+% PAGE 1: DEDICATED FAST NUCES COVER PAGE
+% ==========================================
+\thispagestyle{empty}
+\begin{center}
+    \vspace*{0.8cm}
+    \includegraphics[width=3.2cm]{fast_nuces_logo.png}\\[0.5cm]
+    {\LARGE\textbf{National University of Computer and Emerging Sciences}}\\[0.2cm]
+    {\Large\textbf{FAST School of Computing, Islamabad Campus}}\\[0.15cm]
+    {\normalsize\textbf{Department of Computer Science}}\\[0.8cm]
+
+    \rule{0.9\linewidth}{1.2pt}\\[0.5cm]
+    {\huge\textbf{NetShield System}}\\[0.35cm]
+    
+    {\large\textbf{CS3004: Software Design and Architecture \textbar\ Section E}}\\[0.5cm]
+    \rule{0.9\linewidth}{1.2pt}\\[1.0cm]
+
+    {\Large\textbf{Deliverable 3: System Use Case Specifications \& Architecture Verification}}\\[1.2cm]
+
+    \vspace{1.5cm}
+\begin{flushleft}
+    \large
+    \textbf{Ahmad Ali} \hfill \textbf{25i-0817}\\[0.4cm]
+    \textbf{Muhammad Osaid Zahid} \hfill \textbf{25i-0576}\\[0.4cm]
+    \textbf{Course:} Software Design and Architecture \hfill \textbf{Section:} CS-E
+\end{flushleft}
+
+    \vfill
+    {\small\textbf{FAST-NUCES Islamabad Campus \textbar\ CS-3004 Software Design and Architecture}}
+\end{center}
+
+\clearpage
+
+% ==========================================
+% PAGE 2: ANSWER 1: USE CASE DIAGRAM
+% ==========================================
+\begin{flushleft}
+    \large
+    \textbf{Ahmad Ali} \hfill \textbf{25i-0817}\\[0.15cm]
+    \textbf{Muhammad Osaid Zahid} \hfill \textbf{25i-0576}\\[0.15cm]
+    \textbf{Section:} CS-E
+\end{flushleft}
+\vspace{0.2cm}
+\begin{center}
+    {\Large\textbf{Use Case Diagram}}\\[0.25cm]
+    \includegraphics[width=0.88\linewidth,height=0.78\textheight,keepaspectratio]{NetShield_Vector_Diagram.pdf}
+\end{center}
+
+\clearpage
+
+% ==========================================
+% PAGE 3+: ANSWER 2: FULLY DRESSED USE CASE SPECIFICATIONS
+% ==========================================
+\begin{center}
+    {\Large\textbf{Answer 2: Fully Dressed Use Case Specifications}}\\[0.2cm]
+    
+\end{center}
+\vspace{0.3cm}
+
+% -------------------------------------------------------------
+% UC-01: Scan Network Devices
+% -------------------------------------------------------------
+\subsection*{Use Case UC-01: Scan Network Devices}
+
+\noindent
+\begin{tabularx}{\linewidth}{|>{\raggedright\arraybackslash}p{3.8cm}|X|}
+\hline
+\rowcolor{lightgraybg}
+\textbf{Use Case Section} & \textbf{Comment} \\ \hline
+\textbf{Use Case Name:} & Scan Network Devices \\ \hline
+\textbf{Scope:} & NetShield System \\ \hline
+\textbf{Level:} & User-Goal \\ \hline
+\textbf{Primary Actor:} & Network Administrator \\ \hline
+\textbf{Stakeholders and Interests:} & 
+\textbf{Network Administrator:} Wants complete visibility of all devices connected to the network to maintain security and prevent unauthorized access.\newline
+\textbf{Device Owners:} Want their connected devices recognized accurately without false security alerts.\newline
+\textbf{OS Network System:} Provides network connection details and active device information. \\ \hline
+\end{tabularx}\\[-1pt]
+\noindent
+\begin{tabularx}{\linewidth}{|>{\raggedright\arraybackslash}p{3.8cm}|Y|Y|}
+\hline
+\textbf{Main Success}\newline\textbf{Scenario} & \cellcolor{netshieldpurple}\hfil\textcolor{white}{\textbf{Actor Action}}\hfil & \cellcolor{netshieldpurple}\hfil\textcolor{white}{\textbf{System Response}}\hfil \\ \cline{2-3}
+& 1) Administrator requests a scan of the local network from the dashboard. & \\ \cline{2-3}
+& & 2) System detects the current network and its active connection details. \\ \cline{2-3}
+& 3) Administrator confirms the network area to scan. & \\ \cline{2-3}
+& & 4) System sends discovery messages to locate all connected devices. \\ \cline{2-3}
+& & 5) System gathers the hardware address and response status of each active device. \\ \cline{2-3}
+& & 6) System identifies the device manufacturer and classifies each device as using a permanent hardware address or a temporary private address. \\ \cline{2-3}
+& & 7) System displays the list of active devices on the dashboard, highlighting any unrecognized devices. \\ \hline
+\end{tabularx}\\[-1pt]
+\noindent
+\begin{tabularx}{\linewidth}{|>{\raggedright\arraybackslash}p{3.8cm}|X|}
+\hline
+\textbf{Extensions:} & 
+\textbf{3a. Administrator enters an invalid network address:}\newline
+\quad 3a.1. System displays an error message requesting a valid network address.\newline
+\quad 3a.2. Administrator enters a valid address and resumes scanning.\newline
+\textbf{4a. A device does not respond to initial discovery messages:}\newline
+\quad 4a.1. System uses alternative connection checks to find the silent device.\newline
+\quad 4a.2. System adds the responding device to the list.\newline
+\textbf{5a. Operating system provides incomplete device details:}\newline
+\quad 5a.1. System marks missing details as unverified and continues scanning.\newline
+\quad 5a.2. System presents all verified connected devices on the dashboard. \\ \hline
+\textbf{Pre-conditions:} & 
+1. Administrator is logged in and the NetShield System is running.\newline
+2. Computer is connected to the local network.\newline
+3. Saved device records are accessible. \\ \hline
+\textbf{Post conditions:} & 
+1. All discovered devices are saved with their network address, hardware address, and discovery time.\newline
+2. Devices are marked as known hardware or temporary private addresses.\newline
+3. Newly detected unauthorized devices are highlighted on the dashboard for review. \\ \hline
+\textbf{Special Requirements:} & 
+\textbf{Performance:} The network scan must complete within 5 seconds for a standard network without slowing down user traffic.\newline
+\textbf{Usability:} The dashboard must display devices with clear visual status tags so an administrator can identify unknown devices in under 3 seconds.\newline
+\textbf{Reliability:} If individual devices do not respond, the system must continue scanning the remaining network without freezing.\newline
+\textbf{Security:} Scanned records must be stored with timestamps to maintain accurate historical records.\newline
+\textbf{Maintainability:} The network scanning component must be easily updatable to support new device discovery methods.\newline
+\textbf{Scalability:} The system must support networks ranging from 10 devices up to 254 devices without performance degradation. \\ \hline
+\textbf{Technology and Data Variations List:} & 
+1. Works over Wi-Fi and wired Ethernet network connections.\newline
+2. Accessible via the NetShield desktop application built with JavaFX and standard web browsers across Windows and Linux. \\ \hline
+\end{tabularx}
+
+\clearpage
+
+% -------------------------------------------------------------
+% UC-02: Isolate Rogue Device
+% -------------------------------------------------------------
+\subsection*{Use Case UC-02: Isolate Rogue Device}
+
+\noindent
+\begin{tabularx}{\linewidth}{|>{\raggedright\arraybackslash}p{3.8cm}|X|}
+\hline
+\rowcolor{lightgraybg}
+\textbf{Use Case Section} & \textbf{Comment} \\ \hline
+\textbf{Use Case Name:} & Isolate Rogue Device \\ \hline
+\textbf{Scope:} & NetShield System \\ \hline
+\textbf{Level:} & User-Goal \\ \hline
+\textbf{Primary Actor:} & Network Administrator \\ \hline
+\textbf{Stakeholders and Interests:} & 
+\textbf{Network Administrator:} Wants to quickly isolate unauthorized or suspicious devices to keep the network safe and prevent data leaks.\newline
+\textbf{Device Owners:} Want clear notification if device access is restricted and guidance on how to resolve it.\newline
+\textbf{Auditor:} Wants an accurate historical record of all device restrictions. \\ \hline
+\end{tabularx}\\[-1pt]
+\noindent
+\begin{tabularx}{\linewidth}{|>{\raggedright\arraybackslash}p{3.8cm}|Y|Y|}
+\hline
+\textbf{Main Success}\newline\textbf{Scenario} & \cellcolor{netshieldpurple}\hfil\textcolor{white}{\textbf{Actor Action}}\hfil & \cellcolor{netshieldpurple}\hfil\textcolor{white}{\textbf{System Response}}\hfil \\ \cline{2-3}
+& 1) Administrator selects an unrecognized device from the active device list. & \\ \cline{2-3}
+& & 2) System displays the device details, including its address, manufacturer, and security status. \\ \cline{2-3}
+& 3) Administrator chooses to isolate the device. & \\ \cline{2-3}
+& & 4) System prompts the administrator to select an isolation option, offering choices to block network access or redirect the device to an information notice. \\ \cline{2-3}
+& 5) Administrator selects the desired option and confirms the isolation. & \\ \cline{2-3}
+& & 6) System updates the device status to isolated. \\ \cline{2-3}
+& & 7) System includes Record Security Event to save the isolation details in the security history. \\ \cline{2-3}
+& & 8) System applies the restriction and displays an isolation badge on the dashboard. \\ \hline
+\end{tabularx}\\[-1pt]
+\noindent
+\begin{tabularx}{\linewidth}{|>{\raggedright\arraybackslash}p{3.8cm}|X|}
+\hline
+\textbf{Extensions:} & 
+\textbf{5a. Administrator cancels the action before confirming:}\newline
+\quad 5a.1. System cancels the request and returns to the device list without making changes.\newline
+\textbf{6a. Device disconnects from the network during isolation:}\newline
+\quad 6a.1. System records the device as blocked so restrictions take effect immediately if it reconnects.\newline
+\quad 6a.2. System notifies the administrator that the device is currently offline. \\ \hline
+\textbf{Pre-conditions:} & 
+1. Administrator is logged in and the NetShield System is active.\newline
+2. At least one unrecognized or unauthorized device is visible on the device list. \\ \hline
+\textbf{Post conditions:} & 
+1. Target device is marked as isolated, preventing unauthorized network communication.\newline
+2. The isolation action is permanently recorded in the security event history.\newline
+3. The dashboard displays the device with an isolated status indicator. \\ \hline
+\textbf{Special Requirements:} & 
+\textbf{Performance:} The status change and restriction must take effect within 1 second.\newline
+\textbf{Usability:} The isolation workflow must require no more than 2 confirmation clicks from the administrator.\newline
+\textbf{Reliability:} Isolation rules must remain active and persist even if the application is restarted.\newline
+\textbf{Security:} Quarantined devices must not be able to bypass restrictions by altering local network settings.\newline
+\textbf{Maintainability:} Isolation options must be modular so administrators can define new custom restriction rules.\newline
+\textbf{Scalability:} The system must be capable of isolating multiple unauthorized devices simultaneously without performance slowdown. \\ \hline
+\textbf{Technology and Data Variations List:} & 
+1. Network restrictions apply over both Wi-Fi and wired Ethernet networks.\newline
+2. Accessible via the NetShield desktop application built with JavaFX across Windows and Linux. \\ \hline
+\end{tabularx}
+
+\clearpage
+
+% -------------------------------------------------------------
+% UC-03: Authorize Device
+% -------------------------------------------------------------
+\subsection*{Use Case UC-03: Authorize Device}
+
+\noindent
+\begin{tabularx}{\linewidth}{|>{\raggedright\arraybackslash}p{3.8cm}|X|}
+\hline
+\rowcolor{lightgraybg}
+\textbf{Use Case Section} & \textbf{Comment} \\ \hline
+\textbf{Use Case Name:} & Authorize Device \\ \hline
+\textbf{Scope:} & NetShield System \\ \hline
+\textbf{Level:} & User-Goal \\ \hline
+\textbf{Primary Actor:} & Network Administrator \\ \hline
+\textbf{Stakeholders and Interests:} & 
+\textbf{Network Administrator:} Wants to officially whitelist and grant network trust to verified student and faculty devices.\newline
+\textbf{Device Owners:} Want their device recognized as trusted so they can access campus network resources without restrictions. \\ \hline
+\end{tabularx}\\[-1pt]
+\noindent
+\begin{tabularx}{\linewidth}{|>{\raggedright\arraybackslash}p{3.8cm}|Y|Y|}
+\hline
+\textbf{Main Success}\newline\textbf{Scenario} & \cellcolor{netshieldpurple}\hfil\textcolor{white}{\textbf{Actor Action}}\hfil & \cellcolor{netshieldpurple}\hfil\textcolor{white}{\textbf{System Response}}\hfil \\ \cline{2-3}
+& 1) Administrator selects an unverified or pending device from the active device list. & \\ \cline{2-3}
+& & 2) System displays the device details, connection history, and ownership information. \\ \cline{2-3}
+& 3) Administrator enters or confirms the owner identity, including student roll number or faculty name, and assigns a device alias. & \\ \cline{2-3}
+& & 4) System prompts the administrator to confirm granting authorized status. \\ \cline{2-3}
+& 5) Administrator confirms the authorization. & \\ \cline{2-3}
+& & 6) System updates the device status to authorized in the system records. \\ \cline{2-3}
+& & 7) System grants unrestricted network access and updates the dashboard with a green trusted badge. \\ \hline
+\end{tabularx}\\[-1pt]
+\noindent
+\begin{tabularx}{\linewidth}{|>{\raggedright\arraybackslash}p{3.8cm}|X|}
+\hline
+\textbf{Extensions:} & 
+\textbf{3a. Owner identity format is invalid:}\newline
+\quad 3a.1. System alerts the administrator to check the identity format.\newline
+\quad 3a.2. Administrator provides valid identity and resumes.\newline
+\textbf{5a. Administrator cancels authorization before confirmation:}\newline
+\quad 5a.1. System cancels the action and keeps the device in unverified status. \\ \hline
+\textbf{Pre-conditions:} & 
+1. Administrator is logged in and NetShield System is active.\newline
+2. Target device is present on the device list as unverified or pending. \\ \hline
+\textbf{Post conditions:} & 
+1. Target device is marked as authorized and linked to verified owner credentials.\newline
+2. Device is granted full network access without quarantine restrictions.\newline
+3. Dashboard updates the device badge to verified. \\ \hline
+\textbf{Special Requirements:} & 
+\textbf{Performance:} Authorization status update must reflect across the system in under 1 second.\newline
+\textbf{Usability:} Authorization workflow must be simple, requiring no more than entering an alias/ID and 1 confirmation click.\newline
+\textbf{Reliability:} Authorized device records must persist permanently across system restarts.\newline
+\textbf{Security:} Only administrators can grant authorized status; regular devices cannot self-authorize.\newline
+\textbf{Maintainability:} Device profiling rules must be modular to support custom departmental authorization tags.\newline
+\textbf{Scalability:} System must comfortably store and manage thousands of authorized device records without slowing down. \\ \hline
+\textbf{Technology and Data Variations List:} & 
+1. Works over wired Ethernet and wireless Wi-Fi connections.\newline
+2. Accessible via the NetShield desktop application built with JavaFX across Windows and Linux. \\ \hline
+\end{tabularx}
+
+\clearpage
+
+% -------------------------------------------------------------
+% UC-04: Detect Suspicious Activity
+% -------------------------------------------------------------
+\subsection*{Use Case UC-04: Detect Suspicious Activity}
+
+\noindent
+\begin{tabularx}{\linewidth}{|>{\raggedright\arraybackslash}p{3.8cm}|X|}
+\hline
+\rowcolor{lightgraybg}
+\textbf{Use Case Section} & \textbf{Comment} \\ \hline
+\textbf{Use Case Name:} & Detect Suspicious Activity \\ \hline
+\textbf{Scope:} & NetShield System \\ \hline
+\textbf{Level:} & User-Goal \\ \hline
+\textbf{Primary Actor:} & Network Administrator \\ \hline
+\textbf{Stakeholders and Interests:} & 
+\textbf{Network Administrator:} Wants continuous automated protection and instant alerts whenever abnormal or malicious traffic patterns occur on the local network.\newline
+\textbf{Device Owners:} Want stable network connection speeds and protection against unauthorized devices pretending to be their hardware or intercepting private traffic.\newline
+\textbf{OS Network System:} Provides live network communication data and connection activity. \\ \hline
+\end{tabularx}\\[-1pt]
+\noindent
+\begin{tabularx}{\linewidth}{|>{\raggedright\arraybackslash}p{3.8cm}|Y|Y|}
+\hline
+\textbf{Main Success}\newline\textbf{Scenario} & \cellcolor{netshieldpurple}\hfil\textcolor{white}{\textbf{Actor Action}}\hfil & \cellcolor{netshieldpurple}\hfil\textcolor{white}{\textbf{System Response}}\hfil \\ \cline{2-3}
+& 1) Administrator activates automated activity monitoring on the dashboard. & \\ \cline{2-3}
+& & 2) System continuously observes network communication flow across active devices. \\ \cline{2-3}
+& & 3) System establishes normal activity baselines for connected devices over time. \\ \cline{2-3}
+& & 4) System detects an abnormal pattern, such as duplicate identity claims or unusual volume spikes exceeding normal behavior. \\ \cline{2-3}
+& & 5) System identifies the offending device address and categorizes the threat severity. \\ \cline{2-3}
+& & 6) System displays an urgent visual alert on the administrator dashboard detailing the anomaly. \\ \cline{2-3}
+& 7) Administrator reviews the alert and initiates protective action, choosing to inspect or isolate the device. & \\ \hline
+\end{tabularx}\\[-1pt]
+\noindent
+\begin{tabularx}{\linewidth}{|>{\raggedright\arraybackslash}p{3.8cm}|X|}
+\hline
+\textbf{Extensions:} & 
+\textbf{4a. Temporary spike in network activity is normal, such as downloading a large document:}\newline
+\quad 4a.1. System observes the duration of the heavy activity; if network usage returns to normal within seconds, system records a standard informational note rather than raising an urgent alarm.\newline
+\textbf{6a. Offending device disconnects immediately upon detection:}\newline
+\quad 6a.1. System logs the anomaly and marks the device as suspicious for immediate review upon reconnection. \\ \hline
+\textbf{Pre-conditions:} & 
+1. NetShield System is running with network monitoring enabled.\newline
+2. Host computer is connected to the local network. \\ \hline
+\textbf{Post conditions:} & 
+1. Suspicious events are documented with device address, anomaly type, and detection time.\newline
+2. High-priority alert banner is displayed on the administrator console. \\ \hline
+\textbf{Special Requirements:} & 
+\textbf{Performance:} Anomaly detection alerts must trigger within 500 milliseconds of abnormal traffic detection.\newline
+\textbf{Usability:} Alert notifications must display clear, non-technical warnings indicating threat level: Low, Medium, or Critical.\newline
+\textbf{Reliability:} Background monitoring must run continuously 24/7 without memory leaks or application crashes.\newline
+\textbf{Security:} Alert generation must be autonomous and tamper-proof against fake incoming notifications or altered messages.\newline
+\textbf{Maintainability:} Threat detection thresholds must be configurable through simple dashboard settings.\newline
+\textbf{Scalability:} System must monitor up to 254 active devices concurrently without slowing down the host computer. \\ \hline
+\textbf{Technology and Data Variations List:} & 
+1. Operates over wired Ethernet and wireless Wi-Fi connections.\newline
+2. Accessible via a desktop graphical application built with JavaFX and modern web browsers across Windows and Linux. \\ \hline
+\end{tabularx}
+
+\clearpage
+
+% -------------------------------------------------------------
+% UC-05: Inspect Security History
+% -------------------------------------------------------------
+\subsection*{Use Case UC-05: Inspect Security History}
+
+\noindent
+\begin{tabularx}{\linewidth}{|>{\raggedright\arraybackslash}p{3.8cm}|X|}
+\hline
+\rowcolor{lightgraybg}
+\textbf{Use Case Section} & \textbf{Comment} \\ \hline
+\textbf{Use Case Name:} & Inspect Security History \\ \hline
+\textbf{Scope:} & NetShield System \\ \hline
+\textbf{Level:} & User-Goal \\ \hline
+\textbf{Primary Actor:} & Network Administrator \\ \hline
+\textbf{Stakeholders and Interests:} & 
+\textbf{Network Administrator:} Wants to review historical network events, investigate past security incidents, and ensure event records have not been tampered with.\newline
+\textbf{Compliance Auditor:} Requires verifiable proof of security incidents and administrative actions. \\ \hline
+\end{tabularx}\\[-1pt]
+\noindent
+\begin{tabularx}{\linewidth}{|>{\raggedright\arraybackslash}p{3.8cm}|Y|Y|}
+\hline
+\textbf{Main Success}\newline\textbf{Scenario} & \cellcolor{netshieldpurple}\hfil\textcolor{white}{\textbf{Actor Action}}\hfil & \cellcolor{netshieldpurple}\hfil\textcolor{white}{\textbf{System Response}}\hfil \\ \cline{2-3}
+& 1) Administrator requests to view the security event history from the dashboard. & \\ \cline{2-3}
+& & 2) System retrieves past security records in chronological order. \\ \cline{2-3}
+& & 3) System automatically verifies the integrity of each historical record to ensure no records have been altered or deleted. \\ \cline{2-3}
+& & 4) System displays the verified chronological event timeline on the screen. \\ \cline{2-3}
+& 5) Administrator applies filters by event type, device address, or date range to inspect specific incidents. & \\ \cline{2-3}
+& & 6) System updates the timeline view to display only matching verified records. \\ \cline{2-3}
+& 7) Administrator selects a specific event to review full incident details. & \\ \hline
+\end{tabularx}\\[-1pt]
+\noindent
+\begin{tabularx}{\linewidth}{|>{\raggedright\arraybackslash}p{3.8cm}|X|}
+\hline
+\textbf{Extensions:} & 
+\textbf{3a. Record integrity verification detects an altered or missing record:}\newline
+\quad 3a.1. System highlights the compromised record in red and displays a tamper warning banner.\newline
+\quad 3a.2. System informs the administrator of the exact location where record alteration was detected.\newline
+\textbf{5a. Filter criteria yield no matching records:}\newline
+\quad 5a.1. System informs the administrator that no records match the criteria and offers to reset filters. \\ \hline
+\textbf{Pre-conditions:} & 
+1. Administrator is logged in and NetShield System is active.\newline
+2. Historical event records exist in the system store. \\ \hline
+\textbf{Post conditions:} & 
+1. Historical records are displayed in verified integrity state.\newline
+2. Administrator review activity is noted in the session log. \\ \hline
+\textbf{Special Requirements:} & 
+\textbf{Performance:} Retrieving and verifying up to 1,000 historical records must complete in under 1 second.\newline
+\textbf{Usability:} Event timeline must provide quick search and one-click filter buttons by severity.\newline
+\textbf{Reliability:} Verification algorithm must accurately detect any unauthorized alteration or tampering of past records.\newline
+\textbf{Security:} Event history is strictly read-only within this view; past events cannot be edited or erased.\newline
+\textbf{Maintainability:} Log viewer components are modular and decoupled from underlying storage.\newline
+\textbf{Scalability:} System must support viewing and scrolling through tens of thousands of archived records smoothly. \\ \hline
+\textbf{Technology and Data Variations List:} & 
+1. Accessible via the NetShield desktop application built with JavaFX and the audit log viewer.\newline
+2. Compatible with standard desktop computers running Windows or Linux. \\ \hline
+\end{tabularx}
+
+\clearpage
+
+% -------------------------------------------------------------
+% UC-06: Generate Security Report
+% -------------------------------------------------------------
+\subsection*{Use Case UC-06: Generate Security Report}
+
+\noindent
+\begin{tabularx}{\linewidth}{|>{\raggedright\arraybackslash}p{3.8cm}|X|}
+\hline
+\rowcolor{lightgraybg}
+\textbf{Use Case Section} & \textbf{Comment} \\ \hline
+\textbf{Use Case Name:} & Generate Security Report \\ \hline
+\textbf{Scope:} & NetShield System \\ \hline
+\textbf{Level:} & User-Goal \\ \hline
+\textbf{Primary Actor:} & Network Administrator \\ \hline
+\textbf{Stakeholders and Interests:} & 
+\textbf{Network Administrator:} Wants to produce professional, formal compliance documents summarizing network security, device counts, and incident resolutions for department heads.\newline
+\textbf{Department Heads:} Want official, easy-to-read executive reports with digital verification seals. \\ \hline
+\end{tabularx}\\[-1pt]
+\noindent
+\begin{tabularx}{\linewidth}{|>{\raggedright\arraybackslash}p{3.8cm}|Y|Y|}
+\hline
+\textbf{Main Success}\newline\textbf{Scenario} & \cellcolor{netshieldpurple}\hfil\textcolor{white}{\textbf{Actor Action}}\hfil & \cellcolor{netshieldpurple}\hfil\textcolor{white}{\textbf{System Response}}\hfil \\ \cline{2-3}
+& 1) Administrator requests report generation while viewing the security history. & \\ \cline{2-3}
+& & 2) System prompts the administrator to select report scope, date range, and inclusion options, including device lists, anomaly summaries, and quarantine actions. \\ \cline{2-3}
+& 3) Administrator selects the desired parameters and confirms generation. & \\ \cline{2-3}
+& & 4) System compiles verified incident records matching the selected timeframe. \\ \cline{2-3}
+& & 5) System generates a formal printable document complete with university branding, summary charts, and verification seal. \\ \cline{2-3}
+& & 6) System presents a preview of the generated document on the dashboard. \\ \cline{2-3}
+& 7) Administrator confirms and saves the report document to the chosen local directory. & \\ \hline
+\end{tabularx}\\[-1pt]
+\noindent
+\begin{tabularx}{\linewidth}{|>{\raggedright\arraybackslash}p{3.8cm}|X|}
+\hline
+\textbf{Extensions:} & 
+\textbf{4a. No security events occurred within the selected timeframe:}\newline
+\quad 4a.1. System alerts the administrator and offers to expand the date range or generate a clean-state baseline report.\newline
+\textbf{7a. Destination storage is full or unwritable:}\newline
+\quad 7a.1. System displays an error message and prompts the administrator to choose a different save location. \\ \hline
+\textbf{Pre-conditions:} & 
+1. Administrator is logged into NetShield System and has accessed the security history.\newline
+2. At least one verified event record is available. \\ \hline
+\textbf{Post conditions:} & 
+1. Formal report document is generated and saved locally.\newline
+2. Report generation action is recorded in the system history. \\ \hline
+\textbf{Special Requirements:} & 
+\textbf{Performance:} Document compilation and export must take less than 3 seconds.\newline
+\textbf{Usability:} Pre-built templates for daily exam reports, weekly lab audits, and incident investigations must be selectable with one click.\newline
+\textbf{Reliability:} Generated documents must render consistently across all PDF reader software.\newline
+\textbf{Security:} Each generated report must contain a digital verification seal to prevent document forgery.\newline
+\textbf{Maintainability:} Report layout templates must be modular and customizable with university logos.\newline
+\textbf{Scalability:} Able to compile reports spanning months of data without memory exhaustion. \\ \hline
+\textbf{Technology and Data Variations List:} & 
+1. Exports standard PDF and CSV file formats.\newline
+2. Accessible via the NetShield desktop application built with JavaFX and compatible with Windows and Linux file systems. \\ \hline
+\end{tabularx}
+
+\clearpage
+
+% -------------------------------------------------------------
+% UC-07: Claim Device Identity
+% -------------------------------------------------------------
+\subsection*{Use Case UC-07: Claim Device Identity}
+
+\noindent
+\begin{tabularx}{\linewidth}{|>{\raggedright\arraybackslash}p{3.8cm}|X|}
+\hline
+\rowcolor{lightgraybg}
+\textbf{Use Case Section} & \textbf{Comment} \\ \hline
+\textbf{Use Case Name:} & Claim Device Identity \\ \hline
+\textbf{Scope:} & NetShield System \\ \hline
+\textbf{Level:} & User-Goal \\ \hline
+\textbf{Primary Actor:} & User \\ \hline
+\textbf{Stakeholders and Interests:} & 
+\textbf{User:} Wants to quickly register personal devices on the campus network using university student credentials to access authorized network services.\newline
+\textbf{Network Administrator:} Wants all connected devices bound to accountable human student identities. \\ \hline
+\end{tabularx}\\[-1pt]
+\noindent
+\begin{tabularx}{\linewidth}{|>{\raggedright\arraybackslash}p{3.8cm}|Y|Y|}
+\hline
+\textbf{Main Success}\newline\textbf{Scenario} & \cellcolor{netshieldpurple}\hfil\textcolor{white}{\textbf{Actor Action}}\hfil & \cellcolor{netshieldpurple}\hfil\textcolor{white}{\textbf{System Response}}\hfil \\ \cline{2-3}
+& 1) User connects their device to the local network and opens a web browser. & \\ \cline{2-3}
+& & 2) System detects an unregistered device and presents a welcome onboarding portal. \\ \cline{2-3}
+& 3) User enters university identification details, including student roll number and full name. & \\ \cline{2-3}
+& 4) User submits the identity claim. & \\ \cline{2-3}
+& & 5) System validates the format of the submitted identification credentials. \\ \cline{2-3}
+& & 6) System binds the user identity to the device hardware address in the registration list. \\ \cline{2-3}
+& & 7) System confirms successful registration and displays a success notification welcoming the user to the network. \\ \hline
+\end{tabularx}\\[-1pt]
+\noindent
+\begin{tabularx}{\linewidth}{|>{\raggedright\arraybackslash}p{3.8cm}|X|}
+\hline
+\textbf{Extensions:} & 
+\textbf{5a. User submits an invalid student roll number format:}\newline
+\quad 5a.1. System displays an error message indicating the required identification format and requests re-entry.\newline
+\quad 5a.2. User corrects input and resubmits.\newline
+\textbf{6a. Device address is already registered to another student identity:}\newline
+\quad 6a.1. System alerts user of existing ownership and prompts for identity dispute or administrator verification. \\ \hline
+\textbf{Pre-conditions:} & 
+1. NetShield System onboarding service is running.\newline
+2. User device is connected to the local Wi-Fi or wired network. \\ \hline
+\textbf{Post conditions:} & 
+1. Device hardware address is successfully linked to student roll number in the system directory.\newline
+2. Device status transitions from unregistered to authorized. \\ \hline
+\textbf{Special Requirements:} & 
+\textbf{Performance:} Registration portal must load in under 500 milliseconds and process claims in under 1 second.\newline
+\textbf{Usability:} Onboarding form must be mobile-friendly and simple, requiring only student ID and name.\newline
+\textbf{Reliability:} Portal must remain accessible to multiple simultaneous students connecting at the start of a lab session.\newline
+\textbf{Security:} Roll number inputs must be sanitized to prevent code injection attacks.\newline
+\textbf{Maintainability:} Registration field requirements must be configurable by network administrators.\newline
+\textbf{Scalability:} System must support onboarding up to 100 simultaneous student devices during peak exam check-in periods. \\ \hline
+\textbf{Technology and Data Variations List:} & 
+1. Accessible via standard mobile and desktop web browsers, including Chrome, Firefox, Safari, and Edge.\newline
+2. Works over both Wi-Fi and wired Ethernet networks, integrating with the NetShield JavaFX desktop client. \\ \hline
+\end{tabularx}
+
+\clearpage
+
+% -------------------------------------------------------------
+% UC-08: Record Security Event
+% -------------------------------------------------------------
+\subsection*{Use Case UC-08: Record Security Event}
+
+\noindent
+\begin{tabularx}{\linewidth}{|>{\raggedright\arraybackslash}p{3.8cm}|X|}
+\hline
+\rowcolor{lightgraybg}
+\textbf{Use Case Section} & \textbf{Comment} \\ \hline
+\textbf{Use Case Name:} & Record Security Event \\ \hline
+\textbf{Scope:} & NetShield System \\ \hline
+\textbf{Level:} & User-Goal \\ \hline
+\textbf{Primary Actor:} & None -- Automated internal service triggered by calling use cases: Isolate Rogue Device, Inspect Device Security, and Restore Internet Access \\ \hline
+\textbf{Stakeholders and Interests:} & 
+\textbf{Network Administrator:} Demands an immutable, unbroken audit trail of all security incidents and administrative interventions.\newline
+\textbf{Security Auditor:} Requires verifiable mathematical proof that historical records have not been tampered with or fabricated. \\ \hline
+\end{tabularx}\\[-1pt]
+\noindent
+\begin{tabularx}{\linewidth}{|>{\raggedright\arraybackslash}p{3.8cm}|Y|Y|}
+\hline
+\textbf{Main Success}\newline\textbf{Scenario} & \cellcolor{netshieldpurple}\hfil\textcolor{white}{\textbf{Actor Action}}\hfil & \cellcolor{netshieldpurple}\hfil\textcolor{white}{\textbf{System Response}}\hfil \\ \cline{2-3}
+& 1) Calling use case provides the security event details, specifying event type, device address, timestamp, and action taken. & \\ \cline{2-3}
+& & 2) System validates the completeness of the provided event data. \\ \cline{2-3}
+& & 3) System retrieves the verification seal of the preceding saved event record. \\ \cline{2-3}
+& & 4) System computes a new linked verification code combining the previous signature and current event data. \\ \cline{2-3}
+& & 5) System permanently commits the event record and its linked verification code into the system store. \\ \cline{2-3}
+& & 6) System confirms successful record commitment and returns confirmation to the calling use case. \\ \hline
+\end{tabularx}\\[-1pt]
+\noindent
+\begin{tabularx}{\linewidth}{|>{\raggedright\arraybackslash}p{3.8cm}|X|}
+\hline
+\textbf{Extensions:} & 
+\textbf{2a. Event payload is missing required fields:}\newline
+\quad 2a.1. System populates missing fields with default system context and continues recording.\newline
+\textbf{5a. Primary storage is temporarily busy:}\newline
+\quad 5a.1. System temporarily preserves the event until secure recording resumes.\newline
+\quad 5a.2. System retries saving the record and alerts administrator if the delay persists. \\ \hline
+\textbf{Pre-conditions:} & 
+1. A security-critical event has occurred in a parent use case.\newline
+2. System storage is operational. \\ \hline
+\textbf{Post conditions:} & 
+1. The security incident is permanently recorded in the immutable audit trail.\newline
+2. The tamper-evident verification chain is updated with the new linked record. \\ \hline
+\textbf{Special Requirements:} & 
+\textbf{Performance:} Event recording must complete within 50 milliseconds so calling workflows are never delayed.\newline
+\textbf{Usability:} Automated internal service; zero manual intervention required.\newline
+\textbf{Reliability:} Event records must never be lost, even during sudden power outages or application terminations.\newline
+\textbf{Security:} Records are strictly append-only; past recorded events cannot be modified or deleted without immediate system detection.\newline
+\textbf{Maintainability:} Modular event structure allows defining new security event types without changing the chaining engine.\newline
+\textbf{Scalability:} Capable of recording rapid surges of over 100 events per second during active security incidents. \\ \hline
+\textbf{Technology and Data Variations List:} & 
+1. Compatible with standard desktop storage systems on Windows and Linux.\newline
+2. Integrates with the NetShield desktop application built with JavaFX and the audit log viewer. \\ \hline
+\end{tabularx}
+
+\clearpage
+
+% -------------------------------------------------------------
+% UC-09: Check Connection Quality
+% -------------------------------------------------------------
+\subsection*{Use Case UC-09: Check Connection Quality}
+
+\noindent
+\begin{tabularx}{\linewidth}{|>{\raggedright\arraybackslash}p{3.8cm}|X|}
+\hline
+\rowcolor{lightgraybg}
+\textbf{Use Case Section} & \textbf{Comment} \\ \hline
+\textbf{Use Case Name:} & Check Connection Quality \\ \hline
+\textbf{Scope:} & NetShield System \\ \hline
+\textbf{Level:} & User-Goal \\ \hline
+\textbf{Primary Actor:} & User \\ \hline
+\textbf{Stakeholders and Interests:} & 
+\textbf{User:} Wants to quickly test local connection quality to understand why a device is lagging and identify applications consuming heavy data.\newline
+\textbf{Network Administrator:} Wants users empowered with self-diagnostic tools to resolve connection inquiries independently. \\ \hline
+\end{tabularx}\\[-1pt]
+\noindent
+\begin{tabularx}{\linewidth}{|>{\raggedright\arraybackslash}p{3.8cm}|Y|Y|}
+\hline
+\textbf{Main Success}\newline\textbf{Scenario} & \cellcolor{netshieldpurple}\hfil\textcolor{white}{\textbf{Actor Action}}\hfil & \cellcolor{netshieldpurple}\hfil\textcolor{white}{\textbf{System Response}}\hfil \\ \cline{2-3}
+& 1) User opens the NetShield diagnostic view and requests a connection quality check. & \\ \cline{2-3}
+& & 2) System sends lightweight test signals to the local network gateway. \\ \cline{2-3}
+& & 3) System measures network response speed, connection stability, and data delivery success. \\ \cline{2-3}
+& & 4) System inspects local active computer applications to identify top programs using network connection. \\ \cline{2-3}
+& & 5) System compiles the measurements into an easy-to-read connection health summary. \\ \cline{2-3}
+& & 6) System displays the connection quality rating of Excellent, Good, or Poor along with specific advice on how to improve speed. \\ \hline
+\end{tabularx}\\[-1pt]
+\noindent
+\begin{tabularx}{\linewidth}{|>{\raggedright\arraybackslash}p{3.8cm}|X|}
+\hline
+\textbf{Extensions:} & 
+\textbf{2a. Gateway does not respond to test signals:}\newline
+\quad 2a.1. System alerts the user that the local Wi-Fi router is unresponsive and advises reconnecting Wi-Fi.\newline
+\textbf{4a. Permission to view running applications is restricted by OS:}\newline
+\quad 4a.1. System provides network quality metrics without process breakdown. \\ \hline
+\textbf{Pre-conditions:} & 
+1. NetShield System client application is running on user computer.\newline
+2. Computer is connected to the local Wi-Fi or wired network. \\ \hline
+\textbf{Post conditions:} & 
+1. Diagnostic results are displayed on the user screen.\newline
+2. Summary rating is saved locally for comparison against future tests. \\ \hline
+\textbf{Special Requirements:} & 
+\textbf{Performance:} Complete diagnostic test must finish within 1 second using less than 2KB of total data.\newline
+\textbf{Usability:} Results must be displayed using clear visual gauges representing Good, Fair, and Poor states with zero technical jargon.\newline
+\textbf{Reliability:} Diagnostics must never interfere with or disrupt existing user applications or active exam windows.\newline
+\textbf{Security:} Local process inspection must only read network consumption and must never access private file contents or personal data.\newline
+\textbf{Maintainability:} Test targets must be easily updatable in configuration.\newline
+\textbf{Scalability:} Can be executed simultaneously by dozens of students in a lab without impacting network performance. \\ \hline
+\textbf{Technology and Data Variations List:} & 
+1. Works over Wi-Fi and wired Ethernet networks.\newline
+2. Accessible via the NetShield desktop application built with JavaFX on Windows 10/11 and Linux desktop environments. \\ \hline
+\end{tabularx}
+
+\clearpage
+
+% -------------------------------------------------------------
+% UC-10: Inspect Device Security
+% -------------------------------------------------------------
+\subsection*{Use Case UC-10: Inspect Device Security}
+
+\noindent
+\begin{tabularx}{\linewidth}{|>{\raggedright\arraybackslash}p{3.8cm}|X|}
+\hline
+\rowcolor{lightgraybg}
+\textbf{Use Case Section} & \textbf{Comment} \\ \hline
+\textbf{Use Case Name:} & Inspect Device Security \\ \hline
+\textbf{Scope:} & NetShield System \\ \hline
+\textbf{Level:} & User-Goal \\ \hline
+\textbf{Primary Actor:} & Network Administrator \\ \hline
+\textbf{Stakeholders and Interests:} & 
+\textbf{Network Administrator:} Wants to check connected student and lab devices for dangerous open network ports or vulnerable services that could spread malware.\newline
+\textbf{Compliance Officer:} Demands regular vulnerability assessments to maintain campus cybersecurity compliance. \\ \hline
+\end{tabularx}\\[-1pt]
+\noindent
+\begin{tabularx}{\linewidth}{|>{\raggedright\arraybackslash}p{3.8cm}|Y|Y|}
+\hline
+\textbf{Main Success}\newline\textbf{Scenario} & \cellcolor{netshieldpurple}\hfil\textcolor{white}{\textbf{Actor Action}}\hfil & \cellcolor{netshieldpurple}\hfil\textcolor{white}{\textbf{System Response}}\hfil \\ \cline{2-3}
+& 1) Administrator selects a connected device from the device roster and requests a security inspection. & \\ \cline{2-3}
+& & 2) System initiates focused connection probes against high-risk service channels on the target device. \\ \cline{2-3}
+& & 3) System detects responding services and identifies vulnerable open ports, such as unencrypted file sharing or remote access services. \\ \cline{2-3}
+& & 4) System evaluates discovered services against known security risk benchmarks. \\ \cline{2-3}
+& & 5) System includes Record Security Event to save the inspection findings in the audit trail. \\ \cline{2-3}
+& & 6) System assigns an overall risk rating of Low, Medium, or Critical to the device. \\ \cline{2-3}
+& & 7) System displays the vulnerability summary on the dashboard with actionable recommendations, such as isolating the device or notifying the owner. \\ \hline
+\end{tabularx}\\[-1pt]
+\noindent
+\begin{tabularx}{\linewidth}{|>{\raggedright\arraybackslash}p{3.8cm}|X|}
+\hline
+\textbf{Extensions:} & 
+\textbf{2a. Target device disconnects during inspection:}\newline
+\quad 2a.1. System stops inspection, marks status as incomplete, and alerts administrator.\newline
+\textbf{3a. Target device has all ports closed and secure:}\newline
+\quad 3a.1. System marks device with a clean security badge and records the positive check. \\ \hline
+\textbf{Pre-conditions:} & 
+1. Administrator is logged in and NetShield System is active.\newline
+2. Target device is connected and reachable on the local network. \\ \hline
+\textbf{Post conditions:} & 
+1. Device security rating is updated on the administrator console.\newline
+2. Vulnerability inspection report is permanently saved in the security history. \\ \hline
+\textbf{Special Requirements:} & 
+\textbf{Performance:} Targeted security inspection of critical ports must complete in under 2 seconds.\newline
+\textbf{Usability:} Open vulnerabilities must be displayed with plain English descriptions rather than raw port numbers.\newline
+\textbf{Reliability:} Inspection probes must be non-destructive and must never crash the target student computer.\newline
+\textbf{Security:} Port checks must be strictly authorized and restricted to administrative control.\newline
+\textbf{Maintainability:} Security risk benchmarks must be easily updatable to recognize new network risks.\newline
+\textbf{Scalability:} Able to queue and perform security checks on multiple selected devices in the background. \\ \hline
+\textbf{Technology and Data Variations List:} & 
+1. Operates over wired Ethernet and wireless Wi-Fi connections.\newline
+2. Accessible via the NetShield desktop application built with JavaFX across Windows and Linux. \\ \hline
+\end{tabularx}
+
+\clearpage
+
+% -------------------------------------------------------------
+% UC-11: Send Network Announcement
+% -------------------------------------------------------------
+\subsection*{Use Case UC-11: Send Network Announcement}
+
+\noindent
+\begin{tabularx}{\linewidth}{|>{\raggedright\arraybackslash}p{3.8cm}|X|}
+\hline
+\rowcolor{lightgraybg}
+\textbf{Use Case Section} & \textbf{Comment} \\ \hline
+\textbf{Use Case Name:} & Send Network Announcement \\ \hline
+\textbf{Scope:} & NetShield System \\ \hline
+\textbf{Level:} & User-Goal \\ \hline
+\textbf{Primary Actor:} & Network Administrator \\ \hline
+\textbf{Stakeholders and Interests:} & 
+\textbf{Network Administrator:} Wants to broadcast urgent notices, such as exam alerts, lab closing reminders, or campus safety notices, directly to all connected screens.\newline
+\textbf{Connected Users:} Want immediate, unmissable notice of critical campus announcements without having to check external email. \\ \hline
+\end{tabularx}\\[-1pt]
+\noindent
+\begin{tabularx}{\linewidth}{|>{\raggedright\arraybackslash}p{3.8cm}|Y|Y|}
+\hline
+\textbf{Main Success}\newline\textbf{Scenario} & \cellcolor{netshieldpurple}\hfil\textcolor{white}{\textbf{Actor Action}}\hfil & \cellcolor{netshieldpurple}\hfil\textcolor{white}{\textbf{System Response}}\hfil \\ \cline{2-3}
+& 1) Administrator selects the Send Announcement action on the dashboard. & \\ \cline{2-3}
+& & 2) System presents an announcement composition window with priority options of Informational, Warning, or Urgent Emergency. \\ \cline{2-3}
+& 3) Administrator enters the announcement title, message body, and selects the target network audience. & \\ \cline{2-3}
+& 4) Administrator confirms dispatch of the announcement. & \\ \cline{2-3}
+& & 5) System transmits the announcement across the local network. \\ \cline{2-3}
+& & 6) System pushes the message to active user browser windows and student captive sessions. \\ \cline{2-3}
+& & 7) System confirms successful delivery to connected users and displays a delivery acknowledgment on the dashboard. \\ \hline
+\end{tabularx}\\[-1pt]
+\noindent
+\begin{tabularx}{\linewidth}{|>{\raggedright\arraybackslash}p{3.8cm}|X|}
+\hline
+\textbf{Extensions:} & 
+\textbf{3a. Administrator attempts to send an empty message:}\newline
+\quad 3a.1. System warns administrator that message body cannot be blank.\newline
+\quad 3a.2. Administrator enters text and resumes dispatch.\newline
+\textbf{5a. Network delivery encounters transmission interruptions:}\newline
+\quad 5a.1. System automatically repeats message transmission three times to ensure maximum coverage. \\ \hline
+\textbf{Pre-conditions:} & 
+1. Administrator is logged in and NetShield System is active.\newline
+2. At least one user device is connected to the local network. \\ \hline
+\textbf{Post conditions:} & 
+1. Announcement is delivered to connected user screens.\newline
+2. Broadcast notice and timestamp are saved in the announcement archive. \\ \hline
+\textbf{Special Requirements:} & 
+\textbf{Performance:} Announcement must appear on all connected user screens within 1 second of dispatch.\newline
+\textbf{Usability:} Emergency notices must display with prominent high-contrast banners and audio chimes.\newline
+\textbf{Reliability:} Message delivery must use redundant broadcast channels so users receive the notice even on weak Wi-Fi.\newline
+\textbf{Security:} Broadcast functionality must be strictly password-protected and restricted to authorized proctors.\newline
+\textbf{Maintainability:} Announcement templates for exam warnings, scheduled maintenance, or emergency evacuation must be pre-configurable.\newline
+\textbf{Scalability:} Capable of broadcasting simultaneously to over 250 connected devices without transmission delay or conflict. \\ \hline
+\textbf{Technology and Data Variations List:} & 
+1. Operates over wired Ethernet and wireless Wi-Fi networks.\newline
+2. Displays on desktop applications built with JavaFX and mobile web browsers across Windows, Linux, Android, and iOS. \\ \hline
+\end{tabularx}
+
+\clearpage
+
+% -------------------------------------------------------------
+% UC-12: Restore Internet Access
+% -------------------------------------------------------------
+\subsection*{Use Case UC-12: Restore Internet Access}
+
+\noindent
+\begin{tabularx}{\linewidth}{|>{\raggedright\arraybackslash}p{3.8cm}|X|}
+\hline
+\rowcolor{lightgraybg}
+\textbf{Use Case Section} & \textbf{Comment} \\ \hline
+\textbf{Use Case Name:} & Restore Internet Access \\ \hline
+\textbf{Scope:} & NetShield System \\ \hline
+\textbf{Level:} & User-Goal \\ \hline
+\textbf{Primary Actor:} & Network Administrator \\ \hline
+\textbf{Stakeholders and Interests:} & 
+\textbf{Network Administrator:} Wants automated diagnosis and self-healing restoration when internet connectivity drops during critical exams or lab sessions.\newline
+\textbf{Connected Students and Faculty:} Require uninterrupted internet access without prolonged downtime.\newline
+\textbf{OS Network System:} Provides local connection status, address configurations, and gateway reachability. \\ \hline
+\end{tabularx}\\[-1pt]
+\noindent
+\begin{tabularx}{\linewidth}{|>{\raggedright\arraybackslash}p{3.8cm}|Y|Y|}
+\hline
+\textbf{Main Success}\newline\textbf{Scenario} & \cellcolor{netshieldpurple}\hfil\textcolor{white}{\textbf{Actor Action}}\hfil & \cellcolor{netshieldpurple}\hfil\textcolor{white}{\textbf{System Response}}\hfil \\ \cline{2-3}
+& 1) Administrator requests an internet connectivity diagnosis from the dashboard. & \\ \cline{2-3}
+& & 2) System tests connectivity across the local gateway, address lookup services, and public internet destinations. \\ \cline{2-3}
+& & 3) System identifies the source of the connection disruption as an unresponsive address lookup service. \\ \cline{2-3}
+& & 4) System applies a safe corrective repair by switching to a verified backup lookup service and refreshing local connection parameters. \\ \cline{2-3}
+& & 5) System includes Record Security Event to record the diagnosed issue and corrective action taken. \\ \cline{2-3}
+& & 6) System tests external internet reachability to confirm recovery. \\ \cline{2-3}
+& & 7) System confirms full internet access restoration and displays a positive online status indicator on the dashboard. \\ \hline
+\end{tabularx}\\[-1pt]
+\noindent
+\begin{tabularx}{\linewidth}{|>{\raggedright\arraybackslash}p{3.8cm}|X|}
+\hline
+\textbf{Extensions:} & 
+\textbf{1a. System automatically notices an unexpected loss of internet access:}\newline
+\quad 1a.1. System initiates automated diagnosis without requiring manual administrator action.\newline
+\textbf{6a. Verification confirms that the disruption originates outside the local institution network:}\newline
+\quad 6a.1. System automatically restores original connection settings to prevent configuration conflicts.\newline
+\quad 6a.2. System includes Record Security Event documenting the external service disruption and settings restoration.\newline
+\quad 6a.3. System alerts administrator that the outage is due to external internet service provider disruption and displays provider helpline contact details. \\ \hline
+\textbf{Pre-conditions:} & 
+1. Administrator is logged in and NetShield System is running.\newline
+2. Computer is connected to the local network infrastructure. \\ \hline
+\textbf{Post conditions:} & 
+1. Internet connectivity is restored, or safely returned to the original configuration if the disruption originates outside the local network.\newline
+2. Complete diagnostic timeline and remediation actions are saved in the system history. \\ \hline
+\textbf{Special Requirements:} & 
+\textbf{Performance:} Autonomous diagnosis and corrective repair must complete within 3 seconds.\newline
+\textbf{Usability:} Dashboard must clearly indicate whether an outage is local or external using simple visual status diagrams.\newline
+\textbf{Reliability:} Automated recovery must guarantee that connection settings are safely reverted if external connectivity cannot be established, leaving the system in a consistent operational state.\newline
+\textbf{Security:} Connection setting adjustments must require authenticated administrator authorization and generate tamper-evident audit records.\newline
+\textbf{Maintainability:} Self-healing repair rules and fallback lookup services must be modular and manageable through simple policy definitions.\newline
+\textbf{Scalability:} System must diagnose and manage network connection recovery across individual workstations and multi-building campus environments with equal responsiveness. \\ \hline
+\textbf{Technology and Data Variations List:} & 
+1. Operates over wired Ethernet and wireless Wi-Fi connections.\newline
+2. Accessible via the NetShield desktop application interface and standard web browsers across personal computer operating systems. \\ \hline
+\end{tabularx}
+
+\clearpage
+
+% ==========================================
+% FINAL SIGN-OFF
+% ==========================================
+\thispagestyle{empty}
+\vspace*{\fill}
+\begin{center}
+    {\Huge \textbf{Keep Smiling \smiley{}}}
+\end{center}
+\vspace*{\fill}
+
+\end{document}
