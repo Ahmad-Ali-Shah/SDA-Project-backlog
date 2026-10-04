@@ -128,7 +128,7 @@
 & 1) Administrator requests a discovery scan of the local network. & \\ \cline{2-3}
 & & 2) System detects the current network and its active connection details. \\ \cline{2-3}
 & 3) Administrator confirms the network area to scan. & \\ \cline{2-3}
-& & 4) System sends discovery messages to locate all connected devices. \\ \cline{2-3}
+& & 4) System sends discovery requests to locate all connected devices. \\ \cline{2-3}
 & & 5) System gathers the hardware address and response status of each active device. \\ \cline{2-3}
 & & 6) System identifies the device manufacturer and classifies each device as using a permanent hardware address or a temporary private address. \\ \cline{2-3}
 & & 7) System presents the active device inventory, highlighting unrecognized devices. \\ \hline
@@ -140,7 +140,7 @@
 \textbf{3a. Administrator enters an invalid network address:}\newline
 \quad 3a.1. System displays an error message requesting a valid network address.\newline
 \quad 3a.2. Administrator enters a valid address and resumes scanning.\newline
-\textbf{4a. A device does not respond to initial discovery messages:}\newline
+\textbf{4a. A device does not respond to initial discovery requests:}\newline
 \quad 4a.1. System uses alternative connection checks to find the silent device.\newline
 \quad 4a.2. System adds the responding device to the list.\newline
 \textbf{5a. Operating system provides incomplete device details:}\newline
@@ -163,7 +163,7 @@
 \textbf{Scalability:} The system must support networks ranging from 10 devices up to 254 devices without performance degradation. \\ \hline
 \textbf{Technology and Data Variations List:} & 
 1. Works over Wi-Fi and wired Ethernet network connections.\newline
-2. Accessible via the NetShield desktop application accessible via standard desktop application interfaces and standard web browsers across Windows and Linux. \\ \hline
+2. Accessible via desktop application windows and standard web browsers across Windows and Linux. \\ \hline
 \end{tabularx}
 
 \clearpage
@@ -220,12 +220,12 @@
 \textbf{Performance:} The status change and restriction must take effect within 1 second.\newline
 \textbf{Usability:} The isolation workflow must require no more than 2 confirmation clicks from the administrator.\newline
 \textbf{Reliability:} Isolation rules remain persistently enforced across system restarts.\newline
-\textbf{Security:} Quarantined devices must not be able to bypass restrictions by altering local network settings.\newline
+\textbf{Security:} Isolated devices must not be able to bypass restrictions by altering local network settings.\newline
 \textbf{Maintainability:} Isolation options must be modular so administrators can define new custom restriction rules.\newline
 \textbf{Scalability:} The system must be capable of isolating multiple unauthorized devices simultaneously without performance slowdown. \\ \hline
 \textbf{Technology and Data Variations List:} & 
 1. Network restrictions apply over both Wi-Fi and wired Ethernet networks.\newline
-2. Accessible via the NetShield desktop application accessible via standard desktop application interfaces and Windows and Linux. \\ \hline
+2. Accessible via desktop application windows and standard web browsers across Windows and Linux. \\ \hline
 \end{tabularx}
 
 \clearpage
@@ -274,7 +274,7 @@
 2. Target device is present on the device list as unverified or pending. \\ \hline
 \textbf{Post conditions:} & 
 1. Target device is marked as authorized and linked to verified user identity records.\newline
-2. Device is granted full network access without quarantine restrictions.\newline
+2. Device is granted full network access without isolation restrictions.\newline
 3. The system updates the device status to verified. \\ \hline
 \textbf{Special Requirements:} & 
 \textbf{Performance:} Authorization status update must reflect across the system in under 1 second.\newline
@@ -285,7 +285,7 @@
 \textbf{Scalability:} System must comfortably store and manage thousands of authorized device records without slowing down. \\ \hline
 \textbf{Technology and Data Variations List:} & 
 1. Works over wired Ethernet and wireless Wi-Fi connections.\newline
-2. Accessible via the NetShield desktop application accessible via standard desktop application interfaces and Windows and Linux. \\ \hline
+2. Accessible via desktop application windows and standard web browsers across Windows and Linux. \\ \hline
 \end{tabularx}
 
 \clearpage
@@ -307,7 +307,7 @@
 \textbf{Stakeholders and Interests:} & 
 \textbf{Network Administrator:} Wants continuous automated protection and instant alerts whenever abnormal or malicious traffic patterns occur on the local network.\newline
 \textbf{Device Owners:} Want stable network connection speeds and protection against unauthorized devices pretending to be their hardware or intercepting private traffic.\newline
-\textbf{OS Network System:} Provides live network communication data and connection activity. \\ \hline
+\textbf{OS Network System:} Provides network traffic activity and connection status. \\ \hline
 \end{tabularx}\\[-1pt]
 \noindent
 \begin{tabularx}{\linewidth}{|>{\raggedright\arraybackslash}p{3.8cm}|Y|Y|}
@@ -344,7 +344,7 @@
 \textbf{Scalability:} System must monitor up to 254 active devices concurrently without slowing down the host computer. \\ \hline
 \textbf{Technology and Data Variations List:} & 
 1. Operates over wired Ethernet and wireless Wi-Fi connections.\newline
-2. Accessible via a desktop graphical application accessible via standard desktop application interfaces and modern web browsers across Windows and Linux. \\ \hline
+2. Accessible via desktop application windows and standard web browsers across Windows and Linux. \\ \hline
 \end{tabularx}
 
 \clearpage
@@ -397,12 +397,12 @@
 \textbf{Special Requirements:} & 
 \textbf{Performance:} Retrieving and verifying up to 1,000 historical records must complete in under 1 second.\newline
 \textbf{Usability:} Event timeline must provide quick search and one-click filter buttons by severity.\newline
-\textbf{Reliability:} Verification algorithm must accurately detect any unauthorized alteration or tampering of past records.\newline
+\textbf{Reliability:} Verification checks must accurately detect any unauthorized alteration or tampering of past records.\newline
 \textbf{Security:} Event history is strictly read-only within this view; past events cannot be edited or erased.\newline
 \textbf{Maintainability:} Log viewer components are modular and decoupled from underlying storage.\newline
 \textbf{Scalability:} System must support viewing and scrolling through tens of thousands of archived records smoothly. \\ \hline
 \textbf{Technology and Data Variations List:} & 
-1. Accessible via standard desktop application interfaces and the audit log viewer.\newline
+1. Accessible via desktop application windows and the audit log viewer.\newline
 2. Compatible with standard desktop computers running Windows or Linux. \\ \hline
 \end{tabularx}
 
@@ -431,8 +431,8 @@
 \hline
 \textbf{Main Success}\newline\textbf{Scenario} & \cellcolor{netshieldpurple}\hfil\textcolor{white}{\textbf{Actor Action}}\hfil & \cellcolor{netshieldpurple}\hfil\textcolor{white}{\textbf{System Response}}\hfil \\ \cline{2-3}
 & 1) Administrator requests generation of a compliance audit report. & \\ \cline{2-3}
-& & 2) System prompts the administrator to select report scope, date range, and inclusion options, including device lists, anomaly summaries, and quarantine actions. \\ \cline{2-3}
-& 3) Administrator selects the desired parameters and confirms generation. & \\ \cline{2-3}
+& & 2) System prompts the administrator to select report scope, date range, and inclusion options, including device lists, anomaly summaries, and isolation actions. \\ \cline{2-3}
+& 3) Administrator selects the desired options and confirms generation. & \\ \cline{2-3}
 & & 4) System compiles verified incident records matching the selected timeframe. \\ \cline{2-3}
 & & 5) System generates a formal printable document complete with university branding, summary charts, and verification seal. \\ \cline{2-3}
 & & 6) System presents a preview of the compiled compliance report. \\ \cline{2-3}
@@ -461,7 +461,7 @@
 \textbf{Scalability:} Able to compile reports spanning months of data without memory exhaustion. \\ \hline
 \textbf{Technology and Data Variations List:} & 
 1. Exports standard PDF and CSV file formats.\newline
-2. Accessible via the NetShield desktop application accessible via standard desktop application interfaces and compatible with Windows and Linux file systems. \\ \hline
+2. Accessible via desktop application windows and compatible with Windows and Linux file systems. \\ \hline
 \end{tabularx}
 
 \clearpage
@@ -520,7 +520,7 @@
 \textbf{Scalability:} System must support onboarding up to 100 simultaneous student devices during peak exam check-in periods. \\ \hline
 \textbf{Technology and Data Variations List:} & 
 1. Accessible via standard mobile and desktop web browsers, including Chrome, Firefox, Safari, and Edge.\newline
-2. Works over both Wi-Fi and wired Ethernet networks, integrating with the standard desktop application client. \\ \hline
+2. Works over both Wi-Fi and wired Ethernet networks across Windows, Linux, Android, and iOS. \\ \hline
 \end{tabularx}
 
 \clearpage
@@ -550,7 +550,7 @@
 & 1) Calling use case provides the security event details, specifying event type, device address, timestamp, and action taken. & \\ \cline{2-3}
 & & 2) System validates the completeness of the provided event data. \\ \cline{2-3}
 & & 3) System retrieves the verification seal of the preceding saved event record. \\ \cline{2-3}
-& & 4) System computes a new linked verification code combining the previous signature and current event data. \\ \cline{2-3}
+& & 4) System computes a new linked verification code combining the previous seal and current event data. \\ \cline{2-3}
 & & 5) System permanently commits the event record and its linked verification code into the system store. \\ \cline{2-3}
 & & 6) System confirms successful record commitment and returns confirmation to the calling use case. \\ \hline
 \end{tabularx}\\[-1pt]
@@ -558,8 +558,8 @@
 \begin{tabularx}{\linewidth}{|>{\raggedright\arraybackslash}p{3.8cm}|X|}
 \hline
 \textbf{Extensions:} & 
-\textbf{2a. Event payload is missing required fields:}\newline
-\quad 2a.1. System populates missing fields with default system context and continues recording.\newline
+\textbf{2a. Event details are missing required fields:}\newline
+\quad 2a.1. System populates missing details with default system values and continues recording.\newline
 \textbf{5a. Primary storage is temporarily busy:}\newline
 \quad 5a.1. System temporarily preserves the event until secure recording resumes.\newline
 \quad 5a.2. System retries saving the record and notifies administrator upon persistent storage delay. \\ \hline
@@ -578,7 +578,7 @@
 \textbf{Scalability:} Capable of recording rapid surges of over 100 events per second during active security incidents. \\ \hline
 \textbf{Technology and Data Variations List:} & 
 1. Compatible with standard desktop storage systems on Windows and Linux.\newline
-2. Integrates with the NetShield desktop application accessible via standard desktop application interfaces and the audit log viewer. \\ \hline
+2. Accessible via desktop application windows and the audit log viewer. \\ \hline
 \end{tabularx}
 
 \clearpage
@@ -606,7 +606,7 @@
 \hline
 \textbf{Main Success}\newline\textbf{Scenario} & \cellcolor{netshieldpurple}\hfil\textcolor{white}{\textbf{Actor Action}}\hfil & \cellcolor{netshieldpurple}\hfil\textcolor{white}{\textbf{System Response}}\hfil \\ \cline{2-3}
 & 1) User requests a connection quality diagnostic for their active connection. & \\ \cline{2-3}
-& & 2) System sends lightweight test signals to the local network gateway. \\ \cline{2-3}
+& & 2) System sends lightweight test signals to the local network router. \\ \cline{2-3}
 & & 3) System measures network response speed, connection stability, and data delivery success. \\ \cline{2-3}
 & & 4) System inspects local active computer applications to identify top programs using network connection. \\ \cline{2-3}
 & & 5) System compiles the measurements into an easy-to-read connection health summary. \\ \cline{2-3}
@@ -616,7 +616,7 @@
 \begin{tabularx}{\linewidth}{|>{\raggedright\arraybackslash}p{3.8cm}|X|}
 \hline
 \textbf{Extensions:} & 
-\textbf{2a. Gateway does not respond to test signals:}\newline
+\textbf{2a. Network router does not respond to test signals:}\newline
 \quad 2a.1. System alerts the user that the local Wi-Fi router is unresponsive and advises reconnecting Wi-Fi.\newline
 \textbf{4a. Permission to view running applications is restricted by OS:}\newline
 \quad 4a.1. System provides network quality metrics without process breakdown. \\ \hline
@@ -631,11 +631,11 @@
 \textbf{Usability:} Results must be displayed using clear visual gauges representing Good, Fair, and Poor states with zero technical jargon.\newline
 \textbf{Reliability:} Diagnostics must never interfere with or disrupt existing user applications or active exam windows.\newline
 \textbf{Security:} Local process inspection must only read network consumption and must never access private file contents or personal data.\newline
-\textbf{Maintainability:} Test targets must be easily updatable in configuration.\newline
+\textbf{Maintainability:} Test targets must be easily updatable in system settings.\newline
 \textbf{Scalability:} Can be executed simultaneously by dozens of students in a lab without impacting network performance. \\ \hline
 \textbf{Technology and Data Variations List:} & 
 1. Works over Wi-Fi and wired Ethernet networks.\newline
-2. Accessible via the NetShield desktop application accessible via standard desktop application interfaces and Windows 10/11 and Linux desktop environments. \\ \hline
+2. Accessible via desktop application windows across Windows and Linux desktop environments. \\ \hline
 \end{tabularx}
 
 \clearpage
@@ -655,17 +655,17 @@
 \textbf{Level:} & User-Goal \\ \hline
 \textbf{Primary Actor:} & Network Administrator \\ \hline
 \textbf{Stakeholders and Interests:} & 
-\textbf{Network Administrator:} Wants to check connected student and lab devices for dangerous open network ports or vulnerable services that could spread malware.\newline
+\textbf{Network Administrator:} Wants to check connected student and lab devices for risky communication channels or vulnerable services that could expose the network.\newline
 \textbf{Compliance Officer:} Demands regular vulnerability assessments to maintain campus cybersecurity compliance. \\ \hline
 \end{tabularx}\\[-1pt]
 \noindent
 \begin{tabularx}{\linewidth}{|>{\raggedright\arraybackslash}p{3.8cm}|Y|Y|}
 \hline
 \textbf{Main Success}\newline\textbf{Scenario} & \cellcolor{netshieldpurple}\hfil\textcolor{white}{\textbf{Actor Action}}\hfil & \cellcolor{netshieldpurple}\hfil\textcolor{white}{\textbf{System Response}}\hfil \\ \cline{2-3}
-& 1) Administrator selects a connected device from the device roster and requests a security inspection. & \\ \cline{2-3}
-& & 2) System initiates focused connection probes against high-risk service channels on the target device. \\ \cline{2-3}
-& & 3) System detects responding services and identifies vulnerable open ports, such as unencrypted file sharing or remote access services. \\ \cline{2-3}
-& & 4) System evaluates discovered services against known security risk benchmarks. \\ \cline{2-3}
+& 1) Administrator selects a connected device from the active device list and requests a security inspection. & \\ \cline{2-3}
+& & 2) System checks common communication channels on the target device. \\ \cline{2-3}
+& & 3) System detects responding services and identifies vulnerable open channels, such as unencrypted file sharing or remote access services. \\ \cline{2-3}
+& & 4) System evaluates discovered services against known security risks. \\ \cline{2-3}
 & & 5) System includes Record Security Event to save the inspection findings in the audit trail. \\ \cline{2-3}
 & & 6) System assigns an overall risk rating of Low, Medium, or Critical to the device. \\ \cline{2-3}
 & & 7) System displays the security summary with actionable recommendations, such as isolating the device or notifying the owner. \\ \hline
@@ -676,7 +676,7 @@
 \textbf{Extensions:} & 
 \textbf{2a. Target device disconnects during inspection:}\newline
 \quad 2a.1. System stops inspection, marks status as incomplete, and alerts administrator.\newline
-\textbf{3a. Target device has all ports closed and secure:}\newline
+\textbf{3a. Target device has all communication channels secure:}\newline
 \quad 3a.1. System marks device with a clean security badge and records the positive check. \\ \hline
 \textbf{Pre-conditions:} & 
 1. Administrator is logged in and NetShield System is active.\newline
@@ -685,15 +685,15 @@
 1. Device security rating is updated on the administrator console.\newline
 2. Vulnerability inspection report is permanently saved in the security history. \\ \hline
 \textbf{Special Requirements:} & 
-\textbf{Performance:} Targeted security inspection of critical ports must complete in under 2 seconds.\newline
-\textbf{Usability:} Open vulnerabilities must be displayed with plain English descriptions rather than raw port numbers.\newline
-\textbf{Reliability:} Inspection probes must be non-destructive and must never crash the target student computer.\newline
-\textbf{Security:} Port checks must be strictly authorized and restricted to administrative control.\newline
-\textbf{Maintainability:} Security risk benchmarks must be easily updatable to recognize new network risks.\newline
+\textbf{Performance:} Targeted security inspection of device channels must complete in under 2 seconds.\newline
+\textbf{Usability:} Open vulnerabilities must be displayed with plain English descriptions rather than technical channel numbers.\newline
+\textbf{Reliability:} Security checks must be non-destructive and must never disrupt the target student computer.\newline
+\textbf{Security:} Device security checks must be strictly authorized and restricted to administrative control.\newline
+\textbf{Maintainability:} Security risk lists must be easily updatable to recognize new network risks.\newline
 \textbf{Scalability:} Able to queue and perform security checks on multiple selected devices in the background. \\ \hline
 \textbf{Technology and Data Variations List:} & 
 1. Operates over wired Ethernet and wireless Wi-Fi connections.\newline
-2. Accessible via the NetShield desktop application accessible via standard desktop application interfaces and Windows and Linux. \\ \hline
+2. Accessible via desktop application windows across Windows and Linux. \\ \hline
 \end{tabularx}
 
 \clearpage
@@ -752,7 +752,7 @@
 \textbf{Scalability:} Capable of broadcasting simultaneously to over 250 connected devices without transmission delay or conflict. \\ \hline
 \textbf{Technology and Data Variations List:} & 
 1. Operates over wired Ethernet and wireless Wi-Fi networks.\newline
-2. Displays on desktop applications accessible via standard desktop application interfaces and mobile web browsers across Windows, Linux, Android, and iOS. \\ \hline
+2. Displays on desktop application windows and mobile web browsers across Windows, Linux, Android, and iOS. \\ \hline
 \end{tabularx}
 
 \clearpage
@@ -774,19 +774,19 @@
 \textbf{Stakeholders and Interests:} & 
 \textbf{Network Administrator:} Wants automated diagnosis and self-healing restoration when internet connectivity drops during critical exams or lab sessions.\newline
 \textbf{Connected Students and Faculty:} Require uninterrupted internet access without prolonged downtime.\newline
-\textbf{OS Network System:} Provides local connection status, address configurations, and gateway reachability. \\ \hline
+\textbf{OS Network System:} Provides network connection status, device addresses, and internet availability. \\ \hline
 \end{tabularx}\\[-1pt]
 \noindent
 \begin{tabularx}{\linewidth}{|>{\raggedright\arraybackslash}p{3.8cm}|Y|Y|}
 \hline
 \textbf{Main Success}\newline\textbf{Scenario} & \cellcolor{netshieldpurple}\hfil\textcolor{white}{\textbf{Actor Action}}\hfil & \cellcolor{netshieldpurple}\hfil\textcolor{white}{\textbf{System Response}}\hfil \\ \cline{2-3}
 & 1) Administrator requests an internet connectivity diagnosis. & \\ \cline{2-3}
-& & 2) System tests connectivity across the local gateway, address lookup services, and public internet destinations. \\ \cline{2-3}
-& & 3) System identifies the source of the connection disruption as an unresponsive address lookup service. \\ \cline{2-3}
-& & 4) System applies a safe corrective repair by switching to a verified backup lookup service and refreshing local connection parameters. \\ \cline{2-3}
+& & 2) System tests connectivity across the local network router, internet lookup services, and public websites. \\ \cline{2-3}
+& & 3) System identifies the source of the connection disruption as an unresponsive internet lookup service. \\ \cline{2-3}
+& & 4) System switches to a verified backup lookup service and refreshes the local network connection. \\ \cline{2-3}
 & & 5) System includes Record Security Event to record the diagnosed issue and corrective action taken. \\ \cline{2-3}
-& & 6) System tests external internet reachability to confirm recovery. \\ \cline{2-3}
-& & 7) System confirms full internet access restoration and displays an online status indicator. \\ \hline
+& & 6) System tests internet reachability to confirm recovery. \\ \cline{2-3}
+& & 7) System confirms internet access is restored and shows an online status indicator. \\ \hline
 \end{tabularx}\\[-1pt]
 \noindent
 \begin{tabularx}{\linewidth}{|>{\raggedright\arraybackslash}p{3.8cm}|X|}
@@ -795,25 +795,25 @@
 \textbf{1a. System automatically notices an unexpected loss of internet access:}\newline
 \quad 1a.1. System initiates automated diagnosis without requiring manual administrator action.\newline
 \textbf{6a. Verification confirms that the disruption originates outside the local institution network:}\newline
-\quad 6a.1. System automatically restores original connection settings to prevent configuration conflicts.\newline
+\quad 6a.1. System automatically restores original connection settings to prevent conflicts.\newline
 \quad 6a.2. System includes Record Security Event documenting the external service disruption and settings restoration.\newline
 \quad 6a.3. System alerts administrator that the outage is due to external internet service provider disruption and displays provider helpline contact details. \\ \hline
 \textbf{Pre-conditions:} & 
 1. Administrator is logged in and NetShield System is running.\newline
 2. Computer is connected to the local network infrastructure. \\ \hline
 \textbf{Post conditions:} & 
-1. Internet connectivity is restored, or safely returned to original configuration when disruptions originate outside the local network.\newline
+1. Internet connectivity is restored, or safely returned to original settings when disruptions originate outside the local network.\newline
 2. Complete diagnostic timeline and remediation actions are saved in the system history. \\ \hline
 \textbf{Special Requirements:} & 
-\textbf{Performance:} Autonomous diagnosis and corrective repair must complete within 3 seconds.\newline
+\textbf{Performance:} Automated diagnosis and connection recovery must complete within 3 seconds.\newline
 \textbf{Usability:} The system interface must clearly indicate whether an outage is local or external using simple visual status indicators.\newline
 \textbf{Reliability:} Automated recovery guarantees that connection settings revert upon unresolved external reachability, preserving operational stability.\newline
 \textbf{Security:} Connection setting adjustments must require authenticated administrator authorization and generate tamper-evident audit records.\newline
-\textbf{Maintainability:} Self-healing repair rules and fallback lookup services must be modular and manageable through simple policy definitions.\newline
+\textbf{Maintainability:} Self-healing repair rules and backup lookup services must be modular and manageable through simple policy definitions.\newline
 \textbf{Scalability:} System must diagnose and manage network connection recovery across individual workstations and multi-building campus environments with equal responsiveness. \\ \hline
 \textbf{Technology and Data Variations List:} & 
 1. Operates over wired Ethernet and wireless Wi-Fi connections.\newline
-2. Accessible via the NetShield desktop application interface and standard web browsers across personal computer operating systems. \\ \hline
+2. Accessible via desktop application windows and standard web browsers across personal computer operating systems. \\ \hline
 \end{tabularx}
 
 \clearpage
