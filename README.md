@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="./NetShield_Logo.svg" alt="NetShield Logo" width="440"/>
+</p>
+
 # NetShield: Local Area Network Governance & Anomaly Sentinel
 
 ![Java](https://img.shields.io/badge/Language-Java%2021-ED8B00?style=for-the-badge&logo=openjdk&logoColor=white)
@@ -6,9 +10,9 @@
 ![Course](https://img.shields.io/badge/Course-CS--3004%20SDA%20(Sec%20E)-0284c7?style=for-the-badge)
 ![Institution](https://img.shields.io/badge/Institution-FAST%20NUCES%20Islamabad-0f172a?style=for-the-badge)
 
-**NetShield** is an agentless, self-hosted desktop application for local area network access management, passive hardware device discovery, rogue endpoint containment, performance diagnostics, and cryptographic audit governance. 
+**NetShield** is an agentless, self-hosted desktop application for local area network access management, passive hardware device discovery, rogue endpoint containment, performance diagnostics, and cryptographic audit governance.
 
-Engineered specifically for university computer laboratories and private organizational subnets, NetShield eliminates reliance on opaque third-party cloud services or complex router firmware configurations by providing network proctors and system operators with a high-fidelity **JavaFX Cockpit**.
+Engineered specifically for university computer laboratories and private organizational subnets, NetShield eliminates reliance on opaque third-party cloud services or complex router firmware configurations by providing network administrators and system operators with a unified desktop governance cockpit and embedded onboarding portal.
 
 ---
 
@@ -17,7 +21,11 @@ Engineered specifically for university computer laboratories and private organiz
 - **Institution:** FAST National University of Computer and Emerging Sciences, Islamabad Campus
 - **Department:** Department of Computer Science
 - **Course:** Software Design and Architecture (CS-3004), Section E
-- **Deliverable:** Deliverable 3 — Complete Use Case Model & Agile Scrum Backlog
+- **Instructor:** Dr. Javaria Imtiaz
+- **Deliverables Included:**
+  - **Deliverable 1 & 2:** Problem Formulation, Empirical Research Backlog & Agile Scrum Product Backlog
+  - **Deliverable 3:** Complete 12-Use-Case Model, High-Resolution UML Diagram & Fully Dressed Specifications ([`Deliverable3_NetShield_Master.pdf`](Deliverable3_NetShield_Master.pdf))
+  - **Deliverable 4:** Conceptual Domain Models & Black-Box System Sequence Diagrams ([`domain_models/`](domain_models/README.md))
 - **Team Members:**
   - **Ahmad Ali Shah** (`25i-0817`) · *Product Owner, Lead Architect & QA Manager*
   - **Muhammad Osaid Zahid** (`25i-0576`) · *Scrum Master, Lead Developer & UI Designer*
@@ -27,15 +35,14 @@ Engineered specifically for university computer laboratories and private organiz
 ## 🚀 Key Engineering Highlights
 
 1. **Continuous Agentless Discovery (`UC-01`):** Discovers all active subnet hosts in under 5 seconds via asynchronous parallel ICMP/UDP echo sweeps and local Layer-2 OS ARP cache harvesting without requiring client agents.
-2. **Hardware Identity Resolution & Smart Device Profiling (`UC-03`):** Evaluates Bit-1 of the first MAC octet (`(octet[0] & 0x02) != 0`) to classify endpoints into **Physical Factory Hardware** vs. **Locally Administered / Randomized Addresses**. Decodes ambiguous hostnames (like `ESP_4920` or `Unknown-01`) via OUI heuristics and provides a full hardware profile inspection modal.
-3. **Active Rogue Quarantine & Evidence-Based Dispute Verification (`UC-02`, `UC-07B`):** Isolates rogue nodes at Layer-2. Quarantined students accessing the network are intercepted by an embedded captive portal where they can dispute the ban. **If remediation proof fails (e.g. illegal open SMB share on port 445 is still active), the appeal is immediately rejected, escalated to strict Layer-2 blacklist, and flagged as fraudulent.**
-4. **Multi-Tier Latency Diagnostics with Process Attribution (`UC-09`):** Measures Wi-Fi ping, statistical jitter (σ), and packet loss. Dissects whether lag stems from local Wi-Fi, upstream ISP buffer bloat, or specific local processes hogging sockets (via Java 9+ `ProcessHandle` and OS socket tables).
-5. **Deep Exposed Port Auditing (`UC-10`):** Rapid, non-blocking socket sweeps (ports 21, 22, 23, 80, 443, 445, 3389) detecting dangerous cleartext services and unauthenticated network shares.
-6. **In-Band Subnet Broadcasting (`UC-11`):** Dispatches instant exam advisories, quarantine notices, and maintenance alerts across the subnet via UDP broadcast (`255.255.255.255:45454`) and embedded Server-Sent Events (SSE).
-7. **Tamper-Evident SHA-256 Audit Ledger (`UC-05`, `UC-08`):** Implements cryptographic hash chaining:  
-   `Hash[n] = SHA-256(BlockID[n] || Timestamp[n] || EventType[n] || Actor[n] || Payload[n] || Hash[n-1])`  
-   Guarantees mathematically verifiable, non-repudiable audit trails for all security actions.
-8. **Multi-Hop Internet Uplink Diagnostics & Automated Self-Healing (`UC-12`):** Directly resolves the widespread *"Connected without Internet"* failure across shared and institutional Wi-Fi via a 4-hop probe (NIC $\rightarrow$ Gateway $\rightarrow$ DNS $\rightarrow$ WAN). Beyond diagnosis, NetShield executes **automated self-healing remediation** (NetPrints Change Trees: auto-switch DNS to 1.1.1.1, auto-renew DHCP socket leases, bypass RFC 8952 captive portal HSTS traps, or shift to backup tethering).
+2. **Hardware Identity Resolution & Smart Device Authorization (`UC-03`):** Evaluates Bit-1 of the first MAC octet (`(octet[0] & 0x02) != 0`) to classify endpoints into **Physical Factory Hardware** vs. **Locally Administered / Randomized Addresses**, binding verified endpoints to institutional identities.
+3. **Active Rogue Isolation & Evidence-Based Dispute Verification (`UC-02`, `UC-07`):** Isolates rogue nodes at Layer-2. Quarantined students accessing the network are intercepted by an embedded captive portal where they can submit identity claims or dispute isolation. If remediation proof fails (e.g., an unauthorized share on port 445 remains active), the appeal is rejected, escalated to a strict Layer-2 blacklist, and recorded in the audit ledger.
+4. **Real-Time Traffic Anomaly Sentinel (`UC-04`):** Continuous 1 Hz socket telemetry computes a moving 3-Sigma Gaussian baseline ($X_t > \mu + 3\sigma$) to detect ARP poisoning and packet floods automatically.
+5. **Tamper-Evident SHA-256 Audit Ledger & Reporting (`UC-05`, `UC-06`, `UC-08`):** Implements cryptographic forward hash chaining (`Hash[n] = SHA-256(BlockID[n] || Timestamp[n] || EventType[n] || Actor[n] || Payload[n] || Hash[n-1])`) for non-repudiable security history and sealed PDF/CSV compliance reports.
+6. **Multi-Tier Connection Quality Diagnostics (`UC-09`):** Measures local router ping, upstream WAN latency, statistical jitter ($\sigma$), and packet loss while attributing bandwidth consumption to local OS processes.
+7. **Deep Device Security Inspection (`UC-10`):** Non-blocking socket sweeps across high-risk communication channels (21, 22, 23, 80, 443, 445, 3389) to detect exposed cleartext services.
+8. **In-Band Network Announcements (`UC-11`):** Dispatches instant exam notices and urgent advisories across the subnet via UDP broadcast (`255.255.255.255:45454`) and embedded Server-Sent Events (SSE).
+9. **Automated Uplink Diagnosis & Self-Healing Recovery (`UC-12`):** Resolves *"Connected without Internet"* failures via a 4-hop probe (NIC $\rightarrow$ Local Router $\rightarrow$ DNS $\rightarrow$ WAN) with automated fallback remediation and encrypted database snapshot protection.
 
 ---
 
@@ -45,11 +52,11 @@ NetShield is structured according to **Clean Layered Architecture (Domain-Driven
 
 ```mermaid
 flowchart TB
-    subgraph Presentation["Presentation Layer (JavaFX Cockpit)"]
+    subgraph Presentation["Presentation Layer - Desktop Cockpit & Web Portal"]
         UI_Dash["Admin Dashboard Cockpit"]
-        UI_Dev["Device Inspector & Port Modal"]
-        UI_Diag["Diagnostic LineChart & Heatmap"]
-        UI_Audit["Tamper-Evident Ledger View"]
+        UI_Dev["Device Inspector & Security Modal"]
+        UI_Diag["Connection Quality Chart & Heatmap"]
+        UI_Audit["Tamper-Evident Security History View"]
         UI_Portal["Student Captive Onboarding Portal"]
     end
 
@@ -57,13 +64,13 @@ flowchart TB
         C_Gov["Device Governance Controller"]
         C_Diag["Performance Diagnostic Service"]
         C_Audit["Audit Ledger Orchestrator"]
-        C_Appeal["Quarantine Appeal Verification Coordinator"]
+        C_Heal["Uplink Self-Healing Coordinator"]
     end
 
     subgraph Domain["Domain & Sentinel Engine"]
-        E_Scan["ArpScanEngine & virtual threads"]
+        E_Scan["ArpScanEngine - Virtual Threads"]
         E_Class["MacAddressClassifier - Bit-1 OUI"]
-        E_Port["PortAuditor - Non-blocking SocketChannels"]
+        E_Port["SecurityInspector - Non-Blocking Sockets"]
         E_Jitter["LatencyJitterEngine - Variance Calculator"]
         E_Socket["ProcessSocketAttributor - ProcessHandle API"]
         E_Hash["CryptographicHashChainKernel - SHA-256"]
@@ -84,60 +91,61 @@ flowchart TB
 
 ---
 
-## 📊 Complete Use Case Model (12 Primary UCs + UC-07B Appeal Lifecycle)
+## 📊 Official Deliverable 3 Use Case Model (12 Canonical Use Cases)
 
-![NetShield Deliverable 3 UML Use Case Diagram](diagrams/NetShield_Deliverable3_Use_Case_Diagram.png)
+<p align="center">
+  <img src="diagrams/NetShield_Crisp_Diagram.png" alt="NetShield Deliverable 3 Official Use Case Diagram" width="760"/>
+</p>
 
-### Use Case Summary Table
+### Canonical 12 Use Case Summary & Traceability Matrix
 
-| ID | Use Case Name | Primary Actor | Flow Nature | Key Purpose & Business Benefit |
-| :---: | :--- | :--- | :---: | :--- |
-| **UC-01** | **Scan Network Devices** | Network Administrator | Base EBP | Asynchronous sweep of subnet; harvests Layer-2 ARP cache and classifies MAC addresses. |
-| **UC-02** | **Quarantine Rogue Device** | Network Administrator | Extends `UC-01` | Isolates unrecognized or malicious endpoints at Layer-2 via gateway redirect. |
-| **UC-03** | **Profile and Authorize Device** | Network Administrator | Extends `UC-01` | Smart device recognition (resolving cryptic names) & full info inspection modal + whitelist binding. |
-| **UC-04** | **Monitor Subnet Traffic** | Administrator & OS System | Base Sentinel | Background telemetry tracking packet velocity, volume anomalies, and ARP spoofing churn. |
-| **UC-05** | **Inspect Audit Ledger** | Network Administrator | Base Auditor | Cryptographically validates SHA-256 hash chains across historic security blocks. |
-| **UC-06** | **Export Compliance Report** | Network Administrator | Extends `UC-05` | Generates signed CSV/PDF audit evidence reports for departmental compliance. |
-| **UC-07** | **Claim Device Identity** | User (Student / Lab Member)| Primary User | Self-service web portal allowing students to bind their Roll Number and device nickname. |
-| **UC-07B**| **Appeal Device Quarantine** | User (Quarantined Student) | Extends `UC-02` | **Allows banned users to dispute quarantine and submit remediation proof. If proof fails, triggers strict blacklist and proctor fraud escalation.** |
-| **UC-08** | **Log Audit Event** | Security Kernel | `<<include>>` | Reusable subfunction appending tamper-evident SHA-256 chained blocks to SQLite. |
-| **UC-09** | **Diagnose Network Performance**| User & Administrator | Primary Goal | Measures Wi-Fi ping, jitter, and packet loss while isolating culprit application processes. |
-| **UC-10** | **Audit Exposed Ports** | Network Administrator | Extends `UC-01` | Probes suspicious hosts for unencrypted Telnet 23, FTP 21, SMB 445, or plaintext HTTP. |
-| **UC-11** | **Broadcast Subnet Notice** | Network Administrator | Base Admin | Pushes urgent broadcast advisories (e.g. exam start, maintenance) via UDP + Web SSE. |
-| **UC-12** | **Diagnose and Remediate Internet Uplink** | Administrator & User | Base Goal | 4-hop trace (NIC -> Gateway -> DNS -> WAN) with automated self-healing cures (DNS auto-shift, lease renew, RFC 8952 captive launch). |
+| ID | Official Deliverable 3 Use Case Name | Primary Actor | Secondary / Internal | UML Relationship | Deliverable 3 Spec | Deliverable 4 Domain Model & SSD |
+| :---: | :--- | :--- | :--- | :---: | :---: | :---: |
+| **UC-01** | **Scan Network Devices** | Network Administrator | OS Network System | Base EBP | [`Scan_Network_Devices_Done.md`](specifications/done/Scan_Network_Devices_Done.md) | [`UC1_DOMAINMODEL_1.md`](domain_models/UC1_DOMAINMODEL_1.md) |
+| **UC-02** | **Isolate Rogue Device** | Network Administrator | None | `<<extend>>` UC-01<br>`<<include>>` UC-08 | [`Isolate_Rogue_Device_Done.md`](specifications/done/Isolate_Rogue_Device_Done.md) | [`UC2_DOMAINMODEL_2.md`](domain_models/UC2_DOMAINMODEL_2.md) |
+| **UC-03** | **Authorize Device** | Network Administrator | None | `<<extend>>` UC-01 | [`Authorize_Device_Done.md`](specifications/done/Authorize_Device_Done.md) | [`UC3_DOMAINMODEL_3.md`](domain_models/UC3_DOMAINMODEL_3.md) |
+| **UC-04** | **Detect Suspicious Activity** | Network Administrator | OS Network System | Base Sentinel EBP | [`Detect_Suspicious_Activity_Done.md`](specifications/done/Detect_Suspicious_Activity_Done.md) | [`UC4_DOMAINMODEL_4.md`](domain_models/UC4_DOMAINMODEL_4.md) |
+| **UC-05** | **Inspect Security History** | Network Administrator | None | Base Auditor EBP | [`Inspect_Security_History_Done.md`](specifications/done/Inspect_Security_History_Done.md) | [`UC5_DOMAINMODEL_5.md`](domain_models/UC5_DOMAINMODEL_5.md) |
+| **UC-06** | **Generate Security Report** | Network Administrator | None | `<<extend>>` UC-05 | [`Generate_Security_Report_Done.md`](specifications/done/Generate_Security_Report_Done.md) | [`UC6_DOMAINMODEL_6.md`](domain_models/UC6_DOMAINMODEL_6.md) |
+| **UC-07** | **Claim Device Identity** | User (Student / Faculty) | None | Primary User EBP | [`Claim_Device_Identity_Done.md`](specifications/done/Claim_Device_Identity_Done.md) | [`UC7_DOMAINMODEL_7.md`](domain_models/UC7_DOMAINMODEL_7.md) |
+| **UC-08** | **Record Security Event** | None (Automated Service) | Security Kernel | `<<include>>` by UC-02, UC-10, UC-12 | [`Record_Security_Event_Done.md`](specifications/done/Record_Security_Event_Done.md) | [`UC8_DOMAINMODEL_8.md`](domain_models/UC8_DOMAINMODEL_8.md) |
+| **UC-09** | **Check Connection Quality** | User (Student / Faculty) | None | Primary User EBP | [`Check_Connection_Quality_Done.md`](specifications/done/Check_Connection_Quality_Done.md) | [`UC9_DOMAINMODEL_9.md`](domain_models/UC9_DOMAINMODEL_9.md) |
+| **UC-10** | **Inspect Device Security** | Network Administrator | OS Network System | `<<extend>>` UC-01<br>`<<include>>` UC-08 | [`Inspect_Device_Security_Done.md`](specifications/done/Inspect_Device_Security_Done.md) | [`UC10_DOMAINMODEL_10.md`](domain_models/UC10_DOMAINMODEL_10.md) |
+| **UC-11** | **Send Network Announcement** | Network Administrator | None | Base Admin EBP | [`Send_Network_Announcement_Done.md`](specifications/done/Send_Network_Announcement_Done.md) | [`UC11_DOMAINMODEL_11.md`](domain_models/UC11_DOMAINMODEL_11.md) |
+| **UC-12** | **Restore Internet Access** | Network Administrator & User | OS Network System | `<<include>>` UC-08 | [`Restore_Internet_Access_Done.md`](specifications/done/Restore_Internet_Access_Done.md) | [`UC12_DOMAINMODEL_12.md`](domain_models/UC12_DOMAINMODEL_12.md) |
 
 ---
 
-## 🔄 Sequence: Quarantine Dispute & Evidence Verification (`UC-07B`)
+## 🔄 Sequence: Automated Isolation Dispute & Physical Ground-Truth Verification
 
 ```mermaid
 sequenceDiagram
     autonumber
-    actor Student as Quarantined Student [25i-0817]
-    participant Portal as NetShield Captive Portal
-    participant Engine as NetShield Sentinel Engine
-    participant OS as OS Sockets / Port Auditor
-    participant Ledger as SHA-256 Audit Ledger [UC-08]
-    actor Proctor as IT Proctor Dashboard
+    actor Student as "Quarantined Student (25i-0817)"
+    participant Portal as "NetShield Captive Portal"
+    participant Engine as "NetShield Sentinel Engine"
+    participant OS as "OS Network System"
+    participant Ledger as "SHA-256 Audit Ledger (UC-08)"
+    actor Proctor as "Network Administrator"
 
-    Student->>Portal: Intercepted by Captive Portal [Status: QUARANTINED]
-    Student->>Portal: Submits Remediation Appeal [Roll No 25i-0817]
+    Student->>Portal: Intercepted by Captive Portal (Status: ISOLATED)
+    Student->>Portal: Submits Remediation Appeal (Roll No 25i-0817)
     Portal->>Engine: Dispatches Appeal Verification Request
-    Engine->>OS: Runs automated non-blocking probe against Student IP:445
-    
+    Engine->>OS: Runs automated non-blocking probe against Student IP port 445
+
     alt Proof Succeeds - Port 445 Closed and Traffic Normal
-        OS-->>Engine: Socket Connection Refused [Service Closed]
-        Engine->>Engine: Transition State: QUARANTINED to AUTHORIZED
-        Engine->>Ledger: include UC-08: Log Audit Event [APPEAL_APPROVED]
+        OS-->>Engine: Socket Connection Refused (Service Closed)
+        Engine->>Engine: Transition State from ISOLATED to AUTHORIZED
+        Engine->>Ledger: include UC-08 Record Security Event (APPEAL_APPROVED)
         Engine-->>Portal: Render Access Restored
         Portal-->>Student: Full Network Access Granted
-    else Proof Fails - Illegal Share Still Active or Sockets Open
-        OS-->>Engine: Socket Connection Established [Port 445 STILL OPEN]
-        Engine->>Engine: Escalate State: SOFT_QUARANTINE to STRICT_BLACKLIST
-        Engine->>Ledger: include UC-08: Log Audit Event [FRAUDULENT_APPEAL_REJECTED]
-        Engine->>Proctor: Trigger Academic Integrity Violation Banner
+    else Proof Fails - Unauthorized Share Still Active
+        OS-->>Engine: Socket Connection Established (Port 445 Still Open)
+        Engine->>Engine: Escalate State from SOFT_ISOLATION to STRICT_BLACKLIST
+        Engine->>Ledger: include UC-08 Record Security Event (FRAUDULENT_APPEAL_REJECTED)
+        Engine->>Proctor: Trigger Academic Integrity Violation Alert
         Engine-->>Portal: Render Appeal Rejected
-        Portal-->>Student: Banned for 60 Mins - Incident Dispatched to Proctor
+        Portal-->>Student: Access Locked for 60 Mins - Incident Reported to Administrator
     end
 ```
 
@@ -145,21 +153,40 @@ sequenceDiagram
 
 ## 📁 Repository Structure
 
-```
+```text
 .
-├── README.md                                    # Master project documentation
-├── NetShield-Unified-Flows-and-What-If-Scenarios.md # Complete operational flows with all "What-If" exception branches
-├── NetShield-Master-Feature-Catalog.md          # Complete 122-feature encyclopedia mapped to 12 Use Cases
-├── Project-Backlog.md                           # Formal Agile / Scrum Product Backlog (SDA syllabus)
-├── NetShield-Diagrams.md                        # Complete suite of native GitHub Mermaid diagrams
-├── NetShield-UML-and-Features.md                # In-depth architectural & software engineering guide
-├── NetShield-Sprint-Checklist.md                # Sprint-by-sprint team execution checklist
+├── NetShield_Logo.svg                                 # Animated vector brand emblem (dark/light adaptive)
+├── README.md                                          # Master project overview & traceability index
+├── Deliverable3_NetShield_Master.pdf                  # Official 27-page compiled Deliverable 3 report
+├── Deliverable3_NetShield_Master.tex                  # Master LaTeX source for Deliverable 3
+├── i250817_i250576_E_Deliverable3.pdf                 # Official submission PDF copy
+├── NETSHIELD_MASTER_DELIVERABLE_REFERENCE.md          # Canonical design tokens, rubric checklist & 12 UC reference
+├── NETSHIELD_DEMO_MASTER_PREPARATION_GUIDE.md         # Complete viva & demo preparation guide
+├── Project-Backlog.md                                 # Agile Scrum Product Backlog, DoD & Sprint plan
+├── NetShield-Diagrams.md                              # Complete suite of Mermaid architectural & behavioral diagrams
+├── NetShield-UML-and-Features.md                      # Craig Larman 3-Test evaluation & Java technical proofs
+├── NetShield-Master-Feature-Catalog.md                # Granular catalog of 120+ capabilities across 12 UCs
+├── NetShield-Unified-Flows-and-What-If-Scenarios.md   # Operational flows & defensive "What-If" edge cases
+├── NetShield-Sprint-Checklist.md                      # Sprint-by-sprint engineering checklist
 ├── diagrams/
-│   ├── NetShield_Deliverable3_Use_Case_Diagram.png   # 260 DPI pristine use case diagram
-│   └── NetShield_Deliverable3_Diagram.drawio.xml    # Diagrams.net (draw.io) source modeling file
-└── specifications/
-    ├── NetShield_Deliverable3_Complete_12_UseCases.md # Master 12 use cases (two-column slide format)
-    └── Individual_Use_Cases/                        # Individual markdown files for all use cases (UC-01 to UC-12 + UC-07B)
+│   ├── NetShield_Crisp_Diagram.png                    # High-resolution 300 DPI official Deliverable 3 Use Case Diagram
+│   ├── NetShield_Vector_Diagram.pdf                   # Vector PDF of the Deliverable 3 Use Case Diagram
+│   ├── NetShield_Deliverable3_Use_Case_Diagram.png    # Synchronized copy of the official Deliverable 3 diagram
+│   └── NetShield_Deliverable3_Diagram.drawio.xml      # Editable Draw.io XML diagram source
+├── domain_models/
+│   ├── README.md                                      # Deliverable 4 Domain Model & SSD master navigation index
+│   ├── NETSHIELD_MASTER_DOMAIN_SSD_DOSSIER.md         # Consolidated Craig Larman Ch. 9 & 10 domain dossier
+│   └── UC1_DOMAINMODEL_1.md ... UC12_DOMAINMODEL_12.md# Individual Domain Models, Flowcharts & SSDs for UC-01 to UC-12
+├── specifications/
+│   ├── done/                                          # Finalized Deliverable 3 black-box Use Case specifications (12 UCs)
+│   ├── NetShield_Deliverable3_Complete_12_UseCases.md # Consolidated two-column Use Case specification document
+│   └── UC_01_Scan_Network_Devices.md ... UC_12_*.md   # Individual Use Case specification files
+└── resruch Backlog/
+    ├── NETSHIELD_ACADEMIC_RESEARCH_PAPER.md           # Empirical literature synthesis (9 peer-reviewed papers)
+    ├── NETSHIELD_PROBLEM_STATEMENT_AND_FEATURE_MAPPING.md # Core operational blindspots & feature mapping
+    ├── NETSHIELD_NICHE_AND_FEATURES_REPORT.pdf        # Deliverable 1 & 2 research report PDF
+    ├── NETSHIELD_GOOGLE_FORM_SURVEY.md                # Campus user survey & validation findings
+    └── Images_Backlog/                                # Extracted research figures & benchmark tables
 ```
 
 ---
@@ -167,7 +194,7 @@ sequenceDiagram
 ## 🛠️ Technology Stack & Requirements
 
 - **JDK Version:** OpenJDK 21 (LTS) or OpenJDK 17
-- **GUI Framework:** OpenJFX 21
+- **Desktop Interface:** OpenJFX 21
 - **Database Engine:** SQLite 3 via `org.sqlite.JDBC` (WAL mode enabled)
 - **Networking:** Standard `java.net`, `java.nio.channels.SocketChannel`, `com.sun.net.httpserver.HttpServer`
 - **Cryptography:** `java.security.MessageDigest` (SHA-256), `javax.crypto.Cipher` (AES-256-GCM)

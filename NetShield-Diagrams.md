@@ -1,14 +1,17 @@
 # NetShield Architecture & System Diagrams
 
-This document contains the complete diagrammatic model of the **NetShield** system rendered natively using GitHub Flavored Markdown (Mermaid) alongside the primary high-resolution UML Deliverable 3 diagram.
+This document contains the complete diagrammatic model of the **NetShield** system rendered natively using GitHub Flavored Markdown (Mermaid) alongside the official high-resolution UML Deliverable 3 Use Case Diagram.
 
 ---
 
-## 1. Deliverable 3 Use Case Diagram (Official Model)
+## 1. Deliverable 3 Use Case Diagram (Official Report Model)
 
-![NetShield Deliverable 3 Pristine Use Case Diagram](diagrams/NetShield_Deliverable3_Use_Case_Diagram.png)
+<p align="center">
+  <img src="diagrams/NetShield_Crisp_Diagram.png" alt="NetShield Deliverable 3 Official Use Case Diagram" width="760"/>
+</p>
 
-*The raw editable XML modeling file is located at:* [`diagrams/NetShield_Deliverable3_Diagram.drawio.xml`](diagrams/NetShield_Deliverable3_Diagram.drawio.xml)
+*The vector PDF is located at:* [`diagrams/NetShield_Vector_Diagram.pdf`](diagrams/NetShield_Vector_Diagram.pdf)  
+*The editable Draw.io XML modeling file is located at:* [`diagrams/NetShield_Deliverable3_Diagram.drawio.xml`](diagrams/NetShield_Deliverable3_Diagram.drawio.xml)
 
 ---
 
@@ -16,7 +19,7 @@ This document contains the complete diagrammatic model of the **NetShield** syst
 
 ```mermaid
 flowchart TB
-    subgraph T1["Tier 1: Presentation Layer - JavaFX"]
+    subgraph T1["Tier 1: Presentation Layer - Desktop Cockpit & Web Portal"]
         UI_Dash["Admin Cockpit View"]
         UI_Scan["Subnet Scanner Table"]
         UI_Modal["Device Inspector Modal"]
@@ -56,57 +59,55 @@ flowchart TB
 
 ---
 
-## 3. Actor Capability Matrix Diagram
+## 3. Actor Capability Matrix Diagram (12 Canonical Deliverable 3 Use Cases)
 
 ```mermaid
 flowchart LR
     Admin["Network Administrator"]
-    User["User - Student / Device Owner"]
-    OS["OS Network System (System)"]
-    Sec["Security Kernel (System)"]
+    User["User - Student / Faculty"]
+    OS["OS Network System"]
 
-    subgraph SystemBoundary["NetShield LAN Sentinel Boundary"]
+    subgraph SystemBoundary["NetShield System Boundary"]
         UC1(["UC-01: Scan Network Devices"])
-        UC2(["UC-02: Quarantine Rogue Device"])
-        UC3(["UC-03: Profile and Authorize Device"])
-        UC4(["UC-04: Monitor Subnet Traffic"])
-        UC5(["UC-05: Inspect Audit Ledger"])
-        UC6(["UC-06: Export Compliance Report"])
+        UC2(["UC-02: Isolate Rogue Device"])
+        UC3(["UC-03: Authorize Device"])
+        UC4(["UC-04: Detect Suspicious Activity"])
+        UC5(["UC-05: Inspect Security History"])
+        UC6(["UC-06: Generate Security Report"])
         UC7(["UC-07: Claim Device Identity"])
-        UC7B(["UC-07B: Appeal Device Quarantine"])
-        UC8(["UC-08: Log Audit Event"])
-        UC9(["UC-09: Diagnose Network Performance"])
-        UC10(["UC-10: Audit Exposed Ports"])
-        UC11(["UC-11: Broadcast Subnet Notice"])
-        UC12(["UC-12: Diagnose and Remediate Internet Uplink"])
+        UC8(["UC-08: Record Security Event"])
+        UC9(["UC-09: Check Connection Quality"])
+        UC10(["UC-10: Inspect Device Security"])
+        UC11(["UC-11: Send Network Announcement"])
+        UC12(["UC-12: Restore Internet Access"])
     end
 
     Admin --> UC1
+    Admin --> UC2
+    Admin --> UC3
     Admin --> UC4
     Admin --> UC5
+    Admin --> UC10
     Admin --> UC11
     Admin --> UC12
 
     User --> UC7
-    User --> UC7B
     User --> UC9
     User --> UC12
 
-    OS --> UC4
-    OS --> UC1
-
-    Sec --> UC8
+    UC1 --> OS
+    UC4 --> OS
+    UC10 --> OS
+    UC12 --> OS
 
     UC2 -.->|extend| UC1
     UC3 -.->|extend| UC1
     UC10 -.->|extend| UC1
     UC6 -.->|extend| UC5
-    UC7B -.->|extend| UC2
 
     UC2 -.->|include| UC8
     UC10 -.->|include| UC8
     UC12 -.->|include| UC8
-    UC7B -.->|include| UC8
 ```
 
 ---
@@ -125,50 +126,50 @@ stateDiagram-v2
     
     state SoftQuarantine {
         [*] --> CaptivePortalIntercept
-        CaptivePortalIntercept --> AppealSubmitted: Student Submits Proof (UC-07B)
+        CaptivePortalIntercept --> AppealSubmitted: Student Submits Remediation Proof
         AppealSubmitted --> AutomatedProbe: NetShield Runs Re-Verification Probe
         
-        AutomatedProbe --> ProofVerified: Offending Port Closed & Traffic Normal
-        AutomatedProbe --> ProofFailed: Port 445 Open / Traffic Spikes Continue
+        AutomatedProbe --> ProofVerified: Offending Channel Closed and Traffic Normal
+        AutomatedProbe --> ProofFailed: Port 445 Open or Traffic Spikes Continue
     }
 
-    ProofVerified --> Authorized: Ban Lifted, SHA-256 Logged
+    ProofVerified --> Authorized: Isolation Lifted and SHA-256 Logged
     ProofFailed --> StrictBlacklist: Fraudulent Appeal Escalation
 
     state StrictBlacklist {
         [*] --> Layer2DropAllPackets
-        Layer2DropAllPackets --> DisciplinaryEscalation: Incident Pushed to Proctor Cockpit
+        Layer2DropAllPackets --> DisciplinaryEscalation: Incident Pushed to Administrator
     }
 
-    Authorized --> SoftQuarantine: Real-Time Anomaly Flagged (UC-04 / UC-10)
+    Authorized --> SoftQuarantine: Real-Time Anomaly Flagged (UC-04 or UC-10)
     Authorized --> [*]: Device Leaves Subnet
 ```
 
 ---
 
-## 5. Sequence Diagram: Subnet Device Audit (`UC-01`)
+## 5. Sequence Diagram: Subnet Device Scan (`UC-01`)
 
 ```mermaid
 sequenceDiagram
     autonumber
-    actor Admin as Network Administrator
-    participant UI as NetShield Cockpit [JavaFX]
-    participant ScanService as SubnetAuditService
-    participant OS as OS Kernel and ARP Cache
-    participant DB as SQLite Registry
+    actor Admin as "Network Administrator"
+    participant UI as "NetShield Cockpit"
+    participant ScanService as "SubnetAuditService"
+    participant OS as "OS Network System"
+    participant DB as "SQLite Registry"
 
-    Admin->>UI: Selects Scan Subnet and Confirms CIDR [192.168.1.0/24]
+    Admin->>UI: Selects Scan Subnet and Confirms Target Range (192.168.1.0/24)
     UI->>ScanService: executeSubnetSweep(cidr)
     activate ScanService
-    ScanService->>OS: Dispatches parallel ICMP/UDP probes across 254 hosts
-    OS-->>ScanService: Populates OS ARP table with responding MACs
-    ScanService->>OS: Reads ARP table from /proc/net/arp or arp -a
+    ScanService->>OS: Dispatches parallel ICMP and UDP probes across 254 hosts
+    OS-->>ScanService: Populates OS ARP table with responding MAC addresses
+    ScanService->>OS: Reads ARP cache table from OS kernel
     OS-->>ScanService: Returns IP and MAC address pairs
     ScanService->>ScanService: Evaluates Bit-1 of first MAC octet (Randomized vs Physical)
     ScanService->>DB: Upserts discovered records into devices table
     ScanService-->>UI: Emits DiscoveredDeviceList to ObservableList
     deactivate ScanService
-    UI-->>Admin: Renders active device roster, highlights rogue and randomized endpoints
+    UI-->>Admin: Renders active device roster and highlights unknown or randomized endpoints
 ```
 
 ---

@@ -39,13 +39,12 @@ A Product Backlog Item (PBI) is marked as **Done** only when:
 
 ```mermaid
 graph TD
-    EPIC[NetShield Core System] --> E1[Epic 1: Discovery & Hardware Profiling]
-    EPIC --> E2[Epic 2: Access Governance & Rogue Containment]
-    EPIC --> E3[Epic 3: Client Onboarding & Quarantine Dispute]
-    EPIC --> E4[Epic 4: Sentinel Telemetry & Performance Diagnostics]
-    EPIC --> E5[Epic 5: Administrative Broadcast & Advisory]
-    EPIC --> E6[Epic 6: Tamper-Evident Ledger, Backup & Reporting]
-```
+    EPIC["NetShield Core System"] --> E1["Epic 1: Discovery & Hardware Profiling"]
+    EPIC --> E2["Epic 2: Access Governance & Rogue Containment"]
+    EPIC --> E3["Epic 3: Client Onboarding & Quarantine Dispute"]
+    EPIC --> E4["Epic 4: Sentinel Telemetry & Performance Diagnostics"]
+    EPIC --> E5["Epic 5: Administrative Broadcast & Advisory"]
+    EPIC --> E6["Epic 6: Tamper-Evident Ledger, Backup & Reporting"]```
 
 ---
 
