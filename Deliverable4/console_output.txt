@@ -1,0 +1,84 @@
+Category: Faculty
+Employee name: Ahmed
+Job Title: Professor
+Salary: 100000
+Medical Allowance: 30000
+Gross Salary: 120000
+Net Salary: 110000
+Pension: 50000
+
+------------------------------------
+Category: Faculty
+Employee name: Sara
+Job Title: Associate Professor
+Salary: 90000
+Medical Allowance: 25000
+Gross Salary: 105000
+Net Salary: 97000
+Pension: 40000
+
+------------------------------------
+Category: Faculty
+Employee name: Bilal
+Job Title: Assistant Professor
+Salary: 75000
+Medical Allowance: 20000
+Gross Salary: 85000
+Net Salary: 79000
+Pension: 30000
+
+------------------------------------
+Category: Faculty
+Employee name: Fatima
+Job Title: Lecturer
+Salary: 60000
+Medical Allowance: 15000
+Gross Salary: 68000
+Net Salary: 64000
+Pension: 20000
+
+------------------------------------
+Category: Staff
+Employee name: Ali
+Job Title: Sweeper
+Salary: 50000
+Medical Allowance: 15000
+Gross Salary: 55000
+Net Salary: 50000
+Pension: 25000
+
+------------------------------------
+Category: Staff
+Employee name: Usman
+Job Title: Clerk
+Salary: 55000
+Medical Allowance: 16000
+Gross Salary: 61000
+Net Salary: 55000
+Pension: 26000
+
+------------------------------------
+Category: Research Assistant
+Employee name: Hamza
+Job Title: Researcher
+Salary: 80000
+Gross Salary: 84000
+Net Salary: 84000
+
+------------------------------------
+Category: Research Assistant
+Employee name: Zainab
+Job Title: Researcher
+Salary: 70000
+Gross Salary: 72000
+Net Salary: 72000
+
+------------------------------------
+Category: Research Assistant
+Employee name: Hassan
+Job Title: Researcher
+Salary: 85000
+Gross Salary: 91000
+Net Salary: 91000
+
+------------------------------------

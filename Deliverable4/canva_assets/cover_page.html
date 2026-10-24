@@ -1,0 +1,908 @@
+<!DOCTYPE html><html lang='en'><head><meta charset='UTF-8'><title>Cover Page</title><link href='https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700;800&family=Silkscreen:wght@400;700&family=Space+Grotesk:wght@600;700;800&display=swap' rel='stylesheet'><style>
+  @page {
+    size: A4 portrait;
+    margin: 0;
+  }
+  @page land {
+    size: A4 landscape;
+    margin: 0;
+  }
+  .a4-landscape-page {
+    page: land;
+    width: 297mm;
+    height: 210mm;
+    padding: 7mm 10mm 7mm 10mm;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    background: #FFFFFF;
+    page-break-after: always;
+    break-after: page;
+    position: relative;
+    overflow: hidden;
+  }
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+  html, body {
+    width: 210mm;
+    background-color: #FFFFFF;
+    font-family: 'Inter', sans-serif;
+    color: #0A0A0C;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .page-canvas {
+    position: relative;
+    width: 210mm;
+    height: 297mm;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 14mm 15mm 14mm 15mm;
+    background-color: #FFFFFF;
+    background-image:
+      linear-gradient(to right, rgba(23, 0, 209, 0.045) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(23, 0, 209, 0.045) 1px, transparent 1px);
+    background-size: 20px 20px;
+    z-index: 1;
+    page-break-after: always;
+    break-after: page;
+    overflow: hidden;
+  }
+
+  .page-canvas:last-child {
+    page-break-after: auto;
+    break-after: auto;
+  }
+
+  .halftone-top {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 115mm;
+    background: url('file:///home/ahmad-ali/Downloads/myfinalFianl/canva_assets/canva_halftone.svg') no-repeat center top;
+    background-size: cover;
+    opacity: 0.92;
+    z-index: -1;
+    pointer-events: none;
+    transform: scaleY(-1);
+  }
+
+  .halftone-bottom {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 135mm;
+    background: url('file:///home/ahmad-ali/Downloads/myfinalFianl/canva_assets/canva_halftone.svg') no-repeat center bottom;
+    background-size: cover;
+    opacity: 0.96;
+    z-index: -1;
+    pointer-events: none;
+  }
+
+  /* 1. Top University Header */
+  .uni-header-card {
+    background: #FFFFFF;
+    border: 3px solid #0A0A0C;
+    box-shadow: 6px 6px 0px #1700D1;
+    padding: 14px 20px;
+    display: grid;
+    grid-template-columns: 78px 1fr 78px;
+    align-items: center;
+    position: relative;
+    z-index: 5;
+  }
+
+  .uni-logo-wrap {
+    width: 74px;
+    height: 74px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .uni-logo-wrap img {
+    width: 72px;
+    height: 72px;
+    object-fit: contain;
+  }
+
+  .uni-text-center {
+    text-align: center;
+    padding: 0 8px;
+  }
+
+  .uni-name {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 14.5px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    color: #0A0A0C;
+    line-height: 1.25;
+  }
+
+  .uni-campus {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11.5px;
+    font-weight: 700;
+    color: #1700D1;
+    margin-top: 4px;
+    letter-spacing: 0.4px;
+  }
+
+  .uni-dept {
+    font-size: 11px;
+    font-weight: 600;
+    color: #3F3F46;
+    margin-top: 2px;
+    text-transform: uppercase;
+    letter-spacing: 1.1px;
+  }
+
+  .uni-spacer-right {
+    width: 74px;
+    height: 74px;
+  }
+
+  /* 2. Centerpiece Canva Retro OS Window */
+  .retro-window-wrapper {
+    position: relative;
+    margin: 4mm 0;
+    z-index: 5;
+  }
+
+  .canva-pin-icon {
+    position: absolute;
+    top: -26px;
+    left: -18px;
+    width: 78px;
+    height: 82px;
+    z-index: 20;
+    filter: drop-shadow(3px 4px 0px rgba(0,0,0,0.22));
+  }
+
+  .canva-cursor-icon {
+    position: absolute;
+    bottom: -22px;
+    right: -14px;
+    width: 68px;
+    height: 72px;
+    z-index: 20;
+    filter: drop-shadow(3px 4px 0px rgba(0,0,0,0.22));
+  }
+
+  .retro-window {
+    background: #D6D6D6;
+    border-top: 4px solid #F0F0F0;
+    border-left: 4px solid #F0F0F0;
+    border-right: 5px solid #0A0A0C;
+    border-bottom: 5px solid #0A0A0C;
+    box-shadow: 10px 10px 0px rgba(10, 10, 12, 0.9);
+    padding: 6px;
+  }
+
+  .window-titlebar {
+    background: #1700D1;
+    border-top: 3px solid #7A72FF;
+    border-left: 3px solid #7A72FF;
+    border-right: 3px solid #09005C;
+    border-bottom: 3px solid #09005C;
+    padding: 10px 16px;
+    display: grid;
+    grid-template-columns: 90px 1fr 90px;
+    align-items: center;
+    color: #FFFFFF;
+    font-family: 'Space Grotesk', sans-serif;
+  }
+
+  .win-title-center {
+    font-size: 15px;
+    font-weight: 700;
+    color: #C8FF2E;
+    text-align: center;
+    letter-spacing: 1.5px;
+  }
+
+  .win-controls {
+    display: flex;
+    justify-content: flex-end;
+    gap: 5px;
+  }
+
+  .win-btn {
+    width: 20px;
+    height: 20px;
+    background: #C6C6C6;
+    border-top: 2px solid #FFFFFF;
+    border-left: 2px solid #FFFFFF;
+    border-right: 2px solid #0A0A0C;
+    border-bottom: 2px solid #0A0A0C;
+    color: #0A0A0C;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 1;
+  }
+
+  .window-inner-canvas {
+    margin-top: 6px;
+    background: #FAFAFC;
+    border-top: 3px solid #8E8E8E;
+    border-left: 3px solid #8E8E8E;
+    border-right: 3px solid #FFFFFF;
+    border-bottom: 3px solid #FFFFFF;
+    padding: 28px 26px 26px 26px;
+    text-align: center;
+    position: relative;
+  }
+
+  .netshield-hero-brand {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 24px;
+  }
+
+  .netshield-emblem {
+    width: 84px;
+    height: 94px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .netshield-emblem img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+
+  .main-pixel-title {
+    font-family: 'Silkscreen', monospace;
+    font-size: 42px;
+    font-weight: 700;
+    color: #0A0A0C;
+    letter-spacing: 2px;
+    line-height: 1.05;
+    text-transform: uppercase;
+  }
+
+  /* 3 Deliverable Parts Grid inside Window */
+  .parts-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+    margin-top: 6px;
+  }
+
+  .part-card {
+    background: #FFFFFF;
+    border: 2.5px solid #0A0A0C;
+    box-shadow: 4px 4px 0px #1700D1;
+    padding: 18px 12px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    gap: 8px;
+  }
+
+  .part-tag {
+    display: inline-block;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 13px;
+    font-weight: 800;
+    background: #1700D1;
+    color: #FFFFFF;
+    padding: 4px 14px;
+    letter-spacing: 0.8px;
+  }
+
+  .part-title {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 16px;
+    font-weight: 800;
+    color: #0A0A0C;
+  }
+
+  /* 3. Group Members & Live Draw.io Card Row */
+  .bottom-console-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    z-index: 5;
+  }
+
+  .team-console-card {
+    background: #FFFFFF;
+    border: 3px solid #0A0A0C;
+    box-shadow: 7px 7px 0px #0A0A0C;
+    overflow: hidden;
+  }
+
+  .team-console-header {
+    background: #0A0A0C;
+    color: #C8FF2E;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 14px;
+    font-weight: 800;
+    padding: 9px 18px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    letter-spacing: 1.5px;
+  }
+
+  .team-members-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    border-top: 2px solid #0A0A0C;
+  }
+
+  .member-cell {
+    padding: 14px 18px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 5px;
+  }
+
+  .member-cell:first-child {
+    border-right: 2.5px solid #0A0A0C;
+  }
+
+  .member-role {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    font-weight: 700;
+    color: #1700D1;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+  }
+
+  .member-name {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 17px;
+    font-weight: 800;
+    color: #0A0A0C;
+  }
+
+  .member-meta {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 2px;
+  }
+
+  .roll-pill {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    font-weight: 800;
+    background: #1700D1;
+    color: #FFFFFF;
+    padding: 2px 10px;
+    border: 1.5px solid #0A0A0C;
+  }
+
+  .sec-pill {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    font-weight: 700;
+    background: #F4F5F8;
+    color: #0A0A0C;
+    padding: 2px 9px;
+    border: 1.5px solid #0A0A0C;
+  }
+
+  /* Draw.io Workspace Card with Two Buttons */
+  .drawio-card {
+    background: #1700D1;
+    border: 3px solid #0A0A0C;
+    box-shadow: 7px 7px 0px #0A0A0C;
+    padding: 12px 18px;
+    display: grid;
+    grid-template-columns: 58px 1fr auto;
+    align-items: center;
+    gap: 14px;
+    color: #FFFFFF;
+  }
+
+  .drawio-folder-icon {
+    width: 54px;
+    height: 44px;
+    object-fit: contain;
+  }
+
+  .drawio-info {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+  }
+
+  .drawio-label {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 10px;
+    color: #C8FF2E;
+    letter-spacing: 0.6px;
+  }
+
+  .drawio-title {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 13.5px;
+    font-weight: 800;
+    color: #FFFFFF;
+  }
+
+  .drawio-btn-group {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+  }
+
+  .drawio-btn {
+    background: #C8FF2E;
+    color: #0A0A0C;
+    border: 2.5px solid #0A0A0C;
+    box-shadow: 3px 3px 0px #0A0A0C;
+    padding: 8px 11px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10.5px;
+    font-weight: 800;
+    text-decoration: none;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+    white-space: nowrap;
+  }
+
+  /* Bottom Footer Strip */
+  .cover-footer {
+    background: #FFFFFF;
+    border: 2.5px solid #0A0A0C;
+    padding: 7px 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    font-weight: 700;
+    color: #0A0A0C;
+    z-index: 5;
+  }
+
+  /* Inner Document Pages */
+  .a4-page {
+    width: 210mm;
+    height: 297mm;
+    padding: 9mm 12mm 9mm 12mm;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    background: #FFFFFF;
+    page-break-after: always;
+    break-after: page;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .doc-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 2.5px solid #0A0A0C;
+    padding-bottom: 5px;
+    margin-bottom: 6px;
+    flex-shrink: 0;
+  }
+
+  .dh-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .dh-logo {
+    width: 34px;
+    height: 34px;
+    object-fit: contain;
+  }
+
+  .dh-uni {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 12px;
+    font-weight: 800;
+    color: #0A0A0C;
+  }
+
+  .dh-course {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9.5px;
+    font-weight: 600;
+    color: #1700D1;
+  }
+
+  .dh-right {
+    text-align: right;
+  }
+
+  .dh-part {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 11px;
+    font-weight: 800;
+    color: #0A0A0C;
+  }
+
+  .dh-team {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9.5px;
+    font-weight: 600;
+    color: #3F3F46;
+  }
+
+  .section-banner {
+    background: #F4F5F8;
+    border: 2px solid #0A0A0C;
+    box-shadow: 3px 3px 0px #1700D1;
+    padding: 6px 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 7px;
+    flex-shrink: 0;
+  }
+
+  .sb-center {
+    text-align: center;
+    flex: 1;
+  }
+
+  .sb-part-heading {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 13px;
+    font-weight: 800;
+    color: #1700D1;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+  }
+
+  .sb-subtitle {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 11.5px;
+    font-weight: 700;
+    color: #0A0A0C;
+    margin-top: 1px;
+  }
+
+  .sb-link {
+    background: #C8FF2E;
+    color: #0A0A0C;
+    border: 1.5px solid #0A0A0C;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9.5px;
+    font-weight: 800;
+    padding: 4px 9px;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+
+  .diagram-full-box {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-height: 0;
+    overflow: hidden;
+    padding: 2px;
+  }
+
+  .diagram-img-contain {
+    max-width: 100%;
+    max-height: 100%;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+  }
+
+  .content-body {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+  }
+
+  .dir-row {
+    display: grid;
+    grid-template-columns: 1.25fr 0.75fr;
+    gap: 12px;
+    align-items: center;
+    background: #FAFAFC;
+    border: 2px solid #0A0A0C;
+    padding: 8px 12px;
+  }
+
+  .dir-img-box {
+    text-align: center;
+  }
+
+  .dir-img-box img {
+    max-width: 100%;
+    max-height: 48mm;
+    border: 1.5px solid #0A0A0C;
+  }
+
+  .sub-h3 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 12.5px;
+    font-weight: 800;
+    color: #1700D1;
+    margin-bottom: 4px;
+  }
+
+  .body-p {
+    font-size: 10.5px;
+    line-height: 1.4;
+    margin-bottom: 5px;
+  }
+
+  .clean-ul {
+    padding-left: 16px;
+    font-size: 10.5px;
+    line-height: 1.45;
+  }
+
+  .clean-ul li {
+    margin-bottom: 3px;
+  }
+
+  .code-box {
+    background: #F8FAFC;
+    border: 2px solid #0A0A0C;
+    box-shadow: 4px 4px 0px #0A0A0C;
+    font-family: 'JetBrains Mono', monospace;
+    overflow: hidden;
+  }
+
+  .code-44 {
+    padding: 6px 8px;
+    font-size: 7.5px;
+    line-height: 1.22;
+  }
+
+  .code-76 {
+    padding: 7px 10px;
+    font-size: 9.2px;
+    line-height: 1.23;
+  }
+
+  .code-106 {
+    padding: 5px 8px;
+    font-size: 7.4px;
+    line-height: 1.11;
+  }
+
+  .code-119 {
+    padding: 4px 8px;
+    font-size: 6.75px;
+    line-height: 1.07;
+  }
+
+  .code-line {
+    display: flex;
+    white-space: pre;
+  }
+
+  .ln {
+    width: 26px;
+    color: #64748B;
+    text-align: right;
+    padding-right: 7px;
+    user-select: none;
+    border-right: 1px solid #CBD5E1;
+    margin-right: 8px;
+    flex-shrink: 0;
+  }
+
+  .lc {
+    color: #0F172A;
+  }
+
+  .output-gallery {
+    align-items: center;
+    justify-content: center;
+  }
+
+  .out-cap {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10.5px;
+    font-weight: 800;
+    color: #0A0A0C;
+    margin-bottom: 4px;
+    align-self: flex-start;
+  }
+
+  .out-shot {
+    max-width: 92%;
+    max-height: 106mm;
+    object-fit: contain;
+    border: 2px solid #0A0A0C;
+    box-shadow: 4px 4px 0px #1700D1;
+  }
+
+  .qa-card {
+    border: 2.5px solid #0A0A0C;
+    box-shadow: 6px 6px 0px #1700D1;
+    background: #FFFFFF;
+    overflow: hidden;
+  }
+
+  .qa-header {
+    background: #1700D1;
+    color: #FFFFFF;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 13px;
+    font-weight: 800;
+    padding: 8px 14px;
+  }
+
+  .qa-body {
+    padding: 14px 16px;
+    font-size: 11.5px;
+    line-height: 1.55;
+  }
+
+  .qa-block h4 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 12.5px;
+    font-weight: 800;
+    color: #1700D1;
+    margin-bottom: 6px;
+  }
+
+  .qa-block ul {
+    padding-left: 18px;
+  }
+
+  .qa-block li {
+    margin-bottom: 6px;
+  }
+
+  .doc-footer {
+    border-top: 1.5px solid #0A0A0C;
+    padding-top: 5px;
+    margin-top: 5px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9.5px;
+    font-weight: 700;
+    color: #3F3F46;
+    flex-shrink: 0;
+  }
+
+  .footer-link {
+    color: #1700D1;
+    text-decoration: none;
+    font-weight: 800;
+  }
+</style></head><body>
+  <div class="page-canvas">
+    <div class="halftone-top"></div>
+    <div class="halftone-bottom"></div>
+
+    <!-- 1. Top University Header -->
+    <header class="uni-header-card">
+      <div class="uni-logo-wrap">
+        <img src="file:///home/ahmad-ali/Downloads/myfinalFianl/canva_assets/fast_logo.png" alt="FAST NUCES Logo">
+      </div>
+      <div class="uni-text-center">
+        <div class="uni-name">National University of Computer &amp; Emerging Sciences</div>
+        <div class="uni-campus">FAST School of Computing • Islamabad Campus</div>
+        <div class="uni-dept">Department of Computer Science</div>
+      </div>
+      <div class="uni-spacer-right"></div>
+    </header>
+
+    <!-- 2. Centerpiece Canva Retro OS Window -->
+    <section class="retro-window-wrapper">
+      <img src="file:///home/ahmad-ali/Downloads/myfinalFianl/canva_assets/canva_pin.svg" class="canva-pin-icon" alt="Pin">
+      <img src="file:///home/ahmad-ali/Downloads/myfinalFianl/canva_assets/canva_cursor.svg" class="canva-cursor-icon" alt="Cursor">
+
+      <div class="retro-window">
+        <div class="window-titlebar">
+          <div></div>
+          <div class="win-title-center">DELIVERABLE 4</div>
+          <div class="win-controls">
+            <div class="win-btn">_</div>
+            <div class="win-btn">□</div>
+            <div class="win-btn">×</div>
+          </div>
+        </div>
+
+        <div class="window-inner-canvas">
+          <div class="netshield-hero-brand">
+            <a href="https://www.canva.com/d/DDTXvd8Huht7iyq" class="netshield-emblem" style="text-decoration:none;">
+              <img src="file:///home/ahmad-ali/Downloads/myfinalFianl/canva_assets/netshield_canva_logo_transparent.png" alt="NetShield Canva Logo">
+            </a>
+            <h1 class="main-pixel-title">NETSHIELD</h1>
+          </div>
+
+          <div class="parts-grid">
+            <div class="part-card">
+              <span class="part-tag">PART 1</span>
+              <div class="part-title">Domain Model</div>
+            </div>
+            <div class="part-card">
+              <span class="part-tag">PART 2</span>
+              <div class="part-title">System SSD</div>
+            </div>
+            <div class="part-card">
+              <span class="part-tag">PART 3</span>
+              <div class="part-title">Code</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Bottom Console Cards: Group Members + Live Draw.io Links -->
+    <div class="bottom-console-stack">
+      <div class="team-console-card">
+        <div class="team-console-header">
+          <span>SUBMITTED BY</span>
+        </div>
+        <div class="team-members-grid">
+          <div class="member-cell">
+            <span class="member-role">Group Member 01</span>
+            <span class="member-name">Ahmad Ali Shah</span>
+            <div class="member-meta">
+              <span class="roll-pill">25i0817</span>
+              <span class="sec-pill">Section E</span>
+            </div>
+          </div>
+          <div class="member-cell">
+            <span class="member-role">Group Member 02</span>
+            <span class="member-name">Muhammad Osaid Zahid</span>
+            <div class="member-meta">
+              <span class="roll-pill">25i0576</span>
+              <span class="sec-pill">Section E</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="drawio-card">
+        <img src="file:///home/ahmad-ali/Downloads/myfinalFianl/canva_assets/canva_folder.svg" class="drawio-folder-icon" alt="Draw.io Folder">
+        <div class="drawio-info">
+          <span class="drawio-label">PUBLIC DRAW.IO LINKS</span>
+          <span class="drawio-title">Domain Model &amp; System SSD Diagrams</span>
+        </div>
+        <div class="drawio-btn-group">
+          <a href="https://app.diagrams.net/#G1nRwCzrJhfgOZ1Y6eqKLwyh9LTZHH2wgM" class="drawio-btn">DOMAIN MODEL ↗</a>
+          <a href="https://app.diagrams.net/#G1RvNqpo5HQvuI67l3NtzMoTUfMNSAp3Ib" class="drawio-btn">SYSTEM SSD ↗</a>
+        </div>
+      </div>
+
+      <footer class="cover-footer">
+        <span>FAST NUCES ISLAMABAD CAMPUS</span>
+        <span>CS 3004 SOFTWARE DESIGN &amp; ARCHITECTURE</span>
+        <span>FALL 2026</span>
+      </footer>
+    </div>
+  </div>
+</body></html>

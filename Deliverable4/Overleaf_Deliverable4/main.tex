@@ -1,0 +1,253 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[a4paper, top=2.2cm, bottom=1.8cm, left=1.4cm, right=1.4cm, headheight=1.45cm, headsep=10pt]{geometry}
+\usepackage{graphicx}
+\usepackage{pdflscape}
+\usepackage{fancyhdr}
+\usepackage{multirow}
+\usepackage{xcolor}
+\usepackage{listings}
+\usepackage{hyperref}
+\usepackage{tikz}
+\usepackage{float}
+\usepackage{caption}
+
+\pdfcompresslevel=0
+\pdfobjcompresslevel=0
+
+\newcommand{\DomainDrawioURL}{https://app.diagrams.net/#G1nRwCzrJhfgOZ1Y6eqKLwyh9LTZHH2wgM}
+\newcommand{\SSDDrawioURL}{https://app.diagrams.net/#G1RvNqpo5HQvuI67l3NtzMoTUfMNSAp3Ib}
+
+\definecolor{fastblue}{HTML}{1700D1}
+\definecolor{neonlime}{HTML}{C8FF2E}
+\definecolor{jetblack}{HTML}{0A0A0C}
+\definecolor{codebg}{HTML}{F8FAFC}
+\definecolor{codeframe}{HTML}{CBD5E1}
+\definecolor{codecomment}{HTML}{0F766E}
+\definecolor{codekeyword}{HTML}{1700D1}
+\definecolor{codestring}{HTML}{B91C1C}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=fastblue,
+    urlcolor=fastblue,
+    pdftitle={NetShield Deliverable 4},
+    pdfauthor={Ahmad Ali Shah (25i0817) and Muhammad Osaid Zahid (25i0576)}
+}
+
+\lstdefinestyle{javastyle}{
+    language=Java,
+    backgroundcolor=\color{codebg},
+    basicstyle=\ttfamily\footnotesize,
+    keywordstyle=\color{codekeyword}\bfseries,
+    commentstyle=\color{codecomment}\itshape,
+    stringstyle=\color{codestring},
+    numbers=left,
+    numberstyle=\tiny\ttfamily\color{gray},
+    stepnumber=1,
+    numbersep=8pt,
+    showspaces=false,
+    showstringspaces=false,
+    showtabs=false,
+    frame=single,
+    rulecolor=\color{jetblack},
+    framerule=1pt,
+    tabsize=4,
+    captionpos=t,
+    breaklines=true,
+    breakatwhitespace=false,
+    keepspaces=true,
+    columns=flexible
+}
+\lstset{style=javastyle}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{%
+\begin{tabular}{@{}c@{\hspace{7pt}}l@{}}
+\multirow{2}{*}{\includegraphics[width=1.0cm]{images/fast_logo.png}} & {\bfseries\small FAST NUCES, Islamabad Campus}\\
+ & {\footnotesize CS 3004 Software Design \& Architecture | Section E}
+\end{tabular}}
+\fancyhead[R]{%
+\begin{tabular}{@{}r@{}}
+{\bfseries\footnotesize Deliverable 4}\\
+{\footnotesize Ahmad Ali Shah (25i0817) \& M. Osaid Zahid (25i0576)}
+\end{tabular}}
+\fancyfoot[L]{\footnotesize FAST NUCES, Islamabad}
+\fancyfoot[C]{\footnotesize \href{\DomainDrawioURL}{\textbf{[Domain Model Draw.io $\nearrow$]}} \quad \href{\SSDDrawioURL}{\textbf{[System SSD Draw.io $\nearrow$]}}}
+\fancyfoot[R]{\footnotesize Page \thepage}
+\renewcommand{\headrulewidth}{0.8pt}
+\renewcommand{\footrulewidth}{0.5pt}
+
+\begin{document}
+
+% PAGE 1: COVER PAGE
+\newgeometry{top=0cm, bottom=0cm, left=0cm, right=0cm}
+\thispagestyle{empty}
+\noindent
+\begin{tikzpicture}[remember picture, overlay]
+    \node[anchor=north west, inner sep=0pt] at (current page.north west) {%
+        \includegraphics[width=\paperwidth, height=\paperheight]{images/cover_page.pdf}%
+    };
+\end{tikzpicture}
+\clearpage
+\restoregeometry
+
+% PART 1: CONCEPTUAL DOMAIN MODEL
+\begin{landscape}
+\thispagestyle{empty}
+\begin{center}
+    {\Large\bfseries PART 1}\\[2pt]
+    {\normalsize\bfseries Conceptual Domain Model for the NetShield System \quad \href{\DomainDrawioURL}{[Open Domain Model Draw.io $\nearrow$]}}\\[6pt]
+    \includegraphics[width=\linewidth, height=0.88\textheight, keepaspectratio]{images/NetShield_Domain_Model.png}
+\end{center}
+\end{landscape}
+\clearpage
+
+% PART 2: SYSTEM SEQUENCE DIAGRAMS
+\section*{Part 2: System Sequence Diagrams}
+\noindent
+\textbf{Public Draw.io Link:} \href{\SSDDrawioURL}{Open System SSD Diagrams in Draw.io $\nearrow$}
+
+\subsection*{UC 01: Scan Network Devices}
+\begin{center}
+    \includegraphics[width=\textwidth, height=0.80\textheight, keepaspectratio]{images/ssd_01.png}
+\end{center}
+\clearpage
+
+\subsection*{UC 02: Quarantine Rogue Device}
+\begin{center}
+    \includegraphics[width=\textwidth, height=0.85\textheight, keepaspectratio]{images/ssd_02.jpg}
+\end{center}
+\clearpage
+
+\subsection*{UC 03: Authorize Network Device}
+\begin{center}
+    \includegraphics[width=\textwidth, height=0.85\textheight, keepaspectratio]{images/ssd_03.jpg}
+\end{center}
+\clearpage
+
+\subsection*{UC 04: Monitor Subnet Traffic}
+\begin{center}
+    \includegraphics[width=\textwidth, height=0.85\textheight, keepaspectratio]{images/ssd_04.jpg}
+\end{center}
+\clearpage
+
+\subsection*{UC 05: Inspect Audit Ledger}
+\begin{center}
+    \includegraphics[width=\textwidth, height=0.85\textheight, keepaspectratio]{images/ssd_05.jpg}
+\end{center}
+\clearpage
+
+\subsection*{UC 06: Export Compliance Report}
+\begin{center}
+    \includegraphics[width=\textwidth, height=0.85\textheight, keepaspectratio]{images/ssd_06.jpg}
+\end{center}
+\clearpage
+
+\subsection*{UC 07: Claim Device Identity}
+\begin{center}
+    \includegraphics[width=\textwidth, height=0.85\textheight, keepaspectratio]{images/ssd_07.jpg}
+\end{center}
+\clearpage
+
+\subsection*{UC 08: Log Audit Event}
+\begin{center}
+    \includegraphics[width=\textwidth, height=0.85\textheight, keepaspectratio]{images/ssd_08.jpg}
+\end{center}
+\clearpage
+
+\subsection*{UC 09: Diagnose Network Performance}
+\begin{center}
+    \includegraphics[width=\textwidth, height=0.85\textheight, keepaspectratio]{images/ssd_09.jpg}
+\end{center}
+\clearpage
+
+\subsection*{UC 10: Audit Exposed Ports}
+\begin{center}
+    \includegraphics[width=\textwidth, height=0.85\textheight, keepaspectratio]{images/ssd_10.jpg}
+\end{center}
+\clearpage
+
+\subsection*{UC 11: Broadcast Subnet Notice}
+\begin{center}
+    \includegraphics[width=\textwidth, height=0.85\textheight, keepaspectratio]{images/ssd_11.jpg}
+\end{center}
+\clearpage
+
+\subsection*{UC 12: Backup Audit Database}
+\begin{center}
+    \includegraphics[width=\textwidth, height=0.85\textheight, keepaspectratio]{images/ssd_12.jpg}
+\end{center}
+\clearpage
+
+% PART 3: CODE
+\section*{Part 3: Code}
+
+\subsection*{Project Directory Structure}
+The project is organized into two packages inside \texttt{src}:
+\begin{itemize}
+    \item \texttt{employee}: Contains \texttt{Employee.java} (abstract parent class).
+    \item \texttt{Categories}: Contains \texttt{Faculty.java}, \texttt{Staff.java}, and \texttt{ResearchAssistant.java} (child classes).
+    \item \texttt{Main.java}: Stores all employee objects in an \texttt{ArrayList<Employee>} and calls \texttt{display()}.
+\end{itemize}
+
+\begin{center}
+    \includegraphics[width=0.45\textwidth]{images/dir_structure.png}
+\end{center}
+
+\subsection*{Main.java}
+\lstinputlisting[title={\texttt{Main.java}}]{code/Main.java}
+
+\clearpage
+\subsection*{Employee.java}
+\lstinputlisting[title={\texttt{Employee.java}}]{code/Employee.java}
+
+\clearpage
+\subsection*{Faculty.java}
+\lstinputlisting[title={\texttt{Faculty.java}}]{code/Faculty.java}
+
+\clearpage
+\subsection*{Staff.java}
+\lstinputlisting[title={\texttt{Staff.java}}]{code/Staff.java}
+
+\clearpage
+\subsection*{ResearchAssistant.java}
+\lstinputlisting[title={\texttt{ResearchAssistant.java}}]{code/ResearchAssistant.java}
+
+\clearpage
+\subsection*{Program Output}
+\begin{center}
+    \includegraphics[width=0.86\textwidth, height=0.41\textheight, keepaspectratio]{images/output_1.png}
+    
+    \vspace{0.25cm}
+    \includegraphics[width=0.86\textwidth, height=0.41\textheight, keepaspectratio]{images/output_2.png}
+\end{center}
+\clearpage
+
+\begin{center}
+    \includegraphics[width=0.86\textwidth, height=0.35\textheight, keepaspectratio]{images/output_3.png}
+\end{center}
+
+\vspace{0.3cm}
+\subsection*{Question: Describe how you manage override and polymorphism in your Java program.}
+
+\subsubsection*{1. How We Manage Override}
+\begin{itemize}
+    \item In \texttt{Employee.java}, we wrote a base \texttt{public void display()} method that prints the common employee details (\texttt{name}, \texttt{jobtitle}, and \texttt{salary}).
+    \item In \texttt{Faculty.java}, \texttt{Staff.java}, and \texttt{ResearchAssistant.java}, each class extends \texttt{Employee} and defines its own \texttt{public void display()} method with the exact same name and parameters.
+    \item We placed \texttt{@Override} above \texttt{public void display()} in all three child classes. Without \texttt{@Override} there is no issue and with \texttt{@Override} there is no issue, because Java automatically overrides the parent method when the method signature matches, and \texttt{@Override} confirms this at compile time.
+    \item Inside each child class \texttt{display()} method, we call \texttt{super.display()} to print the common fields from \texttt{Employee.java} and then print the extra salary and allowance details of that specific category.
+\end{itemize}
+
+\subsubsection*{2. How We Manage Polymorphism}
+\begin{itemize}
+    \item We made \texttt{Employee.java} an abstract parent class (\texttt{public abstract class Employee}) so it can act as a common reference type for all categories.
+    \item In \texttt{Main.java}, we created one \texttt{ArrayList<Employee> employees = new ArrayList<>();} and stored 4 \texttt{Faculty}, 2 \texttt{Staff}, and 3 \texttt{ResearchAssistant} objects inside it.
+    \item Inside the loop \texttt{for (Employee e : employees)}, calling \texttt{e.display()} runs the overridden \texttt{display()} method of the actual object (\texttt{Faculty}, \texttt{Staff}, or \texttt{ResearchAssistant}) at runtime.
+\end{itemize}
+
+\end{document}

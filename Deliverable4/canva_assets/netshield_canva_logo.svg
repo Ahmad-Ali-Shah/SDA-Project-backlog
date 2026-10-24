@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1264" height="1264" viewBox="0 0 240 240">
+  <!-- Outer Hard Pixel Shadow -->
+  <path d="M128 24 L212 56 L212 124 C212 178 174 214 128 230 C82 214 44 178 44 124 L44 56 Z" fill="#0A0A0C"/>
+  
+  <!-- Main Shield Outer Bevel Frame (Neon Lime #C8FF2E with Black Border) -->
+  <path d="M120 16 L204 48 L204 116 C204 170 166 206 120 222 C74 206 36 170 36 116 L36 48 Z" fill="#C8FF2E" stroke="#0A0A0C" stroke-width="6" stroke-linejoin="miter"/>
+
+  <!-- Inner Shield Core (Canva Royal Blue #1700D1) -->
+  <path d="M120 30 L190 57 L190 115 C190 160 158 191 120 206 C82 191 50 160 50 115 L50 57 Z" fill="#1700D1" stroke="#0A0A0C" stroke-width="5" stroke-linejoin="miter"/>
+
+  <!-- Left Half Subtle Cyber Highlight -->
+  <path d="M120 33 L53 59 L53 115 C53 157 83 187 120 202 Z" fill="#2614E8"/>
+
+  <!-- Retro Pixel Grid Lines inside Shield -->
+  <line x1="66" y1="88" x2="174" y2="88" stroke="#4D3DFF" stroke-width="2" stroke-dasharray="4 4"/>
+  <line x1="66" y1="120" x2="174" y2="120" stroke="#4D3DFF" stroke-width="2" stroke-dasharray="4 4"/>
+  <line x1="66" y1="152" x2="174" y2="152" stroke="#4D3DFF" stroke-width="2" stroke-dasharray="4 4"/>
+  <line x1="120" y1="42" x2="120" y2="196" stroke="#4D3DFF" stroke-width="2" stroke-dasharray="4 4"/>
+
+  <!-- LAN Network Circuit Nodes (Top Left, Top Right, Bottom) -->
+  <line x1="84" y1="76" x2="120" y2="104" stroke="#FFFFFF" stroke-width="4"/>
+  <line x1="156" y1="76" x2="120" y2="104" stroke="#FFFFFF" stroke-width="4"/>
+  <rect x="76" y="68" width="16" height="16" fill="#C8FF2E" stroke="#0A0A0C" stroke-width="3.5"/>
+  <rect x="148" y="68" width="16" height="16" fill="#C8FF2E" stroke="#0A0A0C" stroke-width="3.5"/>
+
+  <!-- Central Cyber Hex Badge & Sentinel Checkmark -->
+  <polygon points="120,76 154,96 154,136 120,156 86,136 86,96" fill="#0A0A0C"/>
+  <polygon points="120,80 150,98 150,134 120,152 90,134 90,98" fill="#FFFFFF" stroke="#0A0A0C" stroke-width="3"/>
+  <path d="M104 116 L115 127 L138 104" fill="none" stroke="#1700D1" stroke-width="8" stroke-linecap="square" stroke-linejoin="miter"/>
+
+  <!-- Bottom Pixel Banner "LAN" Tag -->
+  <rect x="92" y="164" width="56" height="20" fill="#C8FF2E" stroke="#0A0A0C" stroke-width="3.5"/>
+  <rect x="98" y="171" width="6" height="6" fill="#0A0A0C"/>
+  <rect x="117" y="171" width="6" height="6" fill="#1700D1"/>
+  <rect x="136" y="171" width="6" height="6" fill="#0A0A0C"/>
+</svg>

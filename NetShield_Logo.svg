@@ -1,187 +1,36 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 300" width="680" height="300" fill="none">
-  <defs>
-    <style>
-      #Brand_Name_Net { fill: #0F172A; }
-      @media (prefers-color-scheme: dark) {
-        #Brand_Name_Net { fill: #F8FAFC; }
-      }
-    </style>
-    <linearGradient id="shieldOuterGrad" x1="24" y1="16" x2="216" y2="268" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#38BDF8">
-        <animate attributeName="stop-color" values="#38BDF8;#0EA5E9;#10B981;#38BDF8" dur="6s" repeatCount="indefinite"/>
-      </stop>
-      <stop offset="50%" stop-color="#0EA5E9"/>
-      <stop offset="100%" stop-color="#4A154B">
-        <animate attributeName="stop-color" values="#4A154B;#1E3A8A;#4A154B" dur="6s" repeatCount="indefinite"/>
-      </stop>
-    </linearGradient>
+<svg xmlns="http://www.w3.org/2000/svg" width="1264" height="1264" viewBox="0 0 240 240">
+  <!-- Outer Hard Pixel Shadow -->
+  <path d="M128 24 L212 56 L212 124 C212 178 174 214 128 230 C82 214 44 178 44 124 L44 56 Z" fill="#0A0A0C"/>
+  
+  <!-- Main Shield Outer Bevel Frame (Neon Lime #C8FF2E with Black Border) -->
+  <path d="M120 16 L204 48 L204 116 C204 170 166 206 120 222 C74 206 36 170 36 116 L36 48 Z" fill="#C8FF2E" stroke="#0A0A0C" stroke-width="6" stroke-linejoin="miter"/>
 
-    <linearGradient id="shieldInnerGrad" x1="38" y1="30" x2="202" y2="252" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#0B1120"/>
-      <stop offset="100%" stop-color="#1E1B4B"/>
-    </linearGradient>
+  <!-- Inner Shield Core (Canva Royal Blue #1700D1) -->
+  <path d="M120 30 L190 57 L190 115 C190 160 158 191 120 206 C82 191 50 160 50 115 L50 57 Z" fill="#1700D1" stroke="#0A0A0C" stroke-width="5" stroke-linejoin="miter"/>
 
-    <linearGradient id="coreAccentGrad" x1="72" y1="76" x2="168" y2="164" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#38BDF8"/>
-      <stop offset="100%" stop-color="#10B981"/>
-    </linearGradient>
+  <!-- Left Half Subtle Cyber Highlight -->
+  <path d="M120 33 L53 59 L53 115 C53 157 83 187 120 202 Z" fill="#2614E8"/>
 
-    <radialGradient id="radarSweepGrad" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" stop-color="#10B981" stop-opacity="0.35"/>
-      <stop offset="70%" stop-color="#38BDF8" stop-opacity="0.12"/>
-      <stop offset="100%" stop-color="#38BDF8" stop-opacity="0"/>
-    </radialGradient>
+  <!-- Retro Pixel Grid Lines inside Shield -->
+  <line x1="66" y1="88" x2="174" y2="88" stroke="#4D3DFF" stroke-width="2" stroke-dasharray="4 4"/>
+  <line x1="66" y1="120" x2="174" y2="120" stroke="#4D3DFF" stroke-width="2" stroke-dasharray="4 4"/>
+  <line x1="66" y1="152" x2="174" y2="152" stroke="#4D3DFF" stroke-width="2" stroke-dasharray="4 4"/>
+  <line x1="120" y1="42" x2="120" y2="196" stroke="#4D3DFF" stroke-width="2" stroke-dasharray="4 4"/>
 
-    <filter id="neonGlow" x="-30%" y="-30%" width="160%" height="160%">
-      <feGaussianBlur stdDeviation="3.5" result="blur"/>
-      <feComposite in="SourceGraphic" in2="blur" operator="over"/>
-    </filter>
-  </defs>
+  <!-- LAN Network Circuit Nodes (Top Left, Top Right, Bottom) -->
+  <line x1="84" y1="76" x2="120" y2="104" stroke="#FFFFFF" stroke-width="4"/>
+  <line x1="156" y1="76" x2="120" y2="104" stroke="#FFFFFF" stroke-width="4"/>
+  <rect x="76" y="68" width="16" height="16" fill="#C8FF2E" stroke="#0A0A0C" stroke-width="3.5"/>
+  <rect x="148" y="68" width="16" height="16" fill="#C8FF2E" stroke="#0A0A0C" stroke-width="3.5"/>
 
-  <!-- ==================== 1. ANIMATED SHIELD ICON MARK ==================== -->
-  <g id="NetShield_Logo_Mark" transform="translate(36, 10)">
-    <!-- Outer Hexagonal-Crest Shield -->
-    <path id="Shield_Outer_Frame"
-          d="M120 16 L216 54 V138 C216 202 175 248 120 268 C65 248 24 202 24 138 V54 L120 16 Z"
-          fill="url(#shieldOuterGrad)"/>
+  <!-- Central Cyber Hex Badge & Sentinel Checkmark -->
+  <polygon points="120,76 154,96 154,136 120,156 86,136 86,96" fill="#0A0A0C"/>
+  <polygon points="120,80 150,98 150,134 120,152 90,134 90,98" fill="#FFFFFF" stroke="#0A0A0C" stroke-width="3"/>
+  <path d="M104 116 L115 127 L138 104" fill="none" stroke="#1700D1" stroke-width="8" stroke-linecap="square" stroke-linejoin="miter"/>
 
-    <!-- Inner Obsidian Shield -->
-    <path id="Shield_Inner_Core"
-          d="M120 30 L202 64 V136 C202 192 166 233 120 252 C74 233 38 192 38 136 V64 L120 30 Z"
-          fill="url(#shieldInnerGrad)"
-          stroke="#38BDF8"
-          stroke-width="2"
-          stroke-opacity="0.5">
-      <animate attributeName="stroke-opacity" values="0.35;0.85;0.35" dur="3s" repeatCount="indefinite"/>
-    </path>
-
-    <!-- Subtle Vertical Center Rib -->
-    <path id="Shield_Center_Division"
-          d="M120 34 V248"
-          stroke="#38BDF8"
-          stroke-width="1.5"
-          stroke-opacity="0.2"/>
-
-    <!-- Expanding Sonar Pulse Wave -->
-    <circle id="Sonar_Pulse_Wave" cx="120" cy="134" r="14" stroke="#10B981" stroke-width="2" fill="none">
-      <animate attributeName="r" values="12;64" dur="2.6s" repeatCount="indefinite"/>
-      <animate attributeName="stroke-opacity" values="0.9;0" dur="2.6s" repeatCount="indefinite"/>
-      <animate attributeName="stroke-width" values="2.5;0.5" dur="2.6s" repeatCount="indefinite"/>
-    </circle>
-
-    <!-- Rotating Outer Dashed Radar Ring -->
-    <circle id="Radar_Outer_Ring"
-            cx="120" cy="134" r="54"
-            stroke="#38BDF8"
-            stroke-width="2"
-            stroke-opacity="0.45"
-            stroke-dasharray="8 6">
-      <animateTransform attributeName="transform"
-                        type="rotate"
-                        from="0 120 134"
-                        to="360 120 134"
-                        dur="10s"
-                        repeatCount="indefinite"/>
-    </circle>
-
-    <!-- Counter-Rotating Inner Radar Ring -->
-    <circle id="Radar_Inner_Ring"
-            cx="120" cy="134" r="34"
-            stroke="url(#coreAccentGrad)"
-            stroke-width="2.5"
-            stroke-opacity="0.85"
-            stroke-dasharray="32 10">
-      <animateTransform attributeName="transform"
-                        type="rotate"
-                        from="360 120 134"
-                        to="0 120 134"
-                        dur="6s"
-                        repeatCount="indefinite"/>
-    </circle>
-
-    <!-- Rotating Radar Sweep Wedge -->
-    <g id="Radar_Scanner_Sweep">
-      <path d="M120 134 L120 76 A58 58 0 0 1 170 105 Z" fill="url(#radarSweepGrad)"/>
-      <animateTransform attributeName="transform"
-                        type="rotate"
-                        from="0 120 134"
-                        to="360 120 134"
-                        dur="3.2s"
-                        repeatCount="indefinite"/>
-    </g>
-
-    <!-- Network Topology Links Inside Shield -->
-    <g id="Sentinel_Topology_Nodes" stroke="url(#coreAccentGrad)" stroke-width="3" stroke-linecap="round">
-      <line x1="120" y1="134" x2="120" y2="76"/>
-      <line x1="120" y1="134" x2="72" y2="164"/>
-      <line x1="120" y1="134" x2="168" y2="164"/>
-      <line x1="120" y1="76" x2="168" y2="106"/>
-      <line x1="120" y1="76" x2="72" y2="106"/>
-    </g>
-
-    <!-- Animated Data Packets Flowing Along Links -->
-    <g id="Animated_Packet_Pulses" fill="#38BDF8" filter="url(#neonGlow)">
-      <!-- Pulse 1: Center to Top Gateway -->
-      <circle r="3" fill="#A7F3D0">
-        <animate attributeName="cx" values="120;120" dur="1.6s" repeatCount="indefinite"/>
-        <animate attributeName="cy" values="134;76" dur="1.6s" repeatCount="indefinite"/>
-        <animate attributeName="opacity" values="1;0.2" dur="1.6s" repeatCount="indefinite"/>
-      </circle>
-      <!-- Pulse 2: Center to Bottom Left -->
-      <circle r="3" fill="#34D399">
-        <animate attributeName="cx" values="120;72" dur="1.8s" begin="0.4s" repeatCount="indefinite"/>
-        <animate attributeName="cy" values="134;164" dur="1.8s" begin="0.4s" repeatCount="indefinite"/>
-        <animate attributeName="opacity" values="1;0.2" dur="1.8s" begin="0.4s" repeatCount="indefinite"/>
-      </circle>
-      <!-- Pulse 3: Center to Bottom Right -->
-      <circle r="3" fill="#34D399">
-        <animate attributeName="cx" values="120;168" dur="1.8s" begin="0.9s" repeatCount="indefinite"/>
-        <animate attributeName="cy" values="134;164" dur="1.8s" begin="0.9s" repeatCount="indefinite"/>
-        <animate attributeName="opacity" values="1;0.2" dur="1.8s" begin="0.9s" repeatCount="indefinite"/>
-      </circle>
-      <!-- Pulse 4: Gateway to Top Left & Right -->
-      <circle r="2.5" fill="#38BDF8">
-        <animate attributeName="cx" values="120;72" dur="1.5s" begin="0.6s" repeatCount="indefinite"/>
-        <animate attributeName="cy" values="76;106" dur="1.5s" begin="0.6s" repeatCount="indefinite"/>
-      </circle>
-      <circle r="2.5" fill="#38BDF8">
-        <animate attributeName="cx" values="120;168" dur="1.5s" begin="0.6s" repeatCount="indefinite"/>
-        <animate attributeName="cy" values="76;106" dur="1.5s" begin="0.6s" repeatCount="indefinite"/>
-      </circle>
-    </g>
-
-    <!-- Node Endpoints -->
-    <g id="Sentinel_Endpoints" filter="url(#neonGlow)">
-      <!-- Center Sentinel Hub -->
-      <circle id="Node_Sentinel_Core" cx="120" cy="134" r="10" fill="#10B981" stroke="#0F172A" stroke-width="3">
-        <animate attributeName="r" values="9.5;12;9.5" dur="2s" repeatCount="indefinite"/>
-      </circle>
-      <!-- Top Gateway Node -->
-      <circle id="Node_Gateway" cx="120" cy="76" r="7" fill="#38BDF8">
-        <animate attributeName="r" values="6.5;8.5;6.5" dur="2.2s" repeatCount="indefinite"/>
-      </circle>
-      <!-- Left Upper Endpoint -->
-      <circle id="Node_Host_LeftTop" cx="72" cy="106" r="5.5" fill="#38BDF8">
-        <animate attributeName="opacity" values="0.6;1;0.6" dur="1.8s" repeatCount="indefinite"/>
-      </circle>
-      <!-- Right Upper Endpoint -->
-      <circle id="Node_Host_RightTop" cx="168" cy="106" r="5.5" fill="#38BDF8">
-        <animate attributeName="opacity" values="1;0.6;1" dur="1.8s" repeatCount="indefinite"/>
-      </circle>
-      <!-- Left Lower Endpoint -->
-      <circle id="Node_Host_LeftBot" cx="72" cy="164" r="6" fill="#10B981">
-        <animate attributeName="r" values="5.5;7.2;5.5" dur="2.4s" repeatCount="indefinite"/>
-      </circle>
-      <!-- Right Lower Endpoint -->
-      <circle id="Node_Host_RightBot" cx="168" cy="164" r="6" fill="#10B981">
-        <animate attributeName="r" values="7.2;5.5;7.2" dur="2.4s" repeatCount="indefinite"/>
-      </circle>
-    </g>
-  </g>
-
-  <!-- ==================== 2. CLEAN BRAND WORDMARK ==================== -->
-  <g id="NetShield_Brand_Wordmark" transform="translate(290, 112)">
-    <text id="Brand_Name_Net" x="0" y="62" fill="#0F172A" font-family="Inter, system-ui, sans-serif" font-size="76" font-weight="800" letter-spacing="-2">Net</text>
-    <text id="Brand_Name_Shield" x="132" y="62" fill="#0EA5E9" font-family="Inter, system-ui, sans-serif" font-size="76" font-weight="800" letter-spacing="-2">Shield</text>
-  </g>
+  <!-- Bottom Pixel Banner "LAN" Tag -->
+  <rect x="92" y="164" width="56" height="20" fill="#C8FF2E" stroke="#0A0A0C" stroke-width="3.5"/>
+  <rect x="98" y="171" width="6" height="6" fill="#0A0A0C"/>
+  <rect x="117" y="171" width="6" height="6" fill="#1700D1"/>
+  <rect x="136" y="171" width="6" height="6" fill="#0A0A0C"/>
 </svg>

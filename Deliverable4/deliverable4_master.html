@@ -1,0 +1,2259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>25i-0817_25i-0576_SectionE</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700;800&family=Silkscreen:wght@400;700&family=Space+Grotesk:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+
+  @page {
+    size: A4 portrait;
+    margin: 0;
+  }
+  @page land {
+    size: A4 landscape;
+    margin: 0;
+  }
+  .a4-landscape-page {
+    page: land;
+    width: 297mm;
+    height: 210mm;
+    padding: 7mm 10mm 7mm 10mm;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    background: #FFFFFF;
+    page-break-after: always;
+    break-after: page;
+    position: relative;
+    overflow: hidden;
+  }
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+  html, body {
+    width: 210mm;
+    background-color: #FFFFFF;
+    font-family: 'Inter', sans-serif;
+    color: #0A0A0C;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .page-canvas {
+    position: relative;
+    width: 210mm;
+    height: 297mm;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 14mm 15mm 14mm 15mm;
+    background-color: #FFFFFF;
+    background-image:
+      linear-gradient(to right, rgba(23, 0, 209, 0.045) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(23, 0, 209, 0.045) 1px, transparent 1px);
+    background-size: 20px 20px;
+    z-index: 1;
+    page-break-after: always;
+    break-after: page;
+    overflow: hidden;
+  }
+
+  .page-canvas:last-child {
+    page-break-after: auto;
+    break-after: auto;
+  }
+
+  .halftone-top {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 115mm;
+    background: url('file:///home/ahmad-ali/Downloads/myfinalFianl/canva_assets/canva_halftone.svg') no-repeat center top;
+    background-size: cover;
+    opacity: 0.92;
+    z-index: -1;
+    pointer-events: none;
+    transform: scaleY(-1);
+  }
+
+  .halftone-bottom {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 135mm;
+    background: url('file:///home/ahmad-ali/Downloads/myfinalFianl/canva_assets/canva_halftone.svg') no-repeat center bottom;
+    background-size: cover;
+    opacity: 0.96;
+    z-index: -1;
+    pointer-events: none;
+  }
+
+  /* 1. Top University Header */
+  .uni-header-card {
+    background: #FFFFFF;
+    border: 3px solid #0A0A0C;
+    box-shadow: 6px 6px 0px #1700D1;
+    padding: 14px 20px;
+    display: grid;
+    grid-template-columns: 78px 1fr 78px;
+    align-items: center;
+    position: relative;
+    z-index: 5;
+  }
+
+  .uni-logo-wrap {
+    width: 74px;
+    height: 74px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .uni-logo-wrap img {
+    width: 72px;
+    height: 72px;
+    object-fit: contain;
+  }
+
+  .uni-text-center {
+    text-align: center;
+    padding: 0 8px;
+  }
+
+  .uni-name {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 14.5px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    color: #0A0A0C;
+    line-height: 1.25;
+  }
+
+  .uni-campus {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11.5px;
+    font-weight: 700;
+    color: #1700D1;
+    margin-top: 4px;
+    letter-spacing: 0.4px;
+  }
+
+  .uni-dept {
+    font-size: 11px;
+    font-weight: 600;
+    color: #3F3F46;
+    margin-top: 2px;
+    text-transform: uppercase;
+    letter-spacing: 1.1px;
+  }
+
+  .uni-spacer-right {
+    width: 74px;
+    height: 74px;
+  }
+
+  /* 2. Centerpiece Canva Retro OS Window */
+  .retro-window-wrapper {
+    position: relative;
+    margin: 4mm 0;
+    z-index: 5;
+  }
+
+  .canva-pin-icon {
+    position: absolute;
+    top: -26px;
+    left: -18px;
+    width: 78px;
+    height: 82px;
+    z-index: 20;
+    filter: drop-shadow(3px 4px 0px rgba(0,0,0,0.22));
+  }
+
+  .canva-cursor-icon {
+    position: absolute;
+    bottom: -22px;
+    right: -14px;
+    width: 68px;
+    height: 72px;
+    z-index: 20;
+    filter: drop-shadow(3px 4px 0px rgba(0,0,0,0.22));
+  }
+
+  .retro-window {
+    background: #D6D6D6;
+    border-top: 4px solid #F0F0F0;
+    border-left: 4px solid #F0F0F0;
+    border-right: 5px solid #0A0A0C;
+    border-bottom: 5px solid #0A0A0C;
+    box-shadow: 10px 10px 0px rgba(10, 10, 12, 0.9);
+    padding: 6px;
+  }
+
+  .window-titlebar {
+    background: #1700D1;
+    border-top: 3px solid #7A72FF;
+    border-left: 3px solid #7A72FF;
+    border-right: 3px solid #09005C;
+    border-bottom: 3px solid #09005C;
+    padding: 10px 16px;
+    display: grid;
+    grid-template-columns: 90px 1fr 90px;
+    align-items: center;
+    color: #FFFFFF;
+    font-family: 'Space Grotesk', sans-serif;
+  }
+
+  .win-title-center {
+    font-size: 15px;
+    font-weight: 700;
+    color: #C8FF2E;
+    text-align: center;
+    letter-spacing: 1.5px;
+  }
+
+  .win-controls {
+    display: flex;
+    justify-content: flex-end;
+    gap: 5px;
+  }
+
+  .win-btn {
+    width: 20px;
+    height: 20px;
+    background: #C6C6C6;
+    border-top: 2px solid #FFFFFF;
+    border-left: 2px solid #FFFFFF;
+    border-right: 2px solid #0A0A0C;
+    border-bottom: 2px solid #0A0A0C;
+    color: #0A0A0C;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 1;
+  }
+
+  .window-inner-canvas {
+    margin-top: 6px;
+    background: #FAFAFC;
+    border-top: 3px solid #8E8E8E;
+    border-left: 3px solid #8E8E8E;
+    border-right: 3px solid #FFFFFF;
+    border-bottom: 3px solid #FFFFFF;
+    padding: 28px 26px 26px 26px;
+    text-align: center;
+    position: relative;
+  }
+
+  .netshield-hero-brand {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 24px;
+  }
+
+  .netshield-emblem {
+    width: 84px;
+    height: 94px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .netshield-emblem img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+
+  .main-pixel-title {
+    font-family: 'Silkscreen', monospace;
+    font-size: 42px;
+    font-weight: 700;
+    color: #0A0A0C;
+    letter-spacing: 2px;
+    line-height: 1.05;
+    text-transform: uppercase;
+  }
+
+  /* 3 Deliverable Parts Grid inside Window */
+  .parts-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+    margin-top: 6px;
+  }
+
+  .part-card {
+    background: #FFFFFF;
+    border: 2.5px solid #0A0A0C;
+    box-shadow: 4px 4px 0px #1700D1;
+    padding: 18px 12px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    gap: 8px;
+  }
+
+  .part-tag {
+    display: inline-block;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 13px;
+    font-weight: 800;
+    background: #1700D1;
+    color: #FFFFFF;
+    padding: 4px 14px;
+    letter-spacing: 0.8px;
+  }
+
+  .part-title {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 16px;
+    font-weight: 800;
+    color: #0A0A0C;
+  }
+
+  /* 3. Group Members & Live Draw.io Card Row */
+  .bottom-console-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    z-index: 5;
+  }
+
+  .team-console-card {
+    background: #FFFFFF;
+    border: 3px solid #0A0A0C;
+    box-shadow: 7px 7px 0px #0A0A0C;
+    overflow: hidden;
+  }
+
+  .team-console-header {
+    background: #0A0A0C;
+    color: #C8FF2E;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 14px;
+    font-weight: 800;
+    padding: 9px 18px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    letter-spacing: 1.5px;
+  }
+
+  .team-members-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    border-top: 2px solid #0A0A0C;
+  }
+
+  .member-cell {
+    padding: 14px 18px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 5px;
+  }
+
+  .member-cell:first-child {
+    border-right: 2.5px solid #0A0A0C;
+  }
+
+  .member-role {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    font-weight: 700;
+    color: #1700D1;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+  }
+
+  .member-name {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 17px;
+    font-weight: 800;
+    color: #0A0A0C;
+  }
+
+  .member-meta {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 2px;
+  }
+
+  .roll-pill {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    font-weight: 800;
+    background: #1700D1;
+    color: #FFFFFF;
+    padding: 2px 10px;
+    border: 1.5px solid #0A0A0C;
+  }
+
+  .sec-pill {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    font-weight: 700;
+    background: #F4F5F8;
+    color: #0A0A0C;
+    padding: 2px 9px;
+    border: 1.5px solid #0A0A0C;
+  }
+
+  /* Draw.io Workspace Card with Two Buttons */
+  .drawio-card {
+    background: #1700D1;
+    border: 3px solid #0A0A0C;
+    box-shadow: 7px 7px 0px #0A0A0C;
+    padding: 12px 18px;
+    display: grid;
+    grid-template-columns: 58px 1fr auto;
+    align-items: center;
+    gap: 14px;
+    color: #FFFFFF;
+  }
+
+  .drawio-folder-icon {
+    width: 54px;
+    height: 44px;
+    object-fit: contain;
+  }
+
+  .drawio-info {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+  }
+
+  .drawio-label {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 10px;
+    color: #C8FF2E;
+    letter-spacing: 0.6px;
+  }
+
+  .drawio-title {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 13.5px;
+    font-weight: 800;
+    color: #FFFFFF;
+  }
+
+  .drawio-btn-group {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+  }
+
+  .drawio-btn {
+    background: #C8FF2E;
+    color: #0A0A0C;
+    border: 2.5px solid #0A0A0C;
+    box-shadow: 3px 3px 0px #0A0A0C;
+    padding: 8px 11px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10.5px;
+    font-weight: 800;
+    text-decoration: none;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+    white-space: nowrap;
+  }
+
+  /* Bottom Footer Strip */
+  .cover-footer {
+    background: #FFFFFF;
+    border: 2.5px solid #0A0A0C;
+    padding: 7px 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    font-weight: 700;
+    color: #0A0A0C;
+    z-index: 5;
+  }
+
+  /* Inner Document Pages */
+  .a4-page {
+    width: 210mm;
+    height: 297mm;
+    padding: 9mm 12mm 9mm 12mm;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    background: #FFFFFF;
+    page-break-after: always;
+    break-after: page;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .doc-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 2.5px solid #0A0A0C;
+    padding-bottom: 5px;
+    margin-bottom: 6px;
+    flex-shrink: 0;
+  }
+
+  .dh-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .dh-logo {
+    width: 34px;
+    height: 34px;
+    object-fit: contain;
+  }
+
+  .dh-uni {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 12px;
+    font-weight: 800;
+    color: #0A0A0C;
+  }
+
+  .dh-course {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9.5px;
+    font-weight: 600;
+    color: #1700D1;
+  }
+
+  .dh-right {
+    text-align: right;
+  }
+
+  .dh-part {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 11px;
+    font-weight: 800;
+    color: #0A0A0C;
+  }
+
+  .dh-team {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9.5px;
+    font-weight: 600;
+    color: #3F3F46;
+  }
+
+  .section-banner {
+    background: #F4F5F8;
+    border: 2px solid #0A0A0C;
+    box-shadow: 3px 3px 0px #1700D1;
+    padding: 6px 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 7px;
+    flex-shrink: 0;
+  }
+
+  .sb-center {
+    text-align: center;
+    flex: 1;
+  }
+
+  .sb-part-heading {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 13px;
+    font-weight: 800;
+    color: #1700D1;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+  }
+
+  .sb-subtitle {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 11.5px;
+    font-weight: 700;
+    color: #0A0A0C;
+    margin-top: 1px;
+  }
+
+  .sb-link {
+    background: #C8FF2E;
+    color: #0A0A0C;
+    border: 1.5px solid #0A0A0C;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9.5px;
+    font-weight: 800;
+    padding: 4px 9px;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+
+  .diagram-full-box {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-height: 0;
+    overflow: hidden;
+    padding: 2px;
+  }
+
+  .diagram-img-contain {
+    max-width: 100%;
+    max-height: 100%;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+  }
+
+  .content-body {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+  }
+
+  .dir-row {
+    display: grid;
+    grid-template-columns: 1.25fr 0.75fr;
+    gap: 12px;
+    align-items: center;
+    background: #FAFAFC;
+    border: 2px solid #0A0A0C;
+    padding: 8px 12px;
+  }
+
+  .dir-img-box {
+    text-align: center;
+  }
+
+  .dir-img-box img {
+    max-width: 100%;
+    max-height: 48mm;
+    border: 1.5px solid #0A0A0C;
+  }
+
+  .sub-h3 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 12.5px;
+    font-weight: 800;
+    color: #1700D1;
+    margin-bottom: 4px;
+  }
+
+  .body-p {
+    font-size: 10.5px;
+    line-height: 1.4;
+    margin-bottom: 5px;
+  }
+
+  .clean-ul {
+    padding-left: 16px;
+    font-size: 10.5px;
+    line-height: 1.45;
+  }
+
+  .clean-ul li {
+    margin-bottom: 3px;
+  }
+
+  .code-box {
+    background: #F8FAFC;
+    border: 2px solid #0A0A0C;
+    box-shadow: 4px 4px 0px #0A0A0C;
+    font-family: 'JetBrains Mono', monospace;
+    overflow: hidden;
+  }
+
+  .code-44 {
+    padding: 6px 8px;
+    font-size: 7.5px;
+    line-height: 1.22;
+  }
+
+  .code-76 {
+    padding: 7px 10px;
+    font-size: 9.2px;
+    line-height: 1.23;
+  }
+
+  .code-106 {
+    padding: 5px 8px;
+    font-size: 7.4px;
+    line-height: 1.11;
+  }
+
+  .code-119 {
+    padding: 4px 8px;
+    font-size: 6.75px;
+    line-height: 1.07;
+  }
+
+  .code-line {
+    display: flex;
+    white-space: pre;
+  }
+
+  .ln {
+    width: 26px;
+    color: #64748B;
+    text-align: right;
+    padding-right: 7px;
+    user-select: none;
+    border-right: 1px solid #CBD5E1;
+    margin-right: 8px;
+    flex-shrink: 0;
+  }
+
+  .lc {
+    color: #0F172A;
+  }
+
+  .output-gallery {
+    align-items: center;
+    justify-content: center;
+  }
+
+  .out-cap {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10.5px;
+    font-weight: 800;
+    color: #0A0A0C;
+    margin-bottom: 4px;
+    align-self: flex-start;
+  }
+
+  .out-shot {
+    max-width: 92%;
+    max-height: 106mm;
+    object-fit: contain;
+    border: 2px solid #0A0A0C;
+    box-shadow: 4px 4px 0px #1700D1;
+  }
+
+  .qa-card {
+    border: 2.5px solid #0A0A0C;
+    box-shadow: 6px 6px 0px #1700D1;
+    background: #FFFFFF;
+    overflow: hidden;
+  }
+
+  .qa-header {
+    background: #1700D1;
+    color: #FFFFFF;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 13px;
+    font-weight: 800;
+    padding: 8px 14px;
+  }
+
+  .qa-body {
+    padding: 14px 16px;
+    font-size: 11.5px;
+    line-height: 1.55;
+  }
+
+  .qa-block h4 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 12.5px;
+    font-weight: 800;
+    color: #1700D1;
+    margin-bottom: 6px;
+  }
+
+  .qa-block ul {
+    padding-left: 18px;
+  }
+
+  .qa-block li {
+    margin-bottom: 6px;
+  }
+
+  .doc-footer {
+    border-top: 1.5px solid #0A0A0C;
+    padding-top: 5px;
+    margin-top: 5px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9.5px;
+    font-weight: 700;
+    color: #3F3F46;
+    flex-shrink: 0;
+  }
+
+  .footer-link {
+    color: #1700D1;
+    text-decoration: none;
+    font-weight: 800;
+  }
+
+</style>
+</head>
+<body>
+
+  <div class="page-canvas">
+    <div class="halftone-top"></div>
+    <div class="halftone-bottom"></div>
+
+    <!-- 1. Top University Header -->
+    <header class="uni-header-card">
+      <div class="uni-logo-wrap">
+        <img src="file:///home/ahmad-ali/Downloads/myfinalFianl/canva_assets/fast_logo.png" alt="FAST NUCES Logo">
+      </div>
+      <div class="uni-text-center">
+        <div class="uni-name">National University of Computer &amp; Emerging Sciences</div>
+        <div class="uni-campus">FAST School of Computing • Islamabad Campus</div>
+        <div class="uni-dept">Department of Computer Science</div>
+      </div>
+      <div class="uni-spacer-right"></div>
+    </header>
+
+    <!-- 2. Centerpiece Canva Retro OS Window -->
+    <section class="retro-window-wrapper">
+      <img src="file:///home/ahmad-ali/Downloads/myfinalFianl/canva_assets/canva_pin.svg" class="canva-pin-icon" alt="Pin">
+      <img src="file:///home/ahmad-ali/Downloads/myfinalFianl/canva_assets/canva_cursor.svg" class="canva-cursor-icon" alt="Cursor">
+
+      <div class="retro-window">
+        <div class="window-titlebar">
+          <div></div>
+          <div class="win-title-center">DELIVERABLE 4</div>
+          <div class="win-controls">
+            <div class="win-btn">_</div>
+            <div class="win-btn">□</div>
+            <div class="win-btn">×</div>
+          </div>
+        </div>
+
+        <div class="window-inner-canvas">
+          <div class="netshield-hero-brand">
+            <a href="https://www.canva.com/d/DDTXvd8Huht7iyq" class="netshield-emblem" style="text-decoration:none;">
+              <img src="file:///home/ahmad-ali/Downloads/myfinalFianl/canva_assets/netshield_canva_logo_transparent.png" alt="NetShield Canva Logo">
+            </a>
+            <h1 class="main-pixel-title">NETSHIELD</h1>
+          </div>
+
+          <div class="parts-grid">
+            <div class="part-card">
+              <span class="part-tag">PART 1</span>
+              <div class="part-title">Domain Model</div>
+            </div>
+            <div class="part-card">
+              <span class="part-tag">PART 2</span>
+              <div class="part-title">System SSD</div>
+            </div>
+            <div class="part-card">
+              <span class="part-tag">PART 3</span>
+              <div class="part-title">Code</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Bottom Console Cards: Group Members + Live Draw.io Links -->
+    <div class="bottom-console-stack">
+      <div class="team-console-card">
+        <div class="team-console-header">
+          <span>SUBMITTED BY</span>
+        </div>
+        <div class="team-members-grid">
+          <div class="member-cell">
+            <span class="member-role">Group Member 01</span>
+            <span class="member-name">Ahmad Ali Shah</span>
+            <div class="member-meta">
+              <span class="roll-pill">25i0817</span>
+              <span class="sec-pill">Section E</span>
+            </div>
+          </div>
+          <div class="member-cell">
+            <span class="member-role">Group Member 02</span>
+            <span class="member-name">Muhammad Osaid Zahid</span>
+            <div class="member-meta">
+              <span class="roll-pill">25i0576</span>
+              <span class="sec-pill">Section E</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="drawio-card">
+        <img src="file:///home/ahmad-ali/Downloads/myfinalFianl/canva_assets/canva_folder.svg" class="drawio-folder-icon" alt="Draw.io Folder">
+        <div class="drawio-info">
+          <span class="drawio-label">PUBLIC DRAW.IO LINKS</span>
+          <span class="drawio-title">Domain Model &amp; System SSD Diagrams</span>
+        </div>
+        <div class="drawio-btn-group">
+          <a href="https://app.diagrams.net/#G1nRwCzrJhfgOZ1Y6eqKLwyh9LTZHH2wgM" class="drawio-btn">DOMAIN MODEL ↗</a>
+          <a href="https://app.diagrams.net/#G1RvNqpo5HQvuI67l3NtzMoTUfMNSAp3Ib" class="drawio-btn">SYSTEM SSD ↗</a>
+        </div>
+      </div>
+
+      <footer class="cover-footer">
+        <span>FAST NUCES ISLAMABAD CAMPUS</span>
+        <span>CS 3004 SOFTWARE DESIGN &amp; ARCHITECTURE</span>
+        <span>FALL 2026</span>
+      </footer>
+    </div>
+  </div>
+
+<div class="a4-landscape-page">
+  
+    <div class="doc-header">
+      <div class="dh-left">
+        <img src="file:///home/ahmad-ali/Downloads/myfinalFianl/Overleaf_Deliverable4/images/fast_logo.png" class="dh-logo" alt="FAST">
+        <div>
+          <div class="dh-uni">FAST NUCES, Islamabad Campus</div>
+          <div class="dh-course">CS 3004 Software Design &amp; Architecture | Section E</div>
+        </div>
+      </div>
+      <div class="dh-right">
+        <div class="dh-part">Part 1: Domain Model</div>
+        <div class="dh-team">Ahmad Ali Shah (25i0817) &amp; Muhammad Osaid Zahid (25i0576)</div>
+      </div>
+    </div>
+    
+  
+    <div class="section-banner">
+      <div style="width:140px;"></div>
+      <div class="sb-center">
+        <div class="sb-part-heading">Part 1</div>
+        <div class="sb-subtitle">Conceptual Domain Model for the NetShield System</div>
+      </div>
+      <div style="width:140px; display:flex; justify-content:flex-end;">
+        <a href="https://app.diagrams.net/#G1nRwCzrJhfgOZ1Y6eqKLwyh9LTZHH2wgM" class="sb-link">Domain Model ↗</a>
+      </div>
+    </div>
+    
+  <div class="diagram-full-box">
+    <img src="file:///home/ahmad-ali/Downloads/myfinalFianl/Overleaf_Deliverable4/images/NetShield_Domain_Model.png" class="diagram-img-contain" alt="Domain Model">
+  </div>
+  
+    <div class="doc-footer">
+      <span>FAST NUCES, Islamabad | CS 3004 SDA</span>
+      <a href="https://app.diagrams.net/#G1nRwCzrJhfgOZ1Y6eqKLwyh9LTZHH2wgM" class="footer-link">[Open Domain Model Draw.io ↗]</a>
+      <span>Page 2</span>
+    </div>
+    
+</div>
+
+<div class="a4-page">
+  
+    <div class="doc-header">
+      <div class="dh-left">
+        <img src="file:///home/ahmad-ali/Downloads/myfinalFianl/Overleaf_Deliverable4/images/fast_logo.png" class="dh-logo" alt="FAST">
+        <div>
+          <div class="dh-uni">FAST NUCES, Islamabad Campus</div>
+          <div class="dh-course">CS 3004 Software Design &amp; Architecture | Section E</div>
+        </div>
+      </div>
+      <div class="dh-right">
+        <div class="dh-part">Part 2: System SSD</div>
+        <div class="dh-team">Ahmad Ali Shah (25i0817) &amp; Muhammad Osaid Zahid (25i0576)</div>
+      </div>
+    </div>
+    
+  
+    <div class="section-banner">
+      <div style="width:140px;"></div>
+      <div class="sb-center">
+        <div class="sb-part-heading">Part 2</div>
+        <div class="sb-subtitle">System Sequence Diagram • UC 01: Scan Network Devices</div>
+      </div>
+      <div style="width:140px; display:flex; justify-content:flex-end;">
+        <a href="https://app.diagrams.net/#G1RvNqpo5HQvuI67l3NtzMoTUfMNSAp3Ib" class="sb-link">System SSD ↗</a>
+      </div>
+    </div>
+    
+  <div class="diagram-full-box">
+    <img src="file:///home/ahmad-ali/Downloads/myfinalFianl/Overleaf_Deliverable4/images/ssd_01.png" class="diagram-img-contain" alt="UC 01: Scan Network Devices">
+  </div>
+  
+    <div class="doc-footer">
+      <span>FAST NUCES, Islamabad | CS 3004 SDA</span>
+      <a href="https://app.diagrams.net/#G1RvNqpo5HQvuI67l3NtzMoTUfMNSAp3Ib" class="footer-link">[Open System SSD Draw.io ↗]</a>
+      <span>Page 3</span>
+    </div>
+    
+</div>
+
+<div class="a4-page">
+  
+    <div class="doc-header">
+      <div class="dh-left">
+        <img src="file:///home/ahmad-ali/Downloads/myfinalFianl/Overleaf_Deliverable4/images/fast_logo.png" class="dh-logo" alt="FAST">
+        <div>
+          <div class="dh-uni">FAST NUCES, Islamabad Campus</div>
+          <div class="dh-course">CS 3004 Software Design &amp; Architecture | Section E</div>
+        </div>
+      </div>
+      <div class="dh-right">
+        <div class="dh-part">Part 2: System SSD</div>
+        <div class="dh-team">Ahmad Ali Shah (25i0817) &amp; Muhammad Osaid Zahid (25i0576)</div>
+      </div>
+    </div>
+    
+  
+    <div class="section-banner">
+      <div style="width:140px;"></div>
+      <div class="sb-center">
+        <div class="sb-part-heading">Part 2</div>
+        <div class="sb-subtitle">System Sequence Diagram • UC 02: Quarantine Rogue Device</div>
+      </div>
+      <div style="width:140px; display:flex; justify-content:flex-end;">
+        <a href="https://app.diagrams.net/#G1RvNqpo5HQvuI67l3NtzMoTUfMNSAp3Ib" class="sb-link">System SSD ↗</a>
+      </div>
+    </div>
+    
+  <div class="diagram-full-box">
+    <img src="file:///home/ahmad-ali/Downloads/myfinalFianl/Overleaf_Deliverable4/images/ssd_02.jpg" class="diagram-img-contain" alt="UC 02: Quarantine Rogue Device">
+  </div>
+  
+    <div class="doc-footer">
+      <span>FAST NUCES, Islamabad | CS 3004 SDA</span>
+      <a href="https://app.diagrams.net/#G1RvNqpo5HQvuI67l3NtzMoTUfMNSAp3Ib" class="footer-link">[Open System SSD Draw.io ↗]</a>
+      <span>Page 4</span>
+    </div>
+    
+</div>
+
+<div class="a4-page">
+  
+    <div class="doc-header">
+      <div class="dh-left">
+        <img src="file:///home/ahmad-ali/Downloads/myfinalFianl/Overleaf_Deliverable4/images/fast_logo.png" class="dh-logo" alt="FAST">
+        <div>
+          <div class="dh-uni">FAST NUCES, Islamabad Campus</div>
+          <div class="dh-course">CS 3004 Software Design &amp; Architecture | Section E</div>
+        </div>
+      </div>
+      <div class="dh-right">
+        <div class="dh-part">Part 2: System SSD</div>
+        <div class="dh-team">Ahmad Ali Shah (25i0817) &amp; Muhammad Osaid Zahid (25i0576)</div>
+      </div>
+    </div>
+    
+  
+    <div class="section-banner">
+      <div style="width:140px;"></div>
+      <div class="sb-center">
+        <div class="sb-part-heading">Part 2</div>
+        <div class="sb-subtitle">System Sequence Diagram • UC 03: Authorize Network Device</div>
+      </div>
+      <div style="width:140px; display:flex; justify-content:flex-end;">
+        <a href="https://app.diagrams.net/#G1RvNqpo5HQvuI67l3NtzMoTUfMNSAp3Ib" class="sb-link">System SSD ↗</a>
+      </div>
+    </div>
+    
+  <div class="diagram-full-box">
+    <img src="file:///home/ahmad-ali/Downloads/myfinalFianl/Overleaf_Deliverable4/images/ssd_03.jpg" class="diagram-img-contain" alt="UC 03: Authorize Network Device">
+  </div>
+  
+    <div class="doc-footer">
+      <span>FAST NUCES, Islamabad | CS 3004 SDA</span>
+      <a href="https://app.diagrams.net/#G1RvNqpo5HQvuI67l3NtzMoTUfMNSAp3Ib" class="footer-link">[Open System SSD Draw.io ↗]</a>
+      <span>Page 5</span>
+    </div>
+    
+</div>
+
+<div class="a4-page">
+  
+    <div class="doc-header">
+      <div class="dh-left">
+        <img src="file:///home/ahmad-ali/Downloads/myfinalFianl/Overleaf_Deliverable4/images/fast_logo.png" class="dh-logo" alt="FAST">
+        <div>
+          <div class="dh-uni">FAST NUCES, Islamabad Campus</div>
+          <div class="dh-course">CS 3004 Software Design &amp; Architecture | Section E</div>
+        </div>
+      </div>
+      <div class="dh-right">
+        <div class="dh-part">Part 2: System SSD</div>
+        <div class="dh-team">Ahmad Ali Shah (25i0817) &amp; Muhammad Osaid Zahid (25i0576)</div>
+      </div>
+    </div>
+    
+  
+    <div class="section-banner">
+      <div style="width:140px;"></div>
+      <div class="sb-center">
+        <div class="sb-part-heading">Part 2</div>
+        <div class="sb-subtitle">System Sequence Diagram • UC 04: Monitor Subnet Traffic</div>
+      </div>
+      <div style="width:140px; display:flex; justify-content:flex-end;">
+        <a href="https://app.diagrams.net/#G1RvNqpo5HQvuI67l3NtzMoTUfMNSAp3Ib" class="sb-link">System SSD ↗</a>
+      </div>
+    </div>
+    
+  <div class="diagram-full-box">
+    <img src="file:///home/ahmad-ali/Downloads/myfinalFianl/Overleaf_Deliverable4/images/ssd_04.jpg" class="diagram-img-contain" alt="UC 04: Monitor Subnet Traffic">
+  </div>
+  
+    <div class="doc-footer">
+      <span>FAST NUCES, Islamabad | CS 3004 SDA</span>
+      <a href="https://app.diagrams.net/#G1RvNqpo5HQvuI67l3NtzMoTUfMNSAp3Ib" class="footer-link">[Open System SSD Draw.io ↗]</a>
+      <span>Page 6</span>
+    </div>
+    
+</div>
+
+<div class="a4-page">
+  
+    <div class="doc-header">
+      <div class="dh-left">
+        <img src="file:///home/ahmad-ali/Downloads/myfinalFianl/Overleaf_Deliverable4/images/fast_logo.png" class="dh-logo" alt="FAST">
+        <div>
+          <div class="dh-uni">FAST NUCES, Islamabad Campus</div>
+          <div class="dh-course">CS 3004 Software Design &amp; Architecture | Section E</div>
+        </div>
+      </div>
+      <div class="dh-right">
+        <div class="dh-part">Part 2: System SSD</div>
+        <div class="dh-team">Ahmad Ali Shah (25i0817) &amp; Muhammad Osaid Zahid (25i0576)</div>
+      </div>
+    </div>
+    
+  
+    <div class="section-banner">
+      <div style="width:140px;"></div>
+      <div class="sb-center">
+        <div class="sb-part-heading">Part 2</div>
+        <div class="sb-subtitle">System Sequence Diagram • UC 05: Inspect Audit Ledger</div>
+      </div>
+      <div style="width:140px; display:flex; justify-content:flex-end;">
+        <a href="https://app.diagrams.net/#G1RvNqpo5HQvuI67l3NtzMoTUfMNSAp3Ib" class="sb-link">System SSD ↗</a>
+      </div>
+    </div>
+    
+  <div class="diagram-full-box">
+    <img src="file:///home/ahmad-ali/Downloads/myfinalFianl/Overleaf_Deliverable4/images/ssd_05.jpg" class="diagram-img-contain" alt="UC 05: Inspect Audit Ledger">
+  </div>
+  
+    <div class="doc-footer">
+      <span>FAST NUCES, Islamabad | CS 3004 SDA</span>
+      <a href="https://app.diagrams.net/#G1RvNqpo5HQvuI67l3NtzMoTUfMNSAp3Ib" class="footer-link">[Open System SSD Draw.io ↗]</a>
+      <span>Page 7</span>
+    </div>
+    
+</div>
+
+<div class="a4-page">
+  
+    <div class="doc-header">
+      <div class="dh-left">
+        <img src="file:///home/ahmad-ali/Downloads/myfinalFianl/Overleaf_Deliverable4/images/fast_logo.png" class="dh-logo" alt="FAST">
+        <div>
+          <div class="dh-uni">FAST NUCES, Islamabad Campus</div>
+          <div class="dh-course">CS 3004 Software Design &amp; Architecture | Section E</div>
+        </div>
+      </div>
+      <div class="dh-right">
+        <div class="dh-part">Part 2: System SSD</div>
+        <div class="dh-team">Ahmad Ali Shah (25i0817) &amp; Muhammad Osaid Zahid (25i0576)</div>
+      </div>
+    </div>
+    
+  
+    <div class="section-banner">
+      <div style="width:140px;"></div>
+      <div class="sb-center">
+        <div class="sb-part-heading">Part 2</div>
+        <div class="sb-subtitle">System Sequence Diagram • UC 06: Export Compliance Report</div>
+      </div>
+      <div style="width:140px; display:flex; justify-content:flex-end;">
+        <a href="https://app.diagrams.net/#G1RvNqpo5HQvuI67l3NtzMoTUfMNSAp3Ib" class="sb-link">System SSD ↗</a>
+      </div>
+    </div>
+    
+  <div class="diagram-full-box">
+    <img src="file:///home/ahmad-ali/Downloads/myfinalFianl/Overleaf_Deliverable4/images/ssd_06.jpg" class="diagram-img-contain" alt="UC 06: Export Compliance Report">
+  </div>
+  
+    <div class="doc-footer">
+      <span>FAST NUCES, Islamabad | CS 3004 SDA</span>
+      <a href="https://app.diagrams.net/#G1RvNqpo5HQvuI67l3NtzMoTUfMNSAp3Ib" class="footer-link">[Open System SSD Draw.io ↗]</a>
+      <span>Page 8</span>
+    </div>
+    
+</div>
+
+<div class="a4-page">
+  
+    <div class="doc-header">
+      <div class="dh-left">
+        <img src="file:///home/ahmad-ali/Downloads/myfinalFianl/Overleaf_Deliverable4/images/fast_logo.png" class="dh-logo" alt="FAST">
+        <div>
+          <div class="dh-uni">FAST NUCES, Islamabad Campus</div>
+          <div class="dh-course">CS 3004 Software Design &amp; Architecture | Section E</div>
+        </div>
+      </div>
+      <div class="dh-right">
+        <div class="dh-part">Part 2: System SSD</div>
+        <div class="dh-team">Ahmad Ali Shah (25i0817) &amp; Muhammad Osaid Zahid (25i0576)</div>
+      </div>
+    </div>
+    
+  
+    <div class="section-banner">
+      <div style="width:140px;"></div>
+      <div class="sb-center">
+        <div class="sb-part-heading">Part 2</div>
+        <div class="sb-subtitle">System Sequence Diagram • UC 07: Claim Device Identity</div>
+      </div>
+      <div style="width:140px; display:flex; justify-content:flex-end;">
+        <a href="https://app.diagrams.net/#G1RvNqpo5HQvuI67l3NtzMoTUfMNSAp3Ib" class="sb-link">System SSD ↗</a>
+      </div>
+    </div>
+    
+  <div class="diagram-full-box">
+    <img src="file:///home/ahmad-ali/Downloads/myfinalFianl/Overleaf_Deliverable4/images/ssd_07.jpg" class="diagram-img-contain" alt="UC 07: Claim Device Identity">
+  </div>
+  
+    <div class="doc-footer">
+      <span>FAST NUCES, Islamabad | CS 3004 SDA</span>
+      <a href="https://app.diagrams.net/#G1RvNqpo5HQvuI67l3NtzMoTUfMNSAp3Ib" class="footer-link">[Open System SSD Draw.io ↗]</a>
+      <span>Page 9</span>
+    </div>
+    
+</div>
+
+<div class="a4-page">
+  
+    <div class="doc-header">
+      <div class="dh-left">
+        <img src="file:///home/ahmad-ali/Downloads/myfinalFianl/Overleaf_Deliverable4/images/fast_logo.png" class="dh-logo" alt="FAST">
+        <div>
+          <div class="dh-uni">FAST NUCES, Islamabad Campus</div>
+          <div class="dh-course">CS 3004 Software Design &amp; Architecture | Section E</div>
+        </div>
+      </div>
+      <div class="dh-right">
+        <div class="dh-part">Part 2: System SSD</div>
+        <div class="dh-team">Ahmad Ali Shah (25i0817) &amp; Muhammad Osaid Zahid (25i0576)</div>
+      </div>
+    </div>
+    
+  
+    <div class="section-banner">
+      <div style="width:140px;"></div>
+      <div class="sb-center">
+        <div class="sb-part-heading">Part 2</div>
+        <div class="sb-subtitle">System Sequence Diagram • UC 08: Log Audit Event</div>
+      </div>
+      <div style="width:140px; display:flex; justify-content:flex-end;">
+        <a href="https://app.diagrams.net/#G1RvNqpo5HQvuI67l3NtzMoTUfMNSAp3Ib" class="sb-link">System SSD ↗</a>
+      </div>
+    </div>
+    
+  <div class="diagram-full-box">
+    <img src="file:///home/ahmad-ali/Downloads/myfinalFianl/Overleaf_Deliverable4/images/ssd_08.jpg" class="diagram-img-contain" alt="UC 08: Log Audit Event">
+  </div>
+  
+    <div class="doc-footer">
+      <span>FAST NUCES, Islamabad | CS 3004 SDA</span>
+      <a href="https://app.diagrams.net/#G1RvNqpo5HQvuI67l3NtzMoTUfMNSAp3Ib" class="footer-link">[Open System SSD Draw.io ↗]</a>
+      <span>Page 10</span>
+    </div>
+    
+</div>
+
+<div class="a4-page">
+  
+    <div class="doc-header">
+      <div class="dh-left">
+        <img src="file:///home/ahmad-ali/Downloads/myfinalFianl/Overleaf_Deliverable4/images/fast_logo.png" class="dh-logo" alt="FAST">
+        <div>
+          <div class="dh-uni">FAST NUCES, Islamabad Campus</div>
+          <div class="dh-course">CS 3004 Software Design &amp; Architecture | Section E</div>
+        </div>
+      </div>
+      <div class="dh-right">
+        <div class="dh-part">Part 2: System SSD</div>
+        <div class="dh-team">Ahmad Ali Shah (25i0817) &amp; Muhammad Osaid Zahid (25i0576)</div>
+      </div>
+    </div>
+    
+  
+    <div class="section-banner">
+      <div style="width:140px;"></div>
+      <div class="sb-center">
+        <div class="sb-part-heading">Part 2</div>
+        <div class="sb-subtitle">System Sequence Diagram • UC 09: Diagnose Network Performance</div>
+      </div>
+      <div style="width:140px; display:flex; justify-content:flex-end;">
+        <a href="https://app.diagrams.net/#G1RvNqpo5HQvuI67l3NtzMoTUfMNSAp3Ib" class="sb-link">System SSD ↗</a>
+      </div>
+    </div>
+    
+  <div class="diagram-full-box">
+    <img src="file:///home/ahmad-ali/Downloads/myfinalFianl/Overleaf_Deliverable4/images/ssd_09.jpg" class="diagram-img-contain" alt="UC 09: Diagnose Network Performance">
+  </div>
+  
+    <div class="doc-footer">
+      <span>FAST NUCES, Islamabad | CS 3004 SDA</span>
+      <a href="https://app.diagrams.net/#G1RvNqpo5HQvuI67l3NtzMoTUfMNSAp3Ib" class="footer-link">[Open System SSD Draw.io ↗]</a>
+      <span>Page 11</span>
+    </div>
+    
+</div>
+
+<div class="a4-page">
+  
+    <div class="doc-header">
+      <div class="dh-left">
+        <img src="file:///home/ahmad-ali/Downloads/myfinalFianl/Overleaf_Deliverable4/images/fast_logo.png" class="dh-logo" alt="FAST">
+        <div>
+          <div class="dh-uni">FAST NUCES, Islamabad Campus</div>
+          <div class="dh-course">CS 3004 Software Design &amp; Architecture | Section E</div>
+        </div>
+      </div>
+      <div class="dh-right">
+        <div class="dh-part">Part 2: System SSD</div>
+        <div class="dh-team">Ahmad Ali Shah (25i0817) &amp; Muhammad Osaid Zahid (25i0576)</div>
+      </div>
+    </div>
+    
+  
+    <div class="section-banner">
+      <div style="width:140px;"></div>
+      <div class="sb-center">
+        <div class="sb-part-heading">Part 2</div>
+        <div class="sb-subtitle">System Sequence Diagram • UC 10: Audit Exposed Ports</div>
+      </div>
+      <div style="width:140px; display:flex; justify-content:flex-end;">
+        <a href="https://app.diagrams.net/#G1RvNqpo5HQvuI67l3NtzMoTUfMNSAp3Ib" class="sb-link">System SSD ↗</a>
+      </div>
+    </div>
+    
+  <div class="diagram-full-box">
+    <img src="file:///home/ahmad-ali/Downloads/myfinalFianl/Overleaf_Deliverable4/images/ssd_10.jpg" class="diagram-img-contain" alt="UC 10: Audit Exposed Ports">
+  </div>
+  
+    <div class="doc-footer">
+      <span>FAST NUCES, Islamabad | CS 3004 SDA</span>
+      <a href="https://app.diagrams.net/#G1RvNqpo5HQvuI67l3NtzMoTUfMNSAp3Ib" class="footer-link">[Open System SSD Draw.io ↗]</a>
+      <span>Page 12</span>
+    </div>
+    
+</div>
+
+<div class="a4-page">
+  
+    <div class="doc-header">
+      <div class="dh-left">
+        <img src="file:///home/ahmad-ali/Downloads/myfinalFianl/Overleaf_Deliverable4/images/fast_logo.png" class="dh-logo" alt="FAST">
+        <div>
+          <div class="dh-uni">FAST NUCES, Islamabad Campus</div>
+          <div class="dh-course">CS 3004 Software Design &amp; Architecture | Section E</div>
+        </div>
+      </div>
+      <div class="dh-right">
+        <div class="dh-part">Part 2: System SSD</div>
+        <div class="dh-team">Ahmad Ali Shah (25i0817) &amp; Muhammad Osaid Zahid (25i0576)</div>
+      </div>
+    </div>
+    
+  
+    <div class="section-banner">
+      <div style="width:140px;"></div>
+      <div class="sb-center">
+        <div class="sb-part-heading">Part 2</div>
+        <div class="sb-subtitle">System Sequence Diagram • UC 11: Broadcast Subnet Notice</div>
+      </div>
+      <div style="width:140px; display:flex; justify-content:flex-end;">
+        <a href="https://app.diagrams.net/#G1RvNqpo5HQvuI67l3NtzMoTUfMNSAp3Ib" class="sb-link">System SSD ↗</a>
+      </div>
+    </div>
+    
+  <div class="diagram-full-box">
+    <img src="file:///home/ahmad-ali/Downloads/myfinalFianl/Overleaf_Deliverable4/images/ssd_11.jpg" class="diagram-img-contain" alt="UC 11: Broadcast Subnet Notice">
+  </div>
+  
+    <div class="doc-footer">
+      <span>FAST NUCES, Islamabad | CS 3004 SDA</span>
+      <a href="https://app.diagrams.net/#G1RvNqpo5HQvuI67l3NtzMoTUfMNSAp3Ib" class="footer-link">[Open System SSD Draw.io ↗]</a>
+      <span>Page 13</span>
+    </div>
+    
+</div>
+
+<div class="a4-page">
+  
+    <div class="doc-header">
+      <div class="dh-left">
+        <img src="file:///home/ahmad-ali/Downloads/myfinalFianl/Overleaf_Deliverable4/images/fast_logo.png" class="dh-logo" alt="FAST">
+        <div>
+          <div class="dh-uni">FAST NUCES, Islamabad Campus</div>
+          <div class="dh-course">CS 3004 Software Design &amp; Architecture | Section E</div>
+        </div>
+      </div>
+      <div class="dh-right">
+        <div class="dh-part">Part 2: System SSD</div>
+        <div class="dh-team">Ahmad Ali Shah (25i0817) &amp; Muhammad Osaid Zahid (25i0576)</div>
+      </div>
+    </div>
+    
+  
+    <div class="section-banner">
+      <div style="width:140px;"></div>
+      <div class="sb-center">
+        <div class="sb-part-heading">Part 2</div>
+        <div class="sb-subtitle">System Sequence Diagram • UC 12: Backup Audit Database</div>
+      </div>
+      <div style="width:140px; display:flex; justify-content:flex-end;">
+        <a href="https://app.diagrams.net/#G1RvNqpo5HQvuI67l3NtzMoTUfMNSAp3Ib" class="sb-link">System SSD ↗</a>
+      </div>
+    </div>
+    
+  <div class="diagram-full-box">
+    <img src="file:///home/ahmad-ali/Downloads/myfinalFianl/Overleaf_Deliverable4/images/ssd_12.jpg" class="diagram-img-contain" alt="UC 12: Backup Audit Database">
+  </div>
+  
+    <div class="doc-footer">
+      <span>FAST NUCES, Islamabad | CS 3004 SDA</span>
+      <a href="https://app.diagrams.net/#G1RvNqpo5HQvuI67l3NtzMoTUfMNSAp3Ib" class="footer-link">[Open System SSD Draw.io ↗]</a>
+      <span>Page 14</span>
+    </div>
+    
+</div>
+
+<div class="a4-page">
+  
+    <div class="doc-header">
+      <div class="dh-left">
+        <img src="file:///home/ahmad-ali/Downloads/myfinalFianl/Overleaf_Deliverable4/images/fast_logo.png" class="dh-logo" alt="FAST">
+        <div>
+          <div class="dh-uni">FAST NUCES, Islamabad Campus</div>
+          <div class="dh-course">CS 3004 Software Design &amp; Architecture | Section E</div>
+        </div>
+      </div>
+      <div class="dh-right">
+        <div class="dh-part">Part 3: Code</div>
+        <div class="dh-team">Ahmad Ali Shah (25i0817) &amp; Muhammad Osaid Zahid (25i0576)</div>
+      </div>
+    </div>
+    
+  
+    <div class="section-banner">
+      <div style="width:140px;"></div>
+      <div class="sb-center">
+        <div class="sb-part-heading">Part 3</div>
+        <div class="sb-subtitle">Project Structure and Main.java</div>
+      </div>
+      <div style="width:140px; display:flex; justify-content:flex-end;">
+        <div style="width:1px;"></div>
+      </div>
+    </div>
+    
+  <div class="content-body">
+    <div class="dir-row">
+      <div class="dir-text">
+        <h3 class="sub-h3">Project Directory Structure</h3>
+        <p class="body-p">The project is organized into two packages inside <code>src</code>:</p>
+        <ul class="clean-ul">
+          <li><code>employee</code>: Contains <code>Employee.java</code> (abstract parent class).</li>
+          <li><code>Categories</code>: Contains <code>Faculty.java</code>, <code>Staff.java</code>, and <code>ResearchAssistant.java</code> (child classes).</li>
+          <li><code>Main.java</code>: Stores all employee objects in an <code>ArrayList&lt;Employee&gt;</code> and calls <code>display()</code>.</li>
+        </ul>
+      </div>
+      <div class="dir-img-box">
+        <img src="file:///home/ahmad-ali/Downloads/myfinalFianl/Overleaf_Deliverable4/images/dir_structure.png" alt="Directory Structure">
+      </div>
+    </div>
+    <h3 class="sub-h3" style="margin-top:8px;">Main.java</h3>
+    <div class="code-box code-44">
+<div class="code-line"><span class="ln">1</span><span class="lc">import employee.Employee;</span></div>
+<div class="code-line"><span class="ln">2</span><span class="lc">import Categories.Faculty;</span></div>
+<div class="code-line"><span class="ln">3</span><span class="lc">import Categories.Staff;</span></div>
+<div class="code-line"><span class="ln">4</span><span class="lc">import Categories.ResearchAssistant;</span></div>
+<div class="code-line"><span class="ln">5</span><span class="lc">&nbsp;</span></div>
+<div class="code-line"><span class="ln">6</span><span class="lc">import java.util.ArrayList;</span></div>
+<div class="code-line"><span class="ln">7</span><span class="lc">&nbsp;</span></div>
+<div class="code-line"><span class="ln">8</span><span class="lc">public class Main {</span></div>
+<div class="code-line"><span class="ln">9</span><span class="lc">&nbsp;</span></div>
+<div class="code-line"><span class="ln">10</span><span class="lc">    public static void main(String[] args) {</span></div>
+<div class="code-line"><span class="ln">11</span><span class="lc">&nbsp;</span></div>
+<div class="code-line"><span class="ln">12</span><span class="lc">        // ARRAY LIST FOR STORING DATA</span></div>
+<div class="code-line"><span class="ln">13</span><span class="lc">&nbsp;</span></div>
+<div class="code-line"><span class="ln">14</span><span class="lc">        ArrayList&lt;Employee&gt; employees= new ArrayList&lt;&gt;();</span></div>
+<div class="code-line"><span class="ln">15</span><span class="lc">&nbsp;</span></div>
+<div class="code-line"><span class="ln">16</span><span class="lc">        // FACULITY</span></div>
+<div class="code-line"><span class="ln">17</span><span class="lc">&nbsp;</span></div>
+<div class="code-line"><span class="ln">18</span><span class="lc">        employees.add(new Faculty(1, &quot;Ahmed&quot;, &quot;Street 10&quot;, &quot;Islamabad&quot;, 100000, &quot;Professor&quot;, 10000, 30000, 50000, 20000));</span></div>
+<div class="code-line"><span class="ln">19</span><span class="lc">&nbsp;</span></div>
+<div class="code-line"><span class="ln">20</span><span class="lc">        employees.add(new Faculty(2, &quot;Sara&quot;, &quot;Street 21&quot;, &quot;Karachi&quot;, 90000, &quot;Associate Professor&quot;, 8000, 25000, 40000, 15000));</span></div>
+<div class="code-line"><span class="ln">21</span><span class="lc">&nbsp;</span></div>
+<div class="code-line"><span class="ln">22</span><span class="lc">        employees.add(new Faculty(3, &quot;Bilal&quot;, &quot;Street 33&quot;, &quot;Lahore&quot;, 75000, &quot;Assistant Professor&quot;, 6000, 20000, 30000, 10000));</span></div>
+<div class="code-line"><span class="ln">23</span><span class="lc">&nbsp;</span></div>
+<div class="code-line"><span class="ln">24</span><span class="lc">        employees.add(new Faculty(4, &quot;Fatima&quot;, &quot;Street 14&quot;, &quot;Multan&quot;, 60000, &quot;Lecturer&quot;, 4000, 15000, 20000, 8000));</span></div>
+<div class="code-line"><span class="ln">25</span><span class="lc">&nbsp;</span></div>
+<div class="code-line"><span class="ln">26</span><span class="lc">&nbsp;</span></div>
+<div class="code-line"><span class="ln">27</span><span class="lc">        // STAFF</span></div>
+<div class="code-line"><span class="ln">28</span><span class="lc">&nbsp;</span></div>
+<div class="code-line"><span class="ln">29</span><span class="lc">        employees.add(new Staff(5, &quot;Ali&quot;, &quot;Street 11&quot;, &quot;Lahore&quot;, 50000, &quot;Sweeper&quot;, 5000, 15000, 25000, 5000));</span></div>
+<div class="code-line"><span class="ln">30</span><span class="lc">        employees.add(new Staff(6, &quot;Usman&quot;, &quot;Street 45&quot;, &quot;Rawalpindi&quot;, 55000, &quot;Clerk&quot;, 6000, 16000, 26000, 6000));</span></div>
+<div class="code-line"><span class="ln">31</span><span class="lc">&nbsp;</span></div>
+<div class="code-line"><span class="ln">32</span><span class="lc">        // REAEARCH ASSISTENT</span></div>
+<div class="code-line"><span class="ln">33</span><span class="lc">&nbsp;</span></div>
+<div class="code-line"><span class="ln">34</span><span class="lc">        employees.add(new ResearchAssistant(7, &quot;Hamza&quot;, &quot;Street 12&quot;, &quot;Peshawar&quot;, 80000, &quot;Researcher&quot;, 30000, 2));</span></div>
+<div class="code-line"><span class="ln">35</span><span class="lc">        employees.add(new ResearchAssistant(8, &quot;Zainab&quot;, &quot;Street 60&quot;, &quot;Quetta&quot;, 70000, &quot;Researcher&quot;, 25000, 1));</span></div>
+<div class="code-line"><span class="ln">36</span><span class="lc">        employees.add(new ResearchAssistant(9, &quot;Hassan&quot;, &quot;Street 72&quot;, &quot;Faisalabad&quot;, 85000, &quot;Researcher&quot;, 32000, 3));</span></div>
+<div class="code-line"><span class="ln">37</span><span class="lc">&nbsp;</span></div>
+<div class="code-line"><span class="ln">38</span><span class="lc">        for(Employee e: employees){</span></div>
+<div class="code-line"><span class="ln">39</span><span class="lc">            e.display();</span></div>
+<div class="code-line"><span class="ln">40</span><span class="lc">            System.out.println();</span></div>
+<div class="code-line"><span class="ln">41</span><span class="lc">&nbsp;</span></div>
+<div class="code-line"><span class="ln">42</span><span class="lc">&nbsp;</span></div>
+<div class="code-line"><span class="ln">43</span><span class="lc">            //////////////////////</span></div>
+<div class="code-line"><span class="ln">44</span><span class="lc">            //Accoding to the input</span></div>
+<div class="code-line"><span class="ln">45</span><span class="lc">            ///////////////////////</span></div>
+<div class="code-line"><span class="ln">46</span><span class="lc">&nbsp;</span></div>
+<div class="code-line"><span class="ln">47</span><span class="lc">            System.out.println(&quot;------------------------------------&quot;);</span></div>
+<div class="code-line"><span class="ln">48</span><span class="lc">&nbsp;</span></div>
+<div class="code-line"><span class="ln">49</span><span class="lc">        }</span></div>
+<div class="code-line"><span class="ln">50</span><span class="lc">    }</span></div>
+<div class="code-line"><span class="ln">51</span><span class="lc">}</span></div>
+</div>
+  </div>
+  
+    <div class="doc-footer">
+      <span>FAST NUCES, Islamabad | CS 3004 SDA</span>
+      <a href="https://app.diagrams.net/#G1nRwCzrJhfgOZ1Y6eqKLwyh9LTZHH2wgM" class="footer-link">[Open Domain Model Draw.io ↗]</a>
+      <span>Page 15</span>
+    </div>
+    
+</div>
+
+<div class="a4-page">
+  
+    <div class="doc-header">
+      <div class="dh-left">
+        <img src="file:///home/ahmad-ali/Downloads/myfinalFianl/Overleaf_Deliverable4/images/fast_logo.png" class="dh-logo" alt="FAST">
+        <div>
+          <div class="dh-uni">FAST NUCES, Islamabad Campus</div>
+          <div class="dh-course">CS 3004 Software Design &amp; Architecture | Section E</div>
+        </div>
+      </div>
+      <div class="dh-right">
+        <div class="dh-part">Part 3: Code</div>
+        <div class="dh-team">Ahmad Ali Shah (25i0817) &amp; Muhammad Osaid Zahid (25i0576)</div>
+      </div>
+    </div>
+    
+  
+    <div class="section-banner">
+      <div style="width:140px;"></div>
+      <div class="sb-center">
+        <div class="sb-part-heading">Part 3</div>
+        <div class="sb-subtitle">Employee.java</div>
+      </div>
+      <div style="width:140px; display:flex; justify-content:flex-end;">
+        <div style="width:1px;"></div>
+      </div>
+    </div>
+    
+  <div class="content-body">
+    <div class="code-box code-76">
+<div class="code-line"><span class="ln">1</span><span class="lc">package employee;</span></div>
+<div class="code-line"><span class="ln">2</span><span class="lc">&nbsp;</span></div>
+<div class="code-line"><span class="ln">3</span><span class="lc">&nbsp;</span></div>
+<div class="code-line"><span class="ln">4</span><span class="lc">&nbsp;</span></div>
+<div class="code-line"><span class="ln">5</span><span class="lc">///////////////////////////////</span></div>
+<div class="code-line"><span class="ln">6</span><span class="lc">///</span></div>
+<div class="code-line"><span class="ln">7</span><span class="lc">/// Abstract class employee</span></div>
+<div class="code-line"><span class="ln">8</span><span class="lc">///</span></div>
+<div class="code-line"><span class="ln">9</span><span class="lc">/// //////////////////////////</span></div>
+<div class="code-line"><span class="ln">10</span><span class="lc">&nbsp;</span></div>
+<div class="code-line"><span class="ln">11</span><span class="lc">&nbsp;</span></div>
+<div class="code-line"><span class="ln">12</span><span class="lc">public abstract class Employee {</span></div>
+<div class="code-line"><span class="ln">13</span><span class="lc">&nbsp;</span></div>
+<div class="code-line"><span class="ln">14</span><span class="lc">    ///////////////////////////////</span></div>
+<div class="code-line"><span class="ln">15</span><span class="lc">    ///</span></div>
+<div class="code-line"><span class="ln">16</span><span class="lc">    /// Attributes</span></div>
+<div class="code-line"><span class="ln">17</span><span class="lc">    ///</span></div>
+<div class="code-line"><span class="ln">18</span><span class="lc">    /// //////////////////////////</span></div>
+<div class="code-line"><span class="ln">19</span><span class="lc">&nbsp;</span></div>
+<div class="code-line"><span class="ln">20</span><span class="lc">    protected int empno;</span></div>
+<div class="code-line"><span class="ln">21</span><span class="lc">&nbsp;</span></div>
+<div class="code-line"><span class="ln">22</span><span class="lc">    protected String name;</span></div>
+<div class="code-line"><span class="ln">23</span><span class="lc">&nbsp;</span></div>
+<div class="code-line"><span class="ln">24</span><span class="lc">    protected String address;</span></div>
+<div class="code-line"><span class="ln">25</span><span class="lc">&nbsp;</span></div>
+<div class="code-line"><span class="ln">26</span><span class="lc">    protected String city;</span></div>
+<div class="code-line"><span class="ln">27</span><span class="lc">&nbsp;</span></div>
+<div class="code-line"><span class="ln">28</span><span class="lc">    protected int salary;</span></div>
+<div class="code-line"><span class="ln">29</span><span class="lc">&nbsp;</span></div>
+<div class="code-line"><span class="ln">30</span><span class="lc">    protected String jobtitle;</span></div>
+<div class="code-line"><span class="ln">31</span><span class="lc">&nbsp;</span></div>
+<div class="code-line"><span class="ln">32</span><span class="lc">    ////////////////////</span></div>
+<div class="code-line"><span class="ln">33</span><span class="lc">    ///</span></div>
+<div class="code-line"><span class="ln">34</span><span class="lc">    ///</span></div>
+<div class="code-line"><span class="ln">35</span><span class="lc">    /// Display</span></div>
+<div class="code-line"><span class="ln">36</span><span class="lc">    ///</span></div>
+<div class="code-line"><span class="ln">37</span><span class="lc">    /// ///////////////////////////</span></div>
+<div class="code-line"><span class="ln">38</span><span class="lc">&nbsp;</span></div>
+<div class="code-line"><span class="ln">39</span><span class="lc">&nbsp;</span></div>
+<div class="code-line"><span class="ln">40</span><span class="lc">    public void display(){</span></div>
+<div class="code-line"><span class="ln">41</span><span class="lc">        System.out.println(&quot;Employee name: &quot;+name);</span></div>
+<div class="code-line"><span class="ln">42</span><span class="lc">&nbsp;</span></div>
+<div class="code-line"><span class="ln">43</span><span class="lc">        System.out.println(&quot;Job Title: &quot;+jobtitle);</span></div>
+<div class="code-line"><span class="ln">44</span><span class="lc">&nbsp;</span></div>
+<div class="code-line"><span class="ln">45</span><span class="lc">        System.out.println(&quot;Salary: &quot;+salary);</span></div>
+<div class="code-line"><span class="ln">46</span><span class="lc">&nbsp;</span></div>
+<div class="code-line"><span class="ln">47</span><span class="lc">    }</span></div>
+<div class="code-line"><span class="ln">48</span><span class="lc">&nbsp;</span></div>
+<div class="code-line"><span class="ln">49</span><span class="lc">    ///////////////////////////////</span></div>
+<div class="code-line"><span class="ln">50</span><span class="lc">    ///</span></div>
+<div class="code-line"><span class="ln">51</span><span class="lc">    ///</span></div>
+<div class="code-line"><span class="ln">52</span><span class="lc">    /// Constructor</span></div>
+<div class="code-line"><span class="ln">53</span><span class="lc">    ///</span></div>
+<div class="code-line"><span class="ln">54</span><span class="lc">    /// ////////////////////////////////</span></div>
+<div class="code-line"><span class="ln">55</span><span class="lc">&nbsp;</span></div>
+<div class="code-line"><span class="ln">56</span><span class="lc">    public Employee(int e, String n, String a, String c, int s, String j){</span></div>
+<div class="code-line"><span class="ln">57</span><span class="lc">&nbsp;</span></div>
+<div class="code-line"><span class="ln">58</span><span class="lc">        empno=e;</span></div>
+<div class="code-line"><span class="ln">59</span><span class="lc">&nbsp;</span></div>
+<div class="code-line"><span class="ln">60</span><span class="lc">         name=n;</span></div>
+<div class="code-line"><span class="ln">61</span><span class="lc">&nbsp;</span></div>
+<div class="code-line"><span class="ln">62</span><span class="lc">         address=a;</span></div>
+<div class="code-line"><span class="ln">63</span><span class="lc">&nbsp;</span></div>
+<div class="code-line"><span class="ln">64</span><span class="lc">         city=c;</span></div>
+<div class="code-line"><span class="ln">65</span><span class="lc">&nbsp;</span></div>
+<div class="code-line"><span class="ln">66</span><span class="lc">        salary=s;</span></div>
+<div class="code-line"><span class="ln">67</span><span class="lc">&nbsp;</span></div>
+<div class="code-line"><span class="ln">68</span><span class="lc">         jobtitle=j;</span></div>
+<div class="code-line"><span class="ln">69</span><span class="lc">&nbsp;</span></div>
+<div class="code-line"><span class="ln">70</span><span class="lc">    }</span></div>
+<div class="code-line"><span class="ln">71</span><span class="lc">&nbsp;</span></div>
+<div class="code-line"><span class="ln">72</span><span class="lc">}</span></div>
+</div>
+  </div>
+  
+    <div class="doc-footer">
+      <span>FAST NUCES, Islamabad | CS 3004 SDA</span>
+      <a href="https://app.diagrams.net/#G1nRwCzrJhfgOZ1Y6eqKLwyh9LTZHH2wgM" class="footer-link">[Open Domain Model Draw.io ↗]</a>
+      <span>Page 16</span>
+    </div>
+    
+</div>
+
+<div class="a4-page">
+  
+    <div class="doc-header">
+      <div class="dh-left">
+        <img src="file:///home/ahmad-ali/Downloads/myfinalFianl/Overleaf_Deliverable4/images/fast_logo.png" class="dh-logo" alt="FAST">
+        <div>
+          <div class="dh-uni">FAST NUCES, Islamabad Campus</div>
+          <div class="dh-course">CS 3004 Software Design &amp; Architecture | Section E</div>
+        </div>
+      </div>
+      <div class="dh-right">
+        <div class="dh-part">Part 3: Code</div>
+        <div class="dh-team">Ahmad Ali Shah (25i0817) &amp; Muhammad Osaid Zahid (25i0576)</div>
+      </div>
+    </div>
+    
+  
+    <div class="section-banner">
+      <div style="width:140px;"></div>
+      <div class="sb-center">
+        <div class="sb-part-heading">Part 3</div>
+        <div class="sb-subtitle">Faculty.java</div>
+      </div>
+      <div style="width:140px; display:flex; justify-content:flex-end;">
+        <div style="width:1px;"></div>
+      </div>
+    </div>
+    
+  <div class="content-body">
+    <div class="code-box code-106">
+<div class="code-line"><span class="ln">1</span><span class="lc">package Categories;</span></div>
+<div class="code-line"><span class="ln">2</span><span class="lc">&nbsp;</span></div>
+<div class="code-line"><span class="ln">3</span><span class="lc">import employee.Employee;</span></div>
+<div class="code-line"><span class="ln">4</span><span class="lc">&nbsp;</span></div>
+<div class="code-line"><span class="ln">5</span><span class="lc">public class Faculty extends Employee{</span></div>
+<div class="code-line"><span class="ln">6</span><span class="lc">&nbsp;</span></div>
+<div class="code-line"><span class="ln">7</span><span class="lc">&nbsp;</span></div>
+<div class="code-line"><span class="ln">8</span><span class="lc">    ///////////////////////////////</span></div>
+<div class="code-line"><span class="ln">9</span><span class="lc">    ///</span></div>
+<div class="code-line"><span class="ln">10</span><span class="lc">    /// Attributes</span></div>
+<div class="code-line"><span class="ln">11</span><span class="lc">    ///</span></div>
+<div class="code-line"><span class="ln">12</span><span class="lc">    /// ///////////////////////////////</span></div>
+<div class="code-line"><span class="ln">13</span><span class="lc">&nbsp;</span></div>
+<div class="code-line"><span class="ln">14</span><span class="lc">&nbsp;</span></div>
+<div class="code-line"><span class="ln">15</span><span class="lc">    private int tax;</span></div>
+<div class="code-line"><span class="ln">16</span><span class="lc">&nbsp;</span></div>
+<div class="code-line"><span class="ln">17</span><span class="lc">    private int medical_allowance;</span></div>
+<div class="code-line"><span class="ln">18</span><span class="lc">&nbsp;</span></div>
+<div class="code-line"><span class="ln">19</span><span class="lc">    private int pension;</span></div>
+<div class="code-line"><span class="ln">20</span><span class="lc">&nbsp;</span></div>
+<div class="code-line"><span class="ln">21</span><span class="lc">    private int research_allowance;</span></div>
+<div class="code-line"><span class="ln">22</span><span class="lc">&nbsp;</span></div>
+<div class="code-line"><span class="ln">23</span><span class="lc">&nbsp;</span></div>
+<div class="code-line"><span class="ln">24</span><span class="lc">&nbsp;</span></div>
+<div class="code-line"><span class="ln">25</span><span class="lc">    //////////////////////////////////////</span></div>
+<div class="code-line"><span class="ln">26</span><span class="lc">    ///</span></div>
+<div class="code-line"><span class="ln">27</span><span class="lc">    /// Setters</span></div>
+<div class="code-line"><span class="ln">28</span><span class="lc">    ///</span></div>
+<div class="code-line"><span class="ln">29</span><span class="lc">    /// ////////////////////////////////////</span></div>
+<div class="code-line"><span class="ln">30</span><span class="lc">&nbsp;</span></div>
+<div class="code-line"><span class="ln">31</span><span class="lc">    public void setMedicalAllowance(int m){</span></div>
+<div class="code-line"><span class="ln">32</span><span class="lc">&nbsp;</span></div>
+<div class="code-line"><span class="ln">33</span><span class="lc">        if(m&gt;115000)</span></div>
+<div class="code-line"><span class="ln">34</span><span class="lc">            m=115000;</span></div>
+<div class="code-line"><span class="ln">35</span><span class="lc">&nbsp;</span></div>
+<div class="code-line"><span class="ln">36</span><span class="lc">        this.medical_allowance=m;</span></div>
+<div class="code-line"><span class="ln">37</span><span class="lc">&nbsp;</span></div>
+<div class="code-line"><span class="ln">38</span><span class="lc">    }</span></div>
+<div class="code-line"><span class="ln">39</span><span class="lc">&nbsp;</span></div>
+<div class="code-line"><span class="ln">40</span><span class="lc">&nbsp;</span></div>
+<div class="code-line"><span class="ln">41</span><span class="lc">    //////////////////////////////////////</span></div>
+<div class="code-line"><span class="ln">42</span><span class="lc">    ///</span></div>
+<div class="code-line"><span class="ln">43</span><span class="lc">    /// Display</span></div>
+<div class="code-line"><span class="ln">44</span><span class="lc">    ///</span></div>
+<div class="code-line"><span class="ln">45</span><span class="lc">    /// ////////////////////////////////////</span></div>
+<div class="code-line"><span class="ln">46</span><span class="lc">&nbsp;</span></div>
+<div class="code-line"><span class="ln">47</span><span class="lc">    @Override</span></div>
+<div class="code-line"><span class="ln">48</span><span class="lc">    public void display(){</span></div>
+<div class="code-line"><span class="ln">49</span><span class="lc">&nbsp;</span></div>
+<div class="code-line"><span class="ln">50</span><span class="lc">        System.out.println(&quot;Category: Faculty&quot;);</span></div>
+<div class="code-line"><span class="ln">51</span><span class="lc">&nbsp;</span></div>
+<div class="code-line"><span class="ln">52</span><span class="lc">        super.display();</span></div>
+<div class="code-line"><span class="ln">53</span><span class="lc">&nbsp;</span></div>
+<div class="code-line"><span class="ln">54</span><span class="lc">        System.out.println(&quot;Medical Allowance: &quot;+medical_allowance);</span></div>
+<div class="code-line"><span class="ln">55</span><span class="lc">&nbsp;</span></div>
+<div class="code-line"><span class="ln">56</span><span class="lc">        System.out.println(&quot;Gross Salary: &quot;+calculateGrossSalary());</span></div>
+<div class="code-line"><span class="ln">57</span><span class="lc">&nbsp;</span></div>
+<div class="code-line"><span class="ln">58</span><span class="lc">        System.out.println(&quot;Net Salary: &quot;+ calculateNetSalary());</span></div>
+<div class="code-line"><span class="ln">59</span><span class="lc">&nbsp;</span></div>
+<div class="code-line"><span class="ln">60</span><span class="lc">        System.out.println(&quot;Pension: &quot;+pension);</span></div>
+<div class="code-line"><span class="ln">61</span><span class="lc">&nbsp;</span></div>
+<div class="code-line"><span class="ln">62</span><span class="lc">    }</span></div>
+<div class="code-line"><span class="ln">63</span><span class="lc">&nbsp;</span></div>
+<div class="code-line"><span class="ln">64</span><span class="lc">&nbsp;</span></div>
+<div class="code-line"><span class="ln">65</span><span class="lc">&nbsp;</span></div>
+<div class="code-line"><span class="ln">66</span><span class="lc">    //////////////////////////////////////</span></div>
+<div class="code-line"><span class="ln">67</span><span class="lc">    ///</span></div>
+<div class="code-line"><span class="ln">68</span><span class="lc">    /// Methods</span></div>
+<div class="code-line"><span class="ln">69</span><span class="lc">    ///</span></div>
+<div class="code-line"><span class="ln">70</span><span class="lc">    /// ////////////////////////////////////</span></div>
+<div class="code-line"><span class="ln">71</span><span class="lc">&nbsp;</span></div>
+<div class="code-line"><span class="ln">72</span><span class="lc">    private int calculateGrossSalary(){</span></div>
+<div class="code-line"><span class="ln">73</span><span class="lc">&nbsp;</span></div>
+<div class="code-line"><span class="ln">74</span><span class="lc">        return salary+research_allowance;</span></div>
+<div class="code-line"><span class="ln">75</span><span class="lc">&nbsp;</span></div>
+<div class="code-line"><span class="ln">76</span><span class="lc">    }</span></div>
+<div class="code-line"><span class="ln">77</span><span class="lc">&nbsp;</span></div>
+<div class="code-line"><span class="ln">78</span><span class="lc">    private int calculateNetSalary(){</span></div>
+<div class="code-line"><span class="ln">79</span><span class="lc">&nbsp;</span></div>
+<div class="code-line"><span class="ln">80</span><span class="lc">        return calculateGrossSalary()-tax;</span></div>
+<div class="code-line"><span class="ln">81</span><span class="lc">&nbsp;</span></div>
+<div class="code-line"><span class="ln">82</span><span class="lc">    }</span></div>
+<div class="code-line"><span class="ln">83</span><span class="lc">&nbsp;</span></div>
+<div class="code-line"><span class="ln">84</span><span class="lc">&nbsp;</span></div>
+<div class="code-line"><span class="ln">85</span><span class="lc">&nbsp;</span></div>
+<div class="code-line"><span class="ln">86</span><span class="lc">    //////////////////////////////////////</span></div>
+<div class="code-line"><span class="ln">87</span><span class="lc">    ///</span></div>
+<div class="code-line"><span class="ln">88</span><span class="lc">    /// Constructor</span></div>
+<div class="code-line"><span class="ln">89</span><span class="lc">    ///</span></div>
+<div class="code-line"><span class="ln">90</span><span class="lc">    /// ////////////////////////////////////</span></div>
+<div class="code-line"><span class="ln">91</span><span class="lc">&nbsp;</span></div>
+<div class="code-line"><span class="ln">92</span><span class="lc">    public Faculty(int e, String n, String a, String c, int s, String j, int t, int m, int p, int r){</span></div>
+<div class="code-line"><span class="ln">93</span><span class="lc">&nbsp;</span></div>
+<div class="code-line"><span class="ln">94</span><span class="lc">        super(e,n,a,c,s,j);</span></div>
+<div class="code-line"><span class="ln">95</span><span class="lc">&nbsp;</span></div>
+<div class="code-line"><span class="ln">96</span><span class="lc">        tax=t;</span></div>
+<div class="code-line"><span class="ln">97</span><span class="lc">&nbsp;</span></div>
+<div class="code-line"><span class="ln">98</span><span class="lc">        setMedicalAllowance(m);</span></div>
+<div class="code-line"><span class="ln">99</span><span class="lc">&nbsp;</span></div>
+<div class="code-line"><span class="ln">100</span><span class="lc">        pension=p;</span></div>
+<div class="code-line"><span class="ln">101</span><span class="lc">&nbsp;</span></div>
+<div class="code-line"><span class="ln">102</span><span class="lc">        research_allowance=r;</span></div>
+<div class="code-line"><span class="ln">103</span><span class="lc">&nbsp;</span></div>
+<div class="code-line"><span class="ln">104</span><span class="lc">&nbsp;</span></div>
+<div class="code-line"><span class="ln">105</span><span class="lc">    }</span></div>
+<div class="code-line"><span class="ln">106</span><span class="lc">}</span></div>
+</div>
+  </div>
+  
+    <div class="doc-footer">
+      <span>FAST NUCES, Islamabad | CS 3004 SDA</span>
+      <a href="https://app.diagrams.net/#G1nRwCzrJhfgOZ1Y6eqKLwyh9LTZHH2wgM" class="footer-link">[Open Domain Model Draw.io ↗]</a>
+      <span>Page 17</span>
+    </div>
+    
+</div>
+
+<div class="a4-page">
+  
+    <div class="doc-header">
+      <div class="dh-left">
+        <img src="file:///home/ahmad-ali/Downloads/myfinalFianl/Overleaf_Deliverable4/images/fast_logo.png" class="dh-logo" alt="FAST">
+        <div>
+          <div class="dh-uni">FAST NUCES, Islamabad Campus</div>
+          <div class="dh-course">CS 3004 Software Design &amp; Architecture | Section E</div>
+        </div>
+      </div>
+      <div class="dh-right">
+        <div class="dh-part">Part 3: Code</div>
+        <div class="dh-team">Ahmad Ali Shah (25i0817) &amp; Muhammad Osaid Zahid (25i0576)</div>
+      </div>
+    </div>
+    
+  
+    <div class="section-banner">
+      <div style="width:140px;"></div>
+      <div class="sb-center">
+        <div class="sb-part-heading">Part 3</div>
+        <div class="sb-subtitle">Staff.java</div>
+      </div>
+      <div style="width:140px; display:flex; justify-content:flex-end;">
+        <div style="width:1px;"></div>
+      </div>
+    </div>
+    
+  <div class="content-body">
+    <div class="code-box code-119">
+<div class="code-line"><span class="ln">1</span><span class="lc">package Categories;</span></div>
+<div class="code-line"><span class="ln">2</span><span class="lc">&nbsp;</span></div>
+<div class="code-line"><span class="ln">3</span><span class="lc">import employee.Employee;</span></div>
+<div class="code-line"><span class="ln">4</span><span class="lc">&nbsp;</span></div>
+<div class="code-line"><span class="ln">5</span><span class="lc">&nbsp;</span></div>
+<div class="code-line"><span class="ln">6</span><span class="lc">///////////////////////////////</span></div>
+<div class="code-line"><span class="ln">7</span><span class="lc">///</span></div>
+<div class="code-line"><span class="ln">8</span><span class="lc">/// Staff class</span></div>
+<div class="code-line"><span class="ln">9</span><span class="lc">///</span></div>
+<div class="code-line"><span class="ln">10</span><span class="lc">/// //////////////////////////</span></div>
+<div class="code-line"><span class="ln">11</span><span class="lc">&nbsp;</span></div>
+<div class="code-line"><span class="ln">12</span><span class="lc">&nbsp;</span></div>
+<div class="code-line"><span class="ln">13</span><span class="lc">public class Staff  extends Employee{</span></div>
+<div class="code-line"><span class="ln">14</span><span class="lc">&nbsp;</span></div>
+<div class="code-line"><span class="ln">15</span><span class="lc">    //////////////////////////////</span></div>
+<div class="code-line"><span class="ln">16</span><span class="lc">    ///</span></div>
+<div class="code-line"><span class="ln">17</span><span class="lc">    /// Attributes</span></div>
+<div class="code-line"><span class="ln">18</span><span class="lc">    ///</span></div>
+<div class="code-line"><span class="ln">19</span><span class="lc">    /// //////////////////////////////</span></div>
+<div class="code-line"><span class="ln">20</span><span class="lc">&nbsp;</span></div>
+<div class="code-line"><span class="ln">21</span><span class="lc">    private int tax;</span></div>
+<div class="code-line"><span class="ln">22</span><span class="lc">&nbsp;</span></div>
+<div class="code-line"><span class="ln">23</span><span class="lc">    private int medical_allowance;</span></div>
+<div class="code-line"><span class="ln">24</span><span class="lc">&nbsp;</span></div>
+<div class="code-line"><span class="ln">25</span><span class="lc">    private int pension;</span></div>
+<div class="code-line"><span class="ln">26</span><span class="lc">&nbsp;</span></div>
+<div class="code-line"><span class="ln">27</span><span class="lc">    private int bonus;</span></div>
+<div class="code-line"><span class="ln">28</span><span class="lc">&nbsp;</span></div>
+<div class="code-line"><span class="ln">29</span><span class="lc">&nbsp;</span></div>
+<div class="code-line"><span class="ln">30</span><span class="lc">    //////////////////////////////////</span></div>
+<div class="code-line"><span class="ln">31</span><span class="lc">    ///</span></div>
+<div class="code-line"><span class="ln">32</span><span class="lc">    /// Setters</span></div>
+<div class="code-line"><span class="ln">33</span><span class="lc">    ///</span></div>
+<div class="code-line"><span class="ln">34</span><span class="lc">    /// /////////////////////////////////</span></div>
+<div class="code-line"><span class="ln">35</span><span class="lc">&nbsp;</span></div>
+<div class="code-line"><span class="ln">36</span><span class="lc">    public void setMedicalAllowance(int m){</span></div>
+<div class="code-line"><span class="ln">37</span><span class="lc">&nbsp;</span></div>
+<div class="code-line"><span class="ln">38</span><span class="lc">        if(m&gt;115000)</span></div>
+<div class="code-line"><span class="ln">39</span><span class="lc">            m=115000;</span></div>
+<div class="code-line"><span class="ln">40</span><span class="lc">&nbsp;</span></div>
+<div class="code-line"><span class="ln">41</span><span class="lc">        this.medical_allowance=m;</span></div>
+<div class="code-line"><span class="ln">42</span><span class="lc">&nbsp;</span></div>
+<div class="code-line"><span class="ln">43</span><span class="lc">    }</span></div>
+<div class="code-line"><span class="ln">44</span><span class="lc">    public void setBonus(int b){</span></div>
+<div class="code-line"><span class="ln">45</span><span class="lc">&nbsp;</span></div>
+<div class="code-line"><span class="ln">46</span><span class="lc">        if(b&gt;40000)</span></div>
+<div class="code-line"><span class="ln">47</span><span class="lc">            b=40000;</span></div>
+<div class="code-line"><span class="ln">48</span><span class="lc">&nbsp;</span></div>
+<div class="code-line"><span class="ln">49</span><span class="lc">        this.bonus=b;</span></div>
+<div class="code-line"><span class="ln">50</span><span class="lc">&nbsp;</span></div>
+<div class="code-line"><span class="ln">51</span><span class="lc">    }</span></div>
+<div class="code-line"><span class="ln">52</span><span class="lc">&nbsp;</span></div>
+<div class="code-line"><span class="ln">53</span><span class="lc">&nbsp;</span></div>
+<div class="code-line"><span class="ln">54</span><span class="lc">    //////////////////////////////////</span></div>
+<div class="code-line"><span class="ln">55</span><span class="lc">    ///</span></div>
+<div class="code-line"><span class="ln">56</span><span class="lc">    ///</span></div>
+<div class="code-line"><span class="ln">57</span><span class="lc">    /// Display</span></div>
+<div class="code-line"><span class="ln">58</span><span class="lc">    ///</span></div>
+<div class="code-line"><span class="ln">59</span><span class="lc">    ///</span></div>
+<div class="code-line"><span class="ln">60</span><span class="lc">    /// /////////////////////////////////</span></div>
+<div class="code-line"><span class="ln">61</span><span class="lc">&nbsp;</span></div>
+<div class="code-line"><span class="ln">62</span><span class="lc">    @Override</span></div>
+<div class="code-line"><span class="ln">63</span><span class="lc">    public void display(){</span></div>
+<div class="code-line"><span class="ln">64</span><span class="lc">&nbsp;</span></div>
+<div class="code-line"><span class="ln">65</span><span class="lc">        System.out.println(&quot;Category: Staff&quot;);</span></div>
+<div class="code-line"><span class="ln">66</span><span class="lc">&nbsp;</span></div>
+<div class="code-line"><span class="ln">67</span><span class="lc">        super.display();</span></div>
+<div class="code-line"><span class="ln">68</span><span class="lc">&nbsp;</span></div>
+<div class="code-line"><span class="ln">69</span><span class="lc">        System.out.println(&quot;Medical Allowance: &quot;+medical_allowance);</span></div>
+<div class="code-line"><span class="ln">70</span><span class="lc">&nbsp;</span></div>
+<div class="code-line"><span class="ln">71</span><span class="lc">        System.out.println(&quot;Gross Salary: &quot;+calculateGrossSalary());</span></div>
+<div class="code-line"><span class="ln">72</span><span class="lc">&nbsp;</span></div>
+<div class="code-line"><span class="ln">73</span><span class="lc">        System.out.println(&quot;Net Salary: &quot;+ calculateNetSalary());</span></div>
+<div class="code-line"><span class="ln">74</span><span class="lc">&nbsp;</span></div>
+<div class="code-line"><span class="ln">75</span><span class="lc">        System.out.println(&quot;Pension: &quot;+pension);</span></div>
+<div class="code-line"><span class="ln">76</span><span class="lc">&nbsp;</span></div>
+<div class="code-line"><span class="ln">77</span><span class="lc">    }</span></div>
+<div class="code-line"><span class="ln">78</span><span class="lc">&nbsp;</span></div>
+<div class="code-line"><span class="ln">79</span><span class="lc">    ////////////////////////////////////</span></div>
+<div class="code-line"><span class="ln">80</span><span class="lc">    ///</span></div>
+<div class="code-line"><span class="ln">81</span><span class="lc">    /// Methods for calculating gross salar and net</span></div>
+<div class="code-line"><span class="ln">82</span><span class="lc">    ///</span></div>
+<div class="code-line"><span class="ln">83</span><span class="lc">    /// ////////////////////////////////////</span></div>
+<div class="code-line"><span class="ln">84</span><span class="lc">&nbsp;</span></div>
+<div class="code-line"><span class="ln">85</span><span class="lc">    private int calculateGrossSalary(){</span></div>
+<div class="code-line"><span class="ln">86</span><span class="lc">&nbsp;</span></div>
+<div class="code-line"><span class="ln">87</span><span class="lc">        return salary+bonus;</span></div>
+<div class="code-line"><span class="ln">88</span><span class="lc">&nbsp;</span></div>
+<div class="code-line"><span class="ln">89</span><span class="lc">    }</span></div>
+<div class="code-line"><span class="ln">90</span><span class="lc">&nbsp;</span></div>
+<div class="code-line"><span class="ln">91</span><span class="lc">    private int calculateNetSalary(){</span></div>
+<div class="code-line"><span class="ln">92</span><span class="lc">&nbsp;</span></div>
+<div class="code-line"><span class="ln">93</span><span class="lc">        return calculateGrossSalary()-tax;</span></div>
+<div class="code-line"><span class="ln">94</span><span class="lc">&nbsp;</span></div>
+<div class="code-line"><span class="ln">95</span><span class="lc">    }</span></div>
+<div class="code-line"><span class="ln">96</span><span class="lc">&nbsp;</span></div>
+<div class="code-line"><span class="ln">97</span><span class="lc">    /////////////////////////////////</span></div>
+<div class="code-line"><span class="ln">98</span><span class="lc">    ///</span></div>
+<div class="code-line"><span class="ln">99</span><span class="lc">    /// Constructor</span></div>
+<div class="code-line"><span class="ln">100</span><span class="lc">    ///</span></div>
+<div class="code-line"><span class="ln">101</span><span class="lc">    /// ///////////////////////////////</span></div>
+<div class="code-line"><span class="ln">102</span><span class="lc">&nbsp;</span></div>
+<div class="code-line"><span class="ln">103</span><span class="lc">    public Staff(int e, String n, String a, String c, int s, String j, int t, int m, int p, int b){</span></div>
+<div class="code-line"><span class="ln">104</span><span class="lc">&nbsp;</span></div>
+<div class="code-line"><span class="ln">105</span><span class="lc">        super(e,n,a,c,s,j);</span></div>
+<div class="code-line"><span class="ln">106</span><span class="lc">&nbsp;</span></div>
+<div class="code-line"><span class="ln">107</span><span class="lc">        tax=t;</span></div>
+<div class="code-line"><span class="ln">108</span><span class="lc">&nbsp;</span></div>
+<div class="code-line"><span class="ln">109</span><span class="lc">        setMedicalAllowance(m);</span></div>
+<div class="code-line"><span class="ln">110</span><span class="lc">&nbsp;</span></div>
+<div class="code-line"><span class="ln">111</span><span class="lc">        pension=p;</span></div>
+<div class="code-line"><span class="ln">112</span><span class="lc">&nbsp;</span></div>
+<div class="code-line"><span class="ln">113</span><span class="lc">        setBonus(b);</span></div>
+<div class="code-line"><span class="ln">114</span><span class="lc">&nbsp;</span></div>
+<div class="code-line"><span class="ln">115</span><span class="lc">&nbsp;</span></div>
+<div class="code-line"><span class="ln">116</span><span class="lc">    }</span></div>
+<div class="code-line"><span class="ln">117</span><span class="lc">&nbsp;</span></div>
+<div class="code-line"><span class="ln">118</span><span class="lc">&nbsp;</span></div>
+<div class="code-line"><span class="ln">119</span><span class="lc">}</span></div>
+</div>
+  </div>
+  
+    <div class="doc-footer">
+      <span>FAST NUCES, Islamabad | CS 3004 SDA</span>
+      <a href="https://app.diagrams.net/#G1nRwCzrJhfgOZ1Y6eqKLwyh9LTZHH2wgM" class="footer-link">[Open Domain Model Draw.io ↗]</a>
+      <span>Page 18</span>
+    </div>
+    
+</div>
+
+<div class="a4-page">
+  
+    <div class="doc-header">
+      <div class="dh-left">
+        <img src="file:///home/ahmad-ali/Downloads/myfinalFianl/Overleaf_Deliverable4/images/fast_logo.png" class="dh-logo" alt="FAST">
+        <div>
+          <div class="dh-uni">FAST NUCES, Islamabad Campus</div>
+          <div class="dh-course">CS 3004 Software Design &amp; Architecture | Section E</div>
+        </div>
+      </div>
+      <div class="dh-right">
+        <div class="dh-part">Part 3: Code</div>
+        <div class="dh-team">Ahmad Ali Shah (25i0817) &amp; Muhammad Osaid Zahid (25i0576)</div>
+      </div>
+    </div>
+    
+  
+    <div class="section-banner">
+      <div style="width:140px;"></div>
+      <div class="sb-center">
+        <div class="sb-part-heading">Part 3</div>
+        <div class="sb-subtitle">ResearchAssistant.java</div>
+      </div>
+      <div style="width:140px; display:flex; justify-content:flex-end;">
+        <div style="width:1px;"></div>
+      </div>
+    </div>
+    
+  <div class="content-body">
+    <div class="code-box code-76">
+<div class="code-line"><span class="ln">1</span><span class="lc">package Categories;</span></div>
+<div class="code-line"><span class="ln">2</span><span class="lc">&nbsp;</span></div>
+<div class="code-line"><span class="ln">3</span><span class="lc">import employee.Employee;</span></div>
+<div class="code-line"><span class="ln">4</span><span class="lc">&nbsp;</span></div>
+<div class="code-line"><span class="ln">5</span><span class="lc">&nbsp;</span></div>
+<div class="code-line"><span class="ln">6</span><span class="lc">&nbsp;</span></div>
+<div class="code-line"><span class="ln">7</span><span class="lc">&nbsp;</span></div>
+<div class="code-line"><span class="ln">8</span><span class="lc">public class ResearchAssistant extends Employee {</span></div>
+<div class="code-line"><span class="ln">9</span><span class="lc">&nbsp;</span></div>
+<div class="code-line"><span class="ln">10</span><span class="lc">    ///////////////////////////////</span></div>
+<div class="code-line"><span class="ln">11</span><span class="lc">    ///</span></div>
+<div class="code-line"><span class="ln">12</span><span class="lc">    /// Attributes</span></div>
+<div class="code-line"><span class="ln">13</span><span class="lc">    ///</span></div>
+<div class="code-line"><span class="ln">14</span><span class="lc">    /// ///////////////////////////////</span></div>
+<div class="code-line"><span class="ln">15</span><span class="lc">&nbsp;</span></div>
+<div class="code-line"><span class="ln">16</span><span class="lc">    private int research_fund;</span></div>
+<div class="code-line"><span class="ln">17</span><span class="lc">&nbsp;</span></div>
+<div class="code-line"><span class="ln">18</span><span class="lc">    private int overtime;</span></div>
+<div class="code-line"><span class="ln">19</span><span class="lc">&nbsp;</span></div>
+<div class="code-line"><span class="ln">20</span><span class="lc">&nbsp;</span></div>
+<div class="code-line"><span class="ln">21</span><span class="lc">    ///////////////////////////////</span></div>
+<div class="code-line"><span class="ln">22</span><span class="lc">    ///</span></div>
+<div class="code-line"><span class="ln">23</span><span class="lc">    /// Display</span></div>
+<div class="code-line"><span class="ln">24</span><span class="lc">    ///</span></div>
+<div class="code-line"><span class="ln">25</span><span class="lc">    /// ///////////////////////////////</span></div>
+<div class="code-line"><span class="ln">26</span><span class="lc">&nbsp;</span></div>
+<div class="code-line"><span class="ln">27</span><span class="lc">    @Override</span></div>
+<div class="code-line"><span class="ln">28</span><span class="lc">    public void display(){</span></div>
+<div class="code-line"><span class="ln">29</span><span class="lc">&nbsp;</span></div>
+<div class="code-line"><span class="ln">30</span><span class="lc">        System.out.println(&quot;Category: Research Assistant&quot;);</span></div>
+<div class="code-line"><span class="ln">31</span><span class="lc">&nbsp;</span></div>
+<div class="code-line"><span class="ln">32</span><span class="lc">        super.display();</span></div>
+<div class="code-line"><span class="ln">33</span><span class="lc">&nbsp;</span></div>
+<div class="code-line"><span class="ln">34</span><span class="lc">        System.out.println(&quot;Gross Salary: &quot;+calculateGrossSalary());</span></div>
+<div class="code-line"><span class="ln">35</span><span class="lc">&nbsp;</span></div>
+<div class="code-line"><span class="ln">36</span><span class="lc">        System.out.println(&quot;Net Salary: &quot;+ calculateNetSalary());</span></div>
+<div class="code-line"><span class="ln">37</span><span class="lc">&nbsp;</span></div>
+<div class="code-line"><span class="ln">38</span><span class="lc">    }</span></div>
+<div class="code-line"><span class="ln">39</span><span class="lc">&nbsp;</span></div>
+<div class="code-line"><span class="ln">40</span><span class="lc">&nbsp;</span></div>
+<div class="code-line"><span class="ln">41</span><span class="lc">    //////////////////////////////////////</span></div>
+<div class="code-line"><span class="ln">42</span><span class="lc">    ///</span></div>
+<div class="code-line"><span class="ln">43</span><span class="lc">    /// Methods</span></div>
+<div class="code-line"><span class="ln">44</span><span class="lc">    ///</span></div>
+<div class="code-line"><span class="ln">45</span><span class="lc">    /// ////////////////////////////////////</span></div>
+<div class="code-line"><span class="ln">46</span><span class="lc">&nbsp;</span></div>
+<div class="code-line"><span class="ln">47</span><span class="lc">&nbsp;</span></div>
+<div class="code-line"><span class="ln">48</span><span class="lc">    private int calculateGrossSalary(){</span></div>
+<div class="code-line"><span class="ln">49</span><span class="lc">&nbsp;</span></div>
+<div class="code-line"><span class="ln">50</span><span class="lc">        return salary+overtime*2000;</span></div>
+<div class="code-line"><span class="ln">51</span><span class="lc">&nbsp;</span></div>
+<div class="code-line"><span class="ln">52</span><span class="lc">    }</span></div>
+<div class="code-line"><span class="ln">53</span><span class="lc">&nbsp;</span></div>
+<div class="code-line"><span class="ln">54</span><span class="lc">    private int calculateNetSalary(){</span></div>
+<div class="code-line"><span class="ln">55</span><span class="lc">&nbsp;</span></div>
+<div class="code-line"><span class="ln">56</span><span class="lc">        return calculateGrossSalary();</span></div>
+<div class="code-line"><span class="ln">57</span><span class="lc">&nbsp;</span></div>
+<div class="code-line"><span class="ln">58</span><span class="lc">    }</span></div>
+<div class="code-line"><span class="ln">59</span><span class="lc">    //////////////////////////////////////</span></div>
+<div class="code-line"><span class="ln">60</span><span class="lc">    ///</span></div>
+<div class="code-line"><span class="ln">61</span><span class="lc">    /// constructor</span></div>
+<div class="code-line"><span class="ln">62</span><span class="lc">    ///</span></div>
+<div class="code-line"><span class="ln">63</span><span class="lc">    /// ////////////////////////////////////</span></div>
+<div class="code-line"><span class="ln">64</span><span class="lc">&nbsp;</span></div>
+<div class="code-line"><span class="ln">65</span><span class="lc">    public ResearchAssistant(int e, String n, String a, String c, int s, String j, int r, int o){</span></div>
+<div class="code-line"><span class="ln">66</span><span class="lc">&nbsp;</span></div>
+<div class="code-line"><span class="ln">67</span><span class="lc">        super(e,n,a,c,s,j);</span></div>
+<div class="code-line"><span class="ln">68</span><span class="lc">&nbsp;</span></div>
+<div class="code-line"><span class="ln">69</span><span class="lc">        research_fund=r;</span></div>
+<div class="code-line"><span class="ln">70</span><span class="lc">&nbsp;</span></div>
+<div class="code-line"><span class="ln">71</span><span class="lc">        overtime=o;</span></div>
+<div class="code-line"><span class="ln">72</span><span class="lc">&nbsp;</span></div>
+<div class="code-line"><span class="ln">73</span><span class="lc">    }</span></div>
+<div class="code-line"><span class="ln">74</span><span class="lc">&nbsp;</span></div>
+<div class="code-line"><span class="ln">75</span><span class="lc">}</span></div>
+<div class="code-line"><span class="ln">76</span><span class="lc">&nbsp;</span></div>
+</div>
+  </div>
+  
+    <div class="doc-footer">
+      <span>FAST NUCES, Islamabad | CS 3004 SDA</span>
+      <a href="https://app.diagrams.net/#G1nRwCzrJhfgOZ1Y6eqKLwyh9LTZHH2wgM" class="footer-link">[Open Domain Model Draw.io ↗]</a>
+      <span>Page 19</span>
+    </div>
+    
+</div>
+
+<div class="a4-page">
+  
+    <div class="doc-header">
+      <div class="dh-left">
+        <img src="file:///home/ahmad-ali/Downloads/myfinalFianl/Overleaf_Deliverable4/images/fast_logo.png" class="dh-logo" alt="FAST">
+        <div>
+          <div class="dh-uni">FAST NUCES, Islamabad Campus</div>
+          <div class="dh-course">CS 3004 Software Design &amp; Architecture | Section E</div>
+        </div>
+      </div>
+      <div class="dh-right">
+        <div class="dh-part">Part 3: Code</div>
+        <div class="dh-team">Ahmad Ali Shah (25i0817) &amp; Muhammad Osaid Zahid (25i0576)</div>
+      </div>
+    </div>
+    
+  
+    <div class="section-banner">
+      <div style="width:140px;"></div>
+      <div class="sb-center">
+        <div class="sb-part-heading">Part 3</div>
+        <div class="sb-subtitle">Program Output</div>
+      </div>
+      <div style="width:140px; display:flex; justify-content:flex-end;">
+        <div style="width:1px;"></div>
+      </div>
+    </div>
+    
+  <div class="content-body output-gallery">
+    <div class="out-cap">Output 1:</div>
+    <img src="file:///home/ahmad-ali/Downloads/myfinalFianl/Overleaf_Deliverable4/images/output_1.png" class="out-shot" alt="Output 1">
+    <div class="out-cap" style="margin-top:6px;">Output 2:</div>
+    <img src="file:///home/ahmad-ali/Downloads/myfinalFianl/Overleaf_Deliverable4/images/output_2.png" class="out-shot" alt="Output 2">
+  </div>
+  
+    <div class="doc-footer">
+      <span>FAST NUCES, Islamabad | CS 3004 SDA</span>
+      <a href="https://app.diagrams.net/#G1nRwCzrJhfgOZ1Y6eqKLwyh9LTZHH2wgM" class="footer-link">[Open Domain Model Draw.io ↗]</a>
+      <span>Page 20</span>
+    </div>
+    
+</div>
+
+<div class="a4-page">
+  
+    <div class="doc-header">
+      <div class="dh-left">
+        <img src="file:///home/ahmad-ali/Downloads/myfinalFianl/Overleaf_Deliverable4/images/fast_logo.png" class="dh-logo" alt="FAST">
+        <div>
+          <div class="dh-uni">FAST NUCES, Islamabad Campus</div>
+          <div class="dh-course">CS 3004 Software Design &amp; Architecture | Section E</div>
+        </div>
+      </div>
+      <div class="dh-right">
+        <div class="dh-part">Part 3: Code</div>
+        <div class="dh-team">Ahmad Ali Shah (25i0817) &amp; Muhammad Osaid Zahid (25i0576)</div>
+      </div>
+    </div>
+    
+  
+    <div class="section-banner">
+      <div style="width:140px;"></div>
+      <div class="sb-center">
+        <div class="sb-part-heading">Part 3</div>
+        <div class="sb-subtitle">Program Output &amp; Override and Polymorphism</div>
+      </div>
+      <div style="width:140px; display:flex; justify-content:flex-end;">
+        <div style="width:1px;"></div>
+      </div>
+    </div>
+    
+  <div class="content-body">
+    <div class="out-cap">Output 3:</div>
+    <div style="text-align:center; margin-bottom:12px;">
+      <img src="file:///home/ahmad-ali/Downloads/myfinalFianl/Overleaf_Deliverable4/images/output_3.png" style="max-height:64mm; max-width:88%; border:2px solid #0A0A0C; box-shadow: 4px 4px 0px #1700D1;" alt="Output 3">
+    </div>
+
+    <div class="qa-card">
+      <div class="qa-header">Question: Describe how you manage override and polymorphism in your Java program.</div>
+      <div class="qa-body">
+        <div class="qa-block">
+          <h4>1. How We Manage Override</h4>
+          <ul>
+            <li><strong>Base Method in Parent Class:</strong> In <strong><code>Employee.java</code></strong>, we wrote a base <strong><code>public void display()</code></strong> method that prints the <strong>common employee details</strong> (<code>name</code>, <code>jobtitle</code>, and <code>salary</code>).</li>
+            <li><strong>Overriding in Child Classes:</strong> In <strong><code>Faculty.java</code></strong>, <strong><code>Staff.java</code></strong>, and <strong><code>ResearchAssistant.java</code></strong>, each class <strong>extends <code>Employee</code></strong> and defines its own <strong><code>public void display()</code></strong> method with the <strong>exact same method name and parameters</strong>.</li>
+            <li><strong>Placing <code>@Override</code>:</strong> We placed <strong><code>@Override</code></strong> above <code>public void display()</code> in all three child classes. <strong>Without <code>@Override</code> there is no issue and with <code>@Override</code> there is no issue</strong>, because Java <strong>automatically overrides</strong> the parent method when the signature matches, and <strong><code>@Override</code> confirms this at compile time</strong>.</li>
+            <li><strong>Reusing Parent Code via <code>super.display()</code>:</strong> Inside each child class <code>display()</code> method, we call <strong><code>super.display()</code></strong> to print the <strong>common fields</strong> from <code>Employee.java</code> and then print the <strong>extra salary and allowance details</strong> of that specific category.</li>
+          </ul>
+        </div>
+        <div class="qa-block" style="margin-top:10px;">
+          <h4>2. How We Manage Polymorphism</h4>
+          <ul>
+            <li><strong>Abstract Parent Reference:</strong> We made <strong><code>Employee.java</code></strong> an <strong>abstract parent class</strong> (<strong><code>public abstract class Employee</code></strong>) so it acts as a <strong>common reference type</strong> for all categories.</li>
+            <li><strong>Single Polymorphic List:</strong> In <strong><code>Main.java</code></strong>, we created one <strong><code>ArrayList&lt;Employee&gt; employees = new ArrayList&lt;&gt;();</code></strong> and stored <strong>4 <code>Faculty</code>, 2 <code>Staff</code>, and 3 <code>ResearchAssistant</code> objects</strong> inside it.</li>
+            <li><strong>Runtime Method Dispatch:</strong> Inside the loop <strong><code>for(Employee e : employees)</code></strong>, calling <strong><code>e.display()</code></strong> runs the <strong>overridden <code>display()</code> method</strong> of the <strong>actual object</strong> (<code>Faculty</code>, <code>Staff</code>, or <code>ResearchAssistant</code>) <strong>at runtime</strong>.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+    <div class="doc-footer">
+      <span>FAST NUCES, Islamabad | CS 3004 SDA</span>
+      <a href="https://app.diagrams.net/#G1nRwCzrJhfgOZ1Y6eqKLwyh9LTZHH2wgM" class="footer-link">[Open Domain Model Draw.io ↗]</a>
+      <span>Page 21</span>
+    </div>
+    
+</div>
+
+  <div class="page-canvas">
+    <div class="halftone-top"></div>
+    <div class="halftone-bottom"></div>
+
+    <header class="uni-header-card">
+      <div class="uni-logo-wrap">
+        <img src="file:///home/ahmad-ali/Downloads/myfinalFianl/canva_assets/fast_logo.png" alt="FAST NUCES Logo">
+      </div>
+      <div class="uni-text-center">
+        <div class="uni-name">National University of Computer &amp; Emerging Sciences</div>
+        <div class="uni-campus">FAST School of Computing • Islamabad Campus</div>
+        <div class="uni-dept">Department of Computer Science</div>
+      </div>
+      <div class="uni-spacer-right"></div>
+    </header>
+
+    <section class="retro-window-wrapper">
+      <img src="file:///home/ahmad-ali/Downloads/myfinalFianl/canva_assets/canva_pin.svg" class="canva-pin-icon" alt="Pin">
+      <img src="file:///home/ahmad-ali/Downloads/myfinalFianl/canva_assets/canva_cursor.svg" class="canva-cursor-icon" alt="Cursor">
+
+      <div class="retro-window">
+        <div class="window-titlebar">
+          <div></div>
+          <div class="win-title-center">DELIVERABLE 4</div>
+          <div class="win-controls">
+            <div class="win-btn">_</div>
+            <div class="win-btn">□</div>
+            <div class="win-btn">×</div>
+          </div>
+        </div>
+
+        <div class="window-inner-canvas" style="padding: 46px 26px;">
+          <div class="netshield-hero-brand" style="margin-bottom: 0;">
+            <a href="https://www.canva.com/d/DDTXvd8Huht7iyq" class="netshield-emblem" style="margin-bottom: 8px; text-decoration:none;">
+              <img src="file:///home/ahmad-ali/Downloads/myfinalFianl/canva_assets/netshield_canva_logo_transparent.png" alt="NetShield Canva Logo">
+            </a>
+            <h1 class="main-pixel-title" style="font-size: 38px; line-height: 1.25;">THANKS FOR<br>READING :)</h1>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="bottom-console-stack">
+      <div class="drawio-card">
+        <img src="file:///home/ahmad-ali/Downloads/myfinalFianl/canva_assets/canva_folder.svg" class="drawio-folder-icon" alt="Draw.io Folder">
+        <div class="drawio-info">
+          <span class="drawio-label">PUBLIC DRAW.IO LINKS</span>
+          <span class="drawio-title">Domain Model &amp; System SSD Diagrams</span>
+        </div>
+        <div class="drawio-btn-group">
+          <a href="https://app.diagrams.net/#G1nRwCzrJhfgOZ1Y6eqKLwyh9LTZHH2wgM" class="drawio-btn">DOMAIN MODEL ↗</a>
+          <a href="https://app.diagrams.net/#G1RvNqpo5HQvuI67l3NtzMoTUfMNSAp3Ib" class="drawio-btn">SYSTEM SSD ↗</a>
+        </div>
+      </div>
+
+      <footer class="cover-footer">
+        <span>FAST NUCES ISLAMABAD CAMPUS</span>
+        <span>AHMAD ALI SHAH (25i0817) &amp; MUHAMMAD OSAID ZAHID (25i0576)</span>
+        <span>SECTION E</span>
+      </footer>
+    </div>
+  </div>
+
+</body>
+</html>
