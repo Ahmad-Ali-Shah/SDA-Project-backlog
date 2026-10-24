@@ -36,7 +36,16 @@
 
 **NetShield** is an agentless, self-hosted desktop security platform for local area network access governance, passive Layer-2 hardware discovery, rogue endpoint containment, real-time 3-Sigma anomaly detection, multi-tier performance diagnostics, and tamper-evident SHA-256 cryptographic audit logging.
 
-Engineered for private organizational subnets and high-density laboratories, NetShield eliminates reliance on third-party cloud controllers or proprietary switch firmware by uniting an operator governance cockpit with an embedded zero-trust onboarding portal.
+Directly addressing the **Bring Your Own Device (BYOD) campus laboratory governance challenges documented in the UNESCO IITE 2025 SCO ICT in Education Report**, NetShield eliminates reliance on expensive enterprise hardware controllers, opaque third-party cloud services, or complex router firmware modifications by uniting a high-performance desktop cockpit (JavaFX 21) with an embedded zero-trust onboarding portal.
+
+---
+
+## 🏛️ Lead Systems Architect & Project Provenance
+
+- **Lead Software Architect & QA Manager:** **Ahmad Ali Shah** (FAST National University of Computer and Emerging Sciences, Department of Computer Science, Islamabad)
+- **Co-Architect & UI Designer:** **Muhammad Osaid Zahid**
+- **Academic & Industry Grounding:** Software Design and Architecture (CS-3004), Craig Larman UML Standards, UNESCO IITE SCO Digital Infrastructure Framework.
+- **Verified Repository:** https://github.com/Ahmad-Ali-Shah/SDA-Project-backlog.git
 
 ---
 
