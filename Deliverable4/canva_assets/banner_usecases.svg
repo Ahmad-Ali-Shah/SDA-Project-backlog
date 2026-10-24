@@ -58,7 +58,7 @@
       <path d="M104 116 L115 127 L138 104" fill="none" stroke="#1700D1" stroke-width="12" stroke-linecap="square"/>
     </g>
 
-    <text x="84" y="72" font-family="'Arial Black', Impact, sans-serif" font-size="22" font-weight="900" fill="#16301B" letter-spacing="1">12 CORE SECURITY WORKFLOWS & TRACEABILITY MATRIX</text>
+    <text x="84" y="72" font-family="'Arial Black', Impact, sans-serif" font-size="22" font-weight="900" fill="#16301B" letter-spacing="1">12 CORE SECURITY WORKFLOWS &amp; TRACEABILITY MATRIX</text>
     <text x="84" y="92" font-family="'Courier New', monospace" font-size="13" font-weight="bold" fill="#47624B" letter-spacing="0.8">SUBNET DISCOVERY // ZERO TRUST CONTAINMENT // CRYPTOGRAPHIC GOVERNANCE</text>
 
     <g transform="translate(838, 60)">

@@ -119,7 +119,7 @@
       </g>
     </g>
 
-    <!-- Title & Core Engineering Badges -->
+    <!-- Title &amp; Core Engineering Badges -->
     <rect x="234" y="72" width="214" height="26" fill="#47624B" stroke="#16301B" stroke-width="2"/>
     <text x="246" y="90" font-family="'Courier New', monospace" font-size="13" font-weight="bold" fill="#FBF9F5" letter-spacing="1.2">SELF HOSTED SECURITY</text>
 

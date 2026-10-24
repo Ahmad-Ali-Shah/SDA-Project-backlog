@@ -119,7 +119,7 @@
       </line>
     </g>
 
-    <!-- LAN Network Circuit Lines & Traveling Data Packets -->
+    <!-- LAN Network Circuit Lines &amp; Traveling Data Packets -->
     <line x1="84" y1="76" x2="120" y2="104" stroke="#FFFFFF" stroke-width="4"/>
     <line x1="156" y1="76" x2="120" y2="104" stroke="#FFFFFF" stroke-width="4"/>
 
@@ -135,7 +135,7 @@
       <animate attributeName="cy" values="76;104;76" dur="1.8s" repeatCount="indefinite"/>
     </circle>
 
-    <!-- Top-Left & Top-Right LAN Endpoint Node Squares -->
+    <!-- Top-Left &amp; Top-Right LAN Endpoint Node Squares -->
     <rect x="76" y="68" width="16" height="16" fill="#C8FF2E" stroke="#0A0A0C" stroke-width="3.5">
       <animate attributeName="fill" values="#C8FF2E;#FFFFFF;#C8FF2E" dur="1.8s" repeatCount="indefinite"/>
     </rect>
@@ -143,7 +143,7 @@
       <animate attributeName="fill" values="#FFFFFF;#C8FF2E;#FFFFFF" dur="1.8s" repeatCount="indefinite"/>
     </rect>
 
-    <!-- Central Cyber Hex Badge & Sentinel Checkmark -->
+    <!-- Central Cyber Hex Badge &amp; Sentinel Checkmark -->
     <g class="hex-center">
       <polygon points="120,76 154,96 154,136 120,156 86,136 86,96" fill="#0A0A0C"/>
       <polygon points="120,80 150,98 150,134 120,152 90,134 90,98" fill="#FFFFFF" stroke="#0A0A0C" stroke-width="3"/>
