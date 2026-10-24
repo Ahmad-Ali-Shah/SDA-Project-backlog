@@ -1,36 +1,170 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1264" height="1264" viewBox="0 0 240 240">
-  <!-- Outer Hard Pixel Shadow -->
-  <path d="M128 24 L212 56 L212 124 C212 178 174 214 128 230 C82 214 44 178 44 124 L44 56 Z" fill="#0A0A0C"/>
-  
-  <!-- Main Shield Outer Bevel Frame (Neon Lime #C8FF2E with Black Border) -->
-  <path d="M120 16 L204 48 L204 116 C204 170 166 206 120 222 C74 206 36 170 36 116 L36 48 Z" fill="#C8FF2E" stroke="#0A0A0C" stroke-width="6" stroke-linejoin="miter"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="520" viewBox="0 0 240 240">
+  <defs>
+    <!-- Clip path matching the Inner Shield Core -->
+    <clipPath id="innerShieldClip">
+      <path d="M120 30 L190 57 L190 115 C190 160 158 191 120 206 C82 191 50 160 50 115 L50 57 Z"/>
+    </clipPath>
 
-  <!-- Inner Shield Core (Canva Royal Blue #1700D1) -->
-  <path d="M120 30 L190 57 L190 115 C190 160 158 191 120 206 C82 191 50 160 50 115 L50 57 Z" fill="#1700D1" stroke="#0A0A0C" stroke-width="5" stroke-linejoin="miter"/>
+    <!-- Neon Lime Radar Scan Gradient -->
+    <linearGradient id="scanBeamGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#C8FF2E" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#C8FF2E" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#C8FF2E" stop-opacity="0"/>
+    </linearGradient>
 
-  <!-- Left Half Subtle Cyber Highlight -->
-  <path d="M120 33 L53 59 L53 115 C53 157 83 187 120 202 Z" fill="#2614E8"/>
+    <style>
+      @keyframes floatShield {
+        0%, 100% { transform: translateY(0px); }
+        50% { transform: translateY(-5px); }
+      }
+      @keyframes shadowPulse {
+        0%, 100% { transform: translate(0px, 0px); opacity: 1; }
+        50% { transform: translate(3px, 4px); opacity: 0.75; }
+      }
+      @keyframes gridFlow {
+        0% { stroke-dashoffset: 0; }
+        100% { stroke-dashoffset: -16; }
+      }
+      @keyframes checkDraw {
+        0%, 15% { stroke-dashoffset: 55; }
+        45%, 85% { stroke-dashoffset: 0; }
+        100% { stroke-dashoffset: 0; }
+      }
+      @keyframes hexPulse {
+        0%, 100% { transform: scale(1); }
+        50% { transform: scale(1.05); }
+      }
+      .shield-body {
+        animation: floatShield 3.2s ease-in-out infinite;
+        transform-origin: 120px 120px;
+      }
+      .shield-shadow {
+        animation: shadowPulse 3.2s ease-in-out infinite;
+        transform-origin: 128px 128px;
+      }
+      .grid-line {
+        animation: gridFlow 1.6s linear infinite;
+      }
+      .hex-center {
+        animation: hexPulse 2.4s ease-in-out infinite;
+        transform-origin: 120px 116px;
+      }
+      .check-mark {
+        stroke-dasharray: 55;
+        animation: checkDraw 3.2s ease-in-out infinite;
+      }
+    </style>
+  </defs>
 
-  <!-- Retro Pixel Grid Lines inside Shield -->
-  <line x1="66" y1="88" x2="174" y2="88" stroke="#4D3DFF" stroke-width="2" stroke-dasharray="4 4"/>
-  <line x1="66" y1="120" x2="174" y2="120" stroke="#4D3DFF" stroke-width="2" stroke-dasharray="4 4"/>
-  <line x1="66" y1="152" x2="174" y2="152" stroke="#4D3DFF" stroke-width="2" stroke-dasharray="4 4"/>
-  <line x1="120" y1="42" x2="120" y2="196" stroke="#4D3DFF" stroke-width="2" stroke-dasharray="4 4"/>
+  <!-- Outer Hard Pixel Shadow (Animated depth response) -->
+  <g class="shield-shadow">
+    <path d="M128 24 L212 56 L212 124 C212 178 174 214 128 230 C82 214 44 178 44 124 L44 56 Z" fill="#0A0A0C">
+      <animateTransform attributeName="transform" type="translate" values="0,0; 2,3; 0,0" dur="3.2s" repeatCount="indefinite"/>
+    </path>
+  </g>
 
-  <!-- LAN Network Circuit Nodes (Top Left, Top Right, Bottom) -->
-  <line x1="84" y1="76" x2="120" y2="104" stroke="#FFFFFF" stroke-width="4"/>
-  <line x1="156" y1="76" x2="120" y2="104" stroke="#FFFFFF" stroke-width="4"/>
-  <rect x="76" y="68" width="16" height="16" fill="#C8FF2E" stroke="#0A0A0C" stroke-width="3.5"/>
-  <rect x="148" y="68" width="16" height="16" fill="#C8FF2E" stroke="#0A0A0C" stroke-width="3.5"/>
+  <!-- Floating Main Shield Assembly -->
+  <g class="shield-body">
+    <animateTransform attributeName="transform" type="translate" values="0,0; 0,-5; 0,0" dur="3.2s" repeatCount="indefinite"/>
 
-  <!-- Central Cyber Hex Badge & Sentinel Checkmark -->
-  <polygon points="120,76 154,96 154,136 120,156 86,136 86,96" fill="#0A0A0C"/>
-  <polygon points="120,80 150,98 150,134 120,152 90,134 90,98" fill="#FFFFFF" stroke="#0A0A0C" stroke-width="3"/>
-  <path d="M104 116 L115 127 L138 104" fill="none" stroke="#1700D1" stroke-width="8" stroke-linecap="square" stroke-linejoin="miter"/>
+    <!-- Orbiting Retro Pixel Sparkles around Shield -->
+    <rect x="20" y="64" width="6" height="6" fill="#C8FF2E" stroke="#0A0A0C" stroke-width="1.5">
+      <animate attributeName="opacity" values="0.2;1;0.2" dur="1.8s" repeatCount="indefinite"/>
+      <animateTransform attributeName="transform" type="translate" values="0,0; 0,-6; 0,0" dur="1.8s" repeatCount="indefinite"/>
+    </rect>
+    <rect x="214" y="84" width="6" height="6" fill="#C8FF2E" stroke="#0A0A0C" stroke-width="1.5">
+      <animate attributeName="opacity" values="1;0.2;1" dur="2.1s" repeatCount="indefinite"/>
+      <animateTransform attributeName="transform" type="translate" values="0,0; 0,6; 0,0" dur="2.1s" repeatCount="indefinite"/>
+    </rect>
+    <rect x="28" y="168" width="5" height="5" fill="#4D3DFF" stroke="#0A0A0C" stroke-width="1.5">
+      <animate attributeName="opacity" values="0.3;1;0.3" dur="2.4s" repeatCount="indefinite"/>
+    </rect>
+    <rect x="208" y="160" width="5" height="5" fill="#4D3DFF" stroke="#0A0A0C" stroke-width="1.5">
+      <animate attributeName="opacity" values="1;0.3;1" dur="1.9s" repeatCount="indefinite"/>
+    </rect>
 
-  <!-- Bottom Pixel Banner "LAN" Tag -->
-  <rect x="92" y="164" width="56" height="20" fill="#C8FF2E" stroke="#0A0A0C" stroke-width="3.5"/>
-  <rect x="98" y="171" width="6" height="6" fill="#0A0A0C"/>
-  <rect x="117" y="171" width="6" height="6" fill="#1700D1"/>
-  <rect x="136" y="171" width="6" height="6" fill="#0A0A0C"/>
+    <!-- Main Shield Outer Bevel Frame (Neon Lime #C8FF2E with Black Border) -->
+    <path d="M120 16 L204 48 L204 116 C204 170 166 206 120 222 C74 206 36 170 36 116 L36 48 Z" fill="#C8FF2E" stroke="#0A0A0C" stroke-width="6" stroke-linejoin="miter">
+      <animate attributeName="fill" values="#C8FF2E;#D9FF66;#C8FF2E" dur="3.2s" repeatCount="indefinite"/>
+    </path>
+
+    <!-- Inner Shield Core (Canva Royal Blue #1700D1) -->
+    <path d="M120 30 L190 57 L190 115 C190 160 158 191 120 206 C82 191 50 160 50 115 L50 57 Z" fill="#1700D1" stroke="#0A0A0C" stroke-width="5" stroke-linejoin="miter"/>
+
+    <!-- Left Half Subtle Cyber Highlight -->
+    <path d="M120 33 L53 59 L53 115 C53 157 83 187 120 202 Z" fill="#2614E8"/>
+
+    <!-- Animated Retro Pixel Grid Lines inside Shield -->
+    <line class="grid-line" x1="66" y1="88" x2="174" y2="88" stroke="#4D3DFF" stroke-width="2" stroke-dasharray="4 4">
+      <animate attributeName="stroke-dashoffset" from="0" to="-16" dur="1.6s" repeatCount="indefinite"/>
+    </line>
+    <line class="grid-line" x1="66" y1="120" x2="174" y2="120" stroke="#4D3DFF" stroke-width="2" stroke-dasharray="4 4">
+      <animate attributeName="stroke-dashoffset" from="0" to="16" dur="1.6s" repeatCount="indefinite"/>
+    </line>
+    <line class="grid-line" x1="66" y1="152" x2="174" y2="152" stroke="#4D3DFF" stroke-width="2" stroke-dasharray="4 4">
+      <animate attributeName="stroke-dashoffset" from="0" to="-16" dur="1.6s" repeatCount="indefinite"/>
+    </line>
+    <line class="grid-line" x1="120" y1="42" x2="120" y2="196" stroke="#4D3DFF" stroke-width="2" stroke-dasharray="4 4">
+      <animate attributeName="stroke-dashoffset" from="0" to="-16" dur="1.6s" repeatCount="indefinite"/>
+    </line>
+
+    <!-- Sweeping LAN Sentinel Radar Beam (Clipped inside Inner Shield) -->
+    <g clip-path="url(#innerShieldClip)">
+      <rect x="48" y="25" width="144" height="22" fill="url(#scanBeamGrad)">
+        <animate attributeName="y" values="25;190;25" dur="3.6s" repeatCount="indefinite"/>
+      </rect>
+      <line x1="48" y1="36" x2="192" y2="36" stroke="#C8FF2E" stroke-width="1.5" stroke-opacity="0.75">
+        <animate attributeName="y1" values="36;201;36" dur="3.6s" repeatCount="indefinite"/>
+        <animate attributeName="y2" values="36;201;36" dur="3.6s" repeatCount="indefinite"/>
+      </line>
+    </g>
+
+    <!-- LAN Network Circuit Lines & Traveling Data Packets -->
+    <line x1="84" y1="76" x2="120" y2="104" stroke="#FFFFFF" stroke-width="4"/>
+    <line x1="156" y1="76" x2="120" y2="104" stroke="#FFFFFF" stroke-width="4"/>
+
+    <!-- Animated Packet Left -> Center -->
+    <circle r="3.5" fill="#C8FF2E" stroke="#0A0A0C" stroke-width="1.5">
+      <animate attributeName="cx" values="84;120;84" dur="1.8s" repeatCount="indefinite"/>
+      <animate attributeName="cy" values="76;104;76" dur="1.8s" repeatCount="indefinite"/>
+    </circle>
+
+    <!-- Animated Packet Right -> Center -->
+    <circle r="3.5" fill="#C8FF2E" stroke="#0A0A0C" stroke-width="1.5">
+      <animate attributeName="cx" values="156;120;156" dur="1.8s" repeatCount="indefinite"/>
+      <animate attributeName="cy" values="76;104;76" dur="1.8s" repeatCount="indefinite"/>
+    </circle>
+
+    <!-- Top-Left & Top-Right LAN Endpoint Node Squares -->
+    <rect x="76" y="68" width="16" height="16" fill="#C8FF2E" stroke="#0A0A0C" stroke-width="3.5">
+      <animate attributeName="fill" values="#C8FF2E;#FFFFFF;#C8FF2E" dur="1.8s" repeatCount="indefinite"/>
+    </rect>
+    <rect x="148" y="68" width="16" height="16" fill="#C8FF2E" stroke="#0A0A0C" stroke-width="3.5">
+      <animate attributeName="fill" values="#FFFFFF;#C8FF2E;#FFFFFF" dur="1.8s" repeatCount="indefinite"/>
+    </rect>
+
+    <!-- Central Cyber Hex Badge & Sentinel Checkmark -->
+    <g class="hex-center">
+      <polygon points="120,76 154,96 154,136 120,156 86,136 86,96" fill="#0A0A0C"/>
+      <polygon points="120,80 150,98 150,134 120,152 90,134 90,98" fill="#FFFFFF" stroke="#0A0A0C" stroke-width="3"/>
+      <path class="check-mark" d="M104 116 L115 127 L138 104" fill="none" stroke="#1700D1" stroke-width="8" stroke-linecap="square" stroke-linejoin="miter">
+        <animate attributeName="stroke" values="#1700D1;#2614E8;#1700D1" dur="1.6s" repeatCount="indefinite"/>
+      </path>
+    </g>
+
+    <!-- Bottom Pixel Banner "LAN" Switch Bar with Blinking Status LEDs -->
+    <rect x="92" y="164" width="56" height="20" fill="#C8FF2E" stroke="#0A0A0C" stroke-width="3.5"/>
+    <!-- LED 1 -->
+    <rect x="98" y="171" width="6" height="6" fill="#0A0A0C">
+      <animate attributeName="fill" values="#0A0A0C;#1700D1;#0A0A0C" dur="1.2s" begin="0s" repeatCount="indefinite"/>
+    </rect>
+    <!-- LED 2 -->
+    <rect x="117" y="171" width="6" height="6" fill="#1700D1">
+      <animate attributeName="fill" values="#1700D1;#FFFFFF;#1700D1" dur="1.2s" begin="0.4s" repeatCount="indefinite"/>
+    </rect>
+    <!-- LED 3 -->
+    <rect x="136" y="171" width="6" height="6" fill="#0A0A0C">
+      <animate attributeName="fill" values="#0A0A0C;#1700D1;#0A0A0C" dur="1.2s" begin="0.8s" repeatCount="indefinite"/>
+    </rect>
+  </g>
 </svg>
