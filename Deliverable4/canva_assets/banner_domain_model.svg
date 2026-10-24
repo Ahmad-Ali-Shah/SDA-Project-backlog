@@ -13,30 +13,22 @@
     </clipPath>
   </defs>
 
-  <!-- Hard Retro Window Shadow -->
   <rect x="18" y="16" width="884" height="92" fill="#16301B">
     <animateTransform attributeName="transform" type="translate" values="0,0; 2,2; 0,0" dur="2.8s" repeatCount="indefinite"/>
   </rect>
 
-  <!-- Floating Retro Window Group -->
   <g>
     <animateTransform attributeName="transform" type="translate" values="0,0; 0,-2.5; 0,0" dur="2.8s" repeatCount="indefinite"/>
-
-    <!-- Main Cream Window Body -->
     <rect x="12" y="10" width="884" height="92" fill="#FBF9F5" stroke="#16301B" stroke-width="3"/>
     <rect x="14" y="42" width="880" height="58" fill="url(#grid_banner_domain_model.svg)" opacity="0.65"/>
 
-    <!-- Animated Horizontal Light Sweep across Body -->
     <g clip-path="url(#clip_banner_domain_model.svg)">
       <rect x="-220" y="42" width="220" height="60" fill="url(#sweep_banner_domain_model.svg)">
         <animate attributeName="x" values="-220;920;-220" dur="4.5s" repeatCount="indefinite"/>
       </rect>
     </g>
 
-    <!-- Retro Yellow Window Top Bar (#F8B830) -->
     <rect x="12" y="10" width="884" height="32" fill="#F8B830" stroke="#16301B" stroke-width="3"/>
-
-    <!-- Blinking Status LEDs on Top Bar -->
     <rect x="26" y="20" width="11" height="11" fill="#16301B" stroke="#16301B" stroke-width="1.5">
       <animate attributeName="fill" values="#16301B;#C8FF2E;#16301B" dur="1.4s" begin="0s" repeatCount="indefinite"/>
     </rect>
@@ -47,9 +39,8 @@
       <animate attributeName="fill" values="#FBF9F5;#C8FF2E;#FBF9F5" dur="1.4s" begin="0.9s" repeatCount="indefinite"/>
     </rect>
 
-    <text x="84" y="31" font-family="'Courier New', monospace" font-size="13" font-weight="bold" fill="#16301B" letter-spacing="1.4">DELIVERABLE 4 // PART 1 CONCEPTUAL DOMAIN MODEL</text>
+    <text x="84" y="31" font-family="'Courier New', monospace" font-size="13" font-weight="bold" fill="#16301B" letter-spacing="1.4">NETSHIELD ARCHITECTURE // CONCEPTUAL DOMAIN MODEL</text>
 
-    <!-- Retro Window Buttons (Right) -->
     <g transform="translate(814, 16)">
       <rect x="0" y="0" width="20" height="20" fill="#FBF9F5" stroke="#16301B" stroke-width="2"/>
       <line x1="5" y1="10" x2="15" y2="10" stroke="#16301B" stroke-width="2"/>
@@ -60,7 +51,6 @@
       <line x1="65" y1="5" x2="55" y2="15" stroke="#16301B" stroke-width="2"/>
     </g>
 
-    <!-- Left Animated Mini Shield Emblem -->
     <g transform="translate(26, 46) scale(0.21)">
       <path d="M120 16 L204 48 L204 116 C204 170 166 206 120 222 C74 206 36 170 36 116 L36 48 Z" fill="#C8FF2E" stroke="#0A0A0C" stroke-width="10"/>
       <path d="M120 30 L190 57 L190 115 C190 160 158 191 120 206 C82 191 50 160 50 115 L50 57 Z" fill="#1700D1" stroke="#0A0A0C" stroke-width="8"/>
@@ -68,11 +58,9 @@
       <path d="M104 116 L115 127 L138 104" fill="none" stroke="#1700D1" stroke-width="12" stroke-linecap="square"/>
     </g>
 
-    <!-- Section Title & Subtitle -->
-    <text x="84" y="72" font-family="'Arial Black', Impact, sans-serif" font-size="22" font-weight="900" fill="#16301B" letter-spacing="1">PART 1: CONCEPTUAL DOMAIN MODEL (24 CLASSES)</text>
+    <text x="84" y="72" font-family="'Arial Black', Impact, sans-serif" font-size="22" font-weight="900" fill="#16301B" letter-spacing="1">CONCEPTUAL DOMAIN MODEL (24 DOMAIN ENTITIES)</text>
     <text x="84" y="92" font-family="'Courier New', monospace" font-size="13" font-weight="bold" fill="#47624B" letter-spacing="0.8">ZERO METHODS // ZERO FOREIGN KEYS // CLICK DIAGRAM TO OPEN DIRECTLY IN DRAW.IO</text>
 
-    <!-- Animated Retro Pixel Cursor on Right -->
     <g transform="translate(838, 60)">
       <animateTransform attributeName="transform" type="translate" values="838,60; 830,54; 838,60" dur="1.8s" repeatCount="indefinite"/>
       <polygon points="0,0 0,26 7,20 12,30 17,27 12,17 20,17" fill="#16301B" stroke="#FBF9F5" stroke-width="1.5"/>

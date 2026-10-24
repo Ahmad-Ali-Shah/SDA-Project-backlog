@@ -55,7 +55,7 @@
       <animate attributeName="fill" values="#FBF9F5;#C8FF2E;#FBF9F5" dur="1.4s" begin="0.9s" repeatCount="indefinite"/>
     </rect>
 
-    <text x="86" y="38" font-family="'Courier New', monospace" font-size="14" font-weight="bold" fill="#16301B" letter-spacing="1.4">FAST NUCES ISLAMABAD // CS 3004 SOFTWARE DESIGN AND ARCHITECTURE // SECTION E</text>
+    <text x="86" y="38" font-family="'Courier New', monospace" font-size="14" font-weight="bold" fill="#16301B" letter-spacing="1.4">ZERO TRUST SUBNET SECURITY // AGENTLESS LAN GOVERNANCE // CRYPTOGRAPHIC AUDIT</text>
 
     <!-- Retro Window Control Buttons (Right) -->
     <g transform="translate(802, 21)">
@@ -119,31 +119,31 @@
       </g>
     </g>
 
-    <!-- Title & Animated Retro Subtitle Badges -->
-    <rect x="234" y="72" width="196" height="26" fill="#47624B" stroke="#16301B" stroke-width="2"/>
-    <text x="246" y="90" font-family="'Courier New', monospace" font-size="13" font-weight="bold" fill="#FBF9F5" letter-spacing="1.2">PROJECT DELIVERABLE 4</text>
+    <!-- Title & Core Engineering Badges -->
+    <rect x="234" y="72" width="214" height="26" fill="#47624B" stroke="#16301B" stroke-width="2"/>
+    <text x="246" y="90" font-family="'Courier New', monospace" font-size="13" font-weight="bold" fill="#FBF9F5" letter-spacing="1.2">SELF HOSTED SECURITY</text>
 
-    <rect x="442" y="72" width="230" height="26" fill="#C8FF2E" stroke="#16301B" stroke-width="2">
+    <rect x="460" y="72" width="248" height="26" fill="#C8FF2E" stroke="#16301B" stroke-width="2">
       <animate attributeName="fill" values="#C8FF2E;#F8B830;#C8FF2E" dur="2.8s" repeatCount="indefinite"/>
     </rect>
-    <text x="454" y="90" font-family="'Courier New', monospace" font-size="13" font-weight="bold" fill="#0A0A0C" letter-spacing="1">CANVA RETRO EDITION</text>
+    <text x="472" y="90" font-family="'Courier New', monospace" font-size="13" font-weight="bold" fill="#0A0A0C" letter-spacing="1">REAL TIME ANOMALY ENGINE</text>
 
     <text x="234" y="138" font-family="'Arial Black', Impact, sans-serif" font-size="38" font-weight="900" fill="#16301B" letter-spacing="1">NETSHIELD LAN SENTINEL</text>
-    <text x="234" y="166" font-family="'Courier New', monospace" font-size="15" font-weight="bold" fill="#47624B">DOMAIN MODEL // 12 SYSTEM SEQUENCE DIAGRAMS // JAVA OOP POLYMORPHISM</text>
+    <text x="234" y="166" font-family="'Courier New', monospace" font-size="15" font-weight="bold" fill="#47624B">LAYER 2 ARP DISCOVERY // ROGUE ISOLATION // SHA 256 AUDIT CHAIN</text>
 
-    <!-- Bottom Pill Tags -->
+    <!-- Bottom Core Capability Pill Tags (No Roll Numbers) -->
     <g transform="translate(234, 184)">
-      <rect x="0" y="0" width="206" height="36" fill="#16301B"/>
-      <rect x="-3" y="-3" width="206" height="36" fill="#F8B830" stroke="#16301B" stroke-width="2.5"/>
-      <text x="14" y="20" font-family="'Courier New', monospace" font-size="13" font-weight="bold" fill="#16301B">AHMAD ALI (25I-0817)</text>
+      <rect x="0" y="0" width="202" height="36" fill="#16301B"/>
+      <rect x="-3" y="-3" width="202" height="36" fill="#F8B830" stroke="#16301B" stroke-width="2.5"/>
+      <text x="14" y="20" font-family="'Courier New', monospace" font-size="13" font-weight="bold" fill="#16301B">JAVA 21 + JAVAFX 21</text>
 
-      <rect x="222" y="0" width="226" height="36" fill="#16301B"/>
-      <rect x="219" y="-3" width="226" height="36" fill="#FBF9F5" stroke="#16301B" stroke-width="2.5"/>
-      <text x="234" y="20" font-family="'Courier New', monospace" font-size="13" font-weight="bold" fill="#16301B">M. OSAID ZAHID (25I-0576)</text>
+      <rect x="218" y="0" width="218" height="36" fill="#16301B"/>
+      <rect x="215" y="-3" width="218" height="36" fill="#FBF9F5" stroke="#16301B" stroke-width="2.5"/>
+      <text x="230" y="20" font-family="'Courier New', monospace" font-size="13" font-weight="bold" fill="#16301B">3 SIGMA TRAFFIC GUARD</text>
 
-      <rect x="464" y="0" width="166" height="36" fill="#16301B"/>
-      <rect x="461" y="-3" width="166" height="36" fill="#47624B" stroke="#16301B" stroke-width="2.5"/>
-      <text x="478" y="20" font-family="'Courier New', monospace" font-size="13" font-weight="bold" fill="#FBF9F5">22 PAGE MASTER PDF</text>
+      <rect x="452" y="0" width="184" height="36" fill="#16301B"/>
+      <rect x="449" y="-3" width="184" height="36" fill="#47624B" stroke="#16301B" stroke-width="2.5"/>
+      <text x="464" y="20" font-family="'Courier New', monospace" font-size="13" font-weight="bold" fill="#FBF9F5">SHA 256 WAL LEDGER</text>
     </g>
 
     <!-- Animated Retro Cursor Clicking Pill -->

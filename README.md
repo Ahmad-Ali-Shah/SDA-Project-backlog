@@ -11,46 +11,32 @@
 </p>
 
 <p align="center">
-  <a href="./Deliverable4/README.md"><img src="./Deliverable4/canva_assets/canva_folder.svg" alt="Canva Retro Folder" width="68"/></a>
+  <a href="./Deliverable4/README.md"><img src="./Deliverable4/canva_assets/canva_folder.svg" alt="System Design Gallery" width="68"/></a>
   &nbsp;&nbsp;&nbsp;&nbsp;
-  <a href="./25i-0817_25i-0576_SectionE.pdf"><img src="./Deliverable4/canva_assets/canva_pin.svg" alt="Canva Retro Pin" width="58"/></a>
+  <a href="https://app.diagrams.net/#G1nRwCzrJhfgOZ1Y6eqKLwyh9LTZHH2wgM"><img src="./Deliverable4/canva_assets/canva_pin.svg" alt="Domain Model Editor" width="58"/></a>
   &nbsp;&nbsp;&nbsp;&nbsp;
-  <a href="https://app.diagrams.net/#G1nRwCzrJhfgOZ1Y6eqKLwyh9LTZHH2wgM"><img src="./Deliverable4/canva_assets/canva_cursor.svg" alt="Canva Retro Cursor" width="58"/></a>
+  <a href="https://app.diagrams.net/#G1RvNqpo5HQvuI67l3NtzMoTUfMNSAp3Ib"><img src="./Deliverable4/canva_assets/canva_cursor.svg" alt="System Sequence Diagrams Editor" width="58"/></a>
 </p>
 
 # NetShield: Local Area Network Governance & Anomaly Sentinel
 
 <p align="center">
-  <a href="./Deliverable4/README.md"><img src="https://img.shields.io/badge/Deliverable%204%20Gallery-Open%20Deliverable4%2FREADME.md-C8FF2E?style=for-the-badge&labelColor=16301B" alt="Deliverable 4 Gallery"/></a>
-  <a href="./25i-0817_25i-0576_SectionE.pdf"><img src="https://img.shields.io/badge/Master%20PDF-25i--0817__25i--0576__SectionE.pdf-F8B830?style=for-the-badge&labelColor=16301B" alt="Deliverable 4 PDF"/></a>
-  <a href="https://www.canva.com/d/DDTXvd8Huht7iyq"><img src="https://img.shields.io/badge/Canva-NetShield%20Logo-00C4CC?style=for-the-badge&logo=canva&logoColor=white" alt="Canva Logo"/></a>
+  <a href="./Deliverable4/README.md"><img src="https://img.shields.io/badge/Architecture%20Gallery-Domain%20Model%20%26%2012%20SSDs-C8FF2E?style=for-the-badge&labelColor=16301B" alt="Architecture Gallery"/></a>
+  <a href="https://app.diagrams.net/#G1nRwCzrJhfgOZ1Y6eqKLwyh9LTZHH2wgM"><img src="https://img.shields.io/badge/Draw.io-Interactive%20Domain%20Model-F8B830?style=for-the-badge&labelColor=16301B" alt="Interactive Domain Model"/></a>
+  <a href="https://app.diagrams.net/#G1RvNqpo5HQvuI67l3NtzMoTUfMNSAp3Ib"><img src="https://img.shields.io/badge/Draw.io-12%20Sequence%20Diagrams-1700D1?style=for-the-badge&labelColor=16301B" alt="12 Sequence Diagrams"/></a>
+  <a href="https://www.canva.com/d/DDTXvd8Huht7iyq"><img src="https://img.shields.io/badge/Canva-Brand%20Identity-00C4CC?style=for-the-badge&logo=canva&logoColor=white" alt="Canva Brand Identity"/></a>
 </p>
 
-![Java](https://img.shields.io/badge/Language-Java%2021-ED8B00?style=for-the-badge&logo=openjdk&logoColor=white)
-![JavaFX](https://img.shields.io/badge/GUI-JavaFX%2021-FF4081?style=for-the-badge)
-![SQLite](https://img.shields.io/badge/Storage-SQLite%203%20(JDBC)-003B57?style=for-the-badge&logo=sqlite&logoColor=white)
-![Course](https://img.shields.io/badge/Course-CS--3004%20SDA%20(Sec%20E)-0284c7?style=for-the-badge)
-![Institution](https://img.shields.io/badge/Institution-FAST%20NUCES%20Islamabad-0f172a?style=for-the-badge)
+<p align="center">
+  <img src="https://img.shields.io/badge/Language-Java%2021%20(Virtual%20Threads)-ED8B00?style=for-the-badge&logo=openjdk&logoColor=white" alt="Java 21"/>
+  <img src="https://img.shields.io/badge/Desktop%20Cockpit-JavaFX%2021-FF4081?style=for-the-badge" alt="JavaFX 21"/>
+  <img src="https://img.shields.io/badge/Persistence-SQLite%203%20(WAL%20Mode)-003B57?style=for-the-badge&logo=sqlite&logoColor=white" alt="SQLite 3 WAL"/>
+  <img src="https://img.shields.io/badge/Security-SHA--256%20%26%20AES--256--GCM-16301B?style=for-the-badge" alt="Cryptography"/>
+</p>
 
-**NetShield** is an agentless, self-hosted desktop application for local area network access management, passive hardware device discovery, rogue endpoint containment, performance diagnostics, and cryptographic audit governance.
+**NetShield** is an agentless, self-hosted desktop security platform for local area network access governance, passive Layer-2 hardware discovery, rogue endpoint containment, real-time 3-Sigma anomaly detection, multi-tier performance diagnostics, and tamper-evident SHA-256 cryptographic audit logging.
 
-Engineered specifically for university computer laboratories and private organizational subnets, NetShield eliminates reliance on opaque third-party cloud services or complex router firmware configurations by providing network administrators and system operators with a unified desktop governance cockpit and embedded onboarding portal.
-
----
-
-## 👥 Scrum Team & Academic Metadata
-
-- **Institution:** FAST National University of Computer and Emerging Sciences, Islamabad Campus
-- **Department:** Department of Computer Science
-- **Course:** Software Design and Architecture (CS-3004), Section E
-- **Instructor:** Dr. Javaria Imtiaz
-- **Deliverables Included:**
-  - **Deliverable 1 & 2:** Problem Formulation, Empirical Research Backlog & Agile Scrum Product Backlog
-  - **Deliverable 3:** Complete 12-Use-Case Model, High-Resolution UML Diagram & Fully Dressed Specifications ([`Deliverable3_NetShield_Master.pdf`](Deliverable3_NetShield_Master.pdf))
-  - **Deliverable 4:** Conceptual Domain Model, 12 System Sequence Diagrams & Java OOP Polymorphism ([`Deliverable4/README.md`](Deliverable4/README.md) · [`25i-0817_25i-0576_SectionE.pdf`](25i-0817_25i-0576_SectionE.pdf))
-- **Team Members:**
-  - **Ahmad Ali Shah** (`25i-0817`) · *Product Owner, Lead Architect & QA Manager*
-  - **Muhammad Osaid Zahid** (`25i-0576`) · *Scrum Master, Lead Developer & UI Designer*
+Engineered for private organizational subnets and high-density laboratories, NetShield eliminates reliance on third-party cloud controllers or proprietary switch firmware by uniting an operator governance cockpit with an embedded zero-trust onboarding portal.
 
 ---
 
@@ -58,17 +44,17 @@ Engineered specifically for university computer laboratories and private organiz
   <img src="./Deliverable4/canva_assets/banner_overview.svg" alt="Key Engineering Highlights Banner" width="900"/>
 </p>
 
-## 🚀 Key Engineering Highlights
+## 🚀 Core Security & Systems Engineering Capabilities
 
-1. **Continuous Agentless Discovery (`UC-01`):** Discovers all active subnet hosts in under 5 seconds via asynchronous parallel ICMP/UDP echo sweeps and local Layer-2 OS ARP cache harvesting without requiring client agents.
-2. **Hardware Identity Resolution & Smart Device Authorization (`UC-03`):** Evaluates Bit-1 of the first MAC octet (`(octet[0] & 0x02) != 0`) to classify endpoints into **Physical Factory Hardware** vs. **Locally Administered / Randomized Addresses**, binding verified endpoints to institutional identities.
-3. **Active Rogue Isolation & Evidence-Based Dispute Verification (`UC-02`, `UC-07`):** Isolates rogue nodes at Layer-2. Quarantined students accessing the network are intercepted by an embedded captive portal where they can submit identity claims or dispute isolation. If remediation proof fails (e.g., an unauthorized share on port 445 remains active), the appeal is rejected, escalated to a strict Layer-2 blacklist, and recorded in the audit ledger.
-4. **Real-Time Traffic Anomaly Sentinel (`UC-04`):** Continuous 1 Hz socket telemetry computes a moving 3-Sigma Gaussian baseline ($X_t > \mu + 3\sigma$) to detect ARP poisoning and packet floods automatically.
-5. **Tamper-Evident SHA-256 Audit Ledger & Reporting (`UC-05`, `UC-06`, `UC-08`):** Implements cryptographic forward hash chaining (`Hash[n] = SHA-256(BlockID[n] || Timestamp[n] || EventType[n] || Actor[n] || Payload[n] || Hash[n-1])`) for non-repudiable security history and sealed PDF/CSV compliance reports.
-6. **Multi-Tier Connection Quality Diagnostics (`UC-09`):** Measures local router ping, upstream WAN latency, statistical jitter ($\sigma$), and packet loss while attributing bandwidth consumption to local OS processes.
-7. **Deep Device Security Inspection (`UC-10`):** Non-blocking socket sweeps across high-risk communication channels (21, 22, 23, 80, 443, 445, 3389) to detect exposed cleartext services.
-8. **In-Band Network Announcements (`UC-11`):** Dispatches instant exam notices and urgent advisories across the subnet via UDP broadcast (`255.255.255.255:45454`) and embedded Server-Sent Events (SSE).
-9. **Automated Uplink Diagnosis & Self-Healing Recovery (`UC-12`):** Resolves *"Connected without Internet"* failures via a 4-hop probe (NIC $\rightarrow$ Local Router $\rightarrow$ DNS $\rightarrow$ WAN) with automated fallback remediation and encrypted database snapshot protection.
+1. **Sub-5-Second Agentless Subnet Discovery (`UC-01`):** Discovers all active subnet endpoints in under 5 seconds using Java 21 virtual threads, parallel ICMP/UDP echo sweeps, and local Layer-2 OS ARP cache harvesting without client agents.
+2. **IEEE 802.3 Hardware Identity Classification (`UC-03`):** Inspects Bit-1 of the first MAC octet (`(octet[0] & 0x02) != 0`) to distinguish **Globally Unique Factory Hardware (OUI)** from **Locally Administered / Randomized MAC Addresses** before binding devices to verified identities.
+3. **Zero-Trust Layer-2 Rogue Containment & Automated Appeal Verification (`UC-02`, `UC-07`):** Isolates unauthorized endpoints at Layer-2 and intercepts browser traffic via an embedded captive portal. When a quarantined host submits a remediation appeal, NetShield runs an automated non-blocking socket verification sweep to confirm risky services (e.g., SMB port 445) are closed before restoring access.
+4. **Real-Time 3-Sigma Traffic Anomaly Sentinel (`UC-04`):** Continuous 1 Hz socket telemetry computes a rolling Gaussian baseline ($X_t > \mu + 3\sigma$) per host to detect ARP poisoning, broadcast storms, and packet floods automatically.
+5. **Tamper-Evident SHA-256 Hash-Chained Audit Ledger (`UC-05`, `UC-06`, `UC-08`):** Every security action is committed to a forward-linked cryptographic ledger (`Hash[n] = SHA-256(BlockID[n] || Timestamp[n] || EventType[n] || Actor[n] || Payload[n] || Hash[n-1])`) with one-click chain integrity verification and sealed PDF/CSV compliance exports.
+6. **Multi-Tier Latency, Jitter & Process Socket Attribution (`UC-09`):** Benchmarks local gateway RTT, upstream WAN latency, statistical jitter ($\sigma$), and packet loss while mapping active sockets to local OS processes (`ProcessHandle` API).
+7. **Non-Blocking Port Vulnerability Inspector (`UC-10`):** Asynchronous `SocketChannel` scanner auditing critical exposure ports (`21, 22, 23, 80, 443, 445, 3389`) with automated service banner grabbing and risk scoring.
+8. **Dual-Channel In-Band Subnet Advisories (`UC-11`):** Dispatches cryptographically signed network advisories across `255.255.255.255:45454` (UDP broadcast) and real-time Server-Sent Events (SSE).
+9. **4-Hop Uplink Self-Healing & Encrypted Snapshots (`UC-12`):** Diagnoses *"Connected without Internet"* failures across NIC $\rightarrow$ Gateway $\rightarrow$ DNS $\rightarrow$ WAN hops and creates AES-256-GCM encrypted SQLite `VACUUM INTO` database snapshots.
 
 ---
 
@@ -76,9 +62,9 @@ Engineered specifically for university computer laboratories and private organiz
   <img src="./Deliverable4/canva_assets/banner_architecture.svg" alt="System Architecture Banner" width="900"/>
 </p>
 
-## 🏛️ System Architecture
+## 🏛️ Clean Layered System Architecture
 
-NetShield is structured according to **Clean Layered Architecture (Domain-Driven Design)**:
+NetShield is architected using **Domain-Driven Design (DDD)** and strict separation of concerns across four decoupled tiers:
 
 ```mermaid
 flowchart TB
@@ -87,7 +73,7 @@ flowchart TB
         UI_Dev["Device Inspector & Security Modal"]
         UI_Diag["Connection Quality Chart & Heatmap"]
         UI_Audit["Tamper-Evident Security History View"]
-        UI_Portal["Student Captive Onboarding Portal"]
+        UI_Portal["Captive Onboarding Portal"]
     end
 
     subgraph Controllers["Application & Orchestration Layer"]
@@ -122,64 +108,48 @@ flowchart TB
 ---
 
 <p align="center">
-  <img src="./Deliverable4/canva_assets/banner_usecases.svg" alt="Canonical 12 Use Cases Banner" width="900"/>
+  <img src="./Deliverable4/canva_assets/banner_usecases.svg" alt="Core Security Workflows Banner" width="900"/>
 </p>
 
-## 📊 Official Deliverable 3 Use Case Model (12 Canonical Use Cases)
+## 📊 Core Security Workflows & Traceability Matrix
 
 <p align="center">
-  <img src="diagrams/NetShield_Crisp_Diagram.png" alt="NetShield Deliverable 3 Official Use Case Diagram" width="760"/>
+  <img src="diagrams/NetShield_Crisp_Diagram.png" alt="NetShield System Use Case Topology" width="760"/>
 </p>
 
-### Canonical 12 Use Case Summary & Traceability Matrix
-
-| ID | Official Deliverable 3 Use Case Name | Primary Actor | Secondary / Internal | UML Relationship | Deliverable 3 Spec | Deliverable 4 Domain Model & SSD |
-| :---: | :--- | :--- | :--- | :---: | :---: | :---: |
-| **UC-01** | **Scan Network Devices** | Network Administrator | OS Network System | Base EBP | [`Scan_Network_Devices_Done.md`](specifications/done/Scan_Network_Devices_Done.md) | [`UC1_DOMAINMODEL_1.md`](domain_models/UC1_DOMAINMODEL_1.md) |
-| **UC-02** | **Isolate Rogue Device** | Network Administrator | None | `<<extend>>` UC-01<br>`<<include>>` UC-08 | [`Isolate_Rogue_Device_Done.md`](specifications/done/Isolate_Rogue_Device_Done.md) | [`UC2_DOMAINMODEL_2.md`](domain_models/UC2_DOMAINMODEL_2.md) |
-| **UC-03** | **Authorize Device** | Network Administrator | None | `<<extend>>` UC-01 | [`Authorize_Device_Done.md`](specifications/done/Authorize_Device_Done.md) | [`UC3_DOMAINMODEL_3.md`](domain_models/UC3_DOMAINMODEL_3.md) |
-| **UC-04** | **Detect Suspicious Activity** | Network Administrator | OS Network System | Base Sentinel EBP | [`Detect_Suspicious_Activity_Done.md`](specifications/done/Detect_Suspicious_Activity_Done.md) | [`UC4_DOMAINMODEL_4.md`](domain_models/UC4_DOMAINMODEL_4.md) |
-| **UC-05** | **Inspect Security History** | Network Administrator | None | Base Auditor EBP | [`Inspect_Security_History_Done.md`](specifications/done/Inspect_Security_History_Done.md) | [`UC5_DOMAINMODEL_5.md`](domain_models/UC5_DOMAINMODEL_5.md) |
-| **UC-06** | **Generate Security Report** | Network Administrator | None | `<<extend>>` UC-05 | [`Generate_Security_Report_Done.md`](specifications/done/Generate_Security_Report_Done.md) | [`UC6_DOMAINMODEL_6.md`](domain_models/UC6_DOMAINMODEL_6.md) |
-| **UC-07** | **Claim Device Identity** | User (Student / Faculty) | None | Primary User EBP | [`Claim_Device_Identity_Done.md`](specifications/done/Claim_Device_Identity_Done.md) | [`UC7_DOMAINMODEL_7.md`](domain_models/UC7_DOMAINMODEL_7.md) |
-| **UC-08** | **Record Security Event** | None (Automated Service) | Security Kernel | `<<include>>` by UC-02, UC-10, UC-12 | [`Record_Security_Event_Done.md`](specifications/done/Record_Security_Event_Done.md) | [`UC8_DOMAINMODEL_8.md`](domain_models/UC8_DOMAINMODEL_8.md) |
-| **UC-09** | **Check Connection Quality** | User (Student / Faculty) | None | Primary User EBP | [`Check_Connection_Quality_Done.md`](specifications/done/Check_Connection_Quality_Done.md) | [`UC9_DOMAINMODEL_9.md`](domain_models/UC9_DOMAINMODEL_9.md) |
-| **UC-10** | **Inspect Device Security** | Network Administrator | OS Network System | `<<extend>>` UC-01<br>`<<include>>` UC-08 | [`Inspect_Device_Security_Done.md`](specifications/done/Inspect_Device_Security_Done.md) | [`UC10_DOMAINMODEL_10.md`](domain_models/UC10_DOMAINMODEL_10.md) |
-| **UC-11** | **Send Network Announcement** | Network Administrator | None | Base Admin EBP | [`Send_Network_Announcement_Done.md`](specifications/done/Send_Network_Announcement_Done.md) | [`UC11_DOMAINMODEL_11.md`](domain_models/UC11_DOMAINMODEL_11.md) |
-| **UC-12** | **Restore Internet Access** | Network Administrator & User | OS Network System | `<<include>>` UC-08 | [`Restore_Internet_Access_Done.md`](specifications/done/Restore_Internet_Access_Done.md) | [`UC12_DOMAINMODEL_12.md`](domain_models/UC12_DOMAINMODEL_12.md) |
+| ID | Security Workflow | Primary Actor | Architectural Pattern | Specification | Domain Model & SSD |
+| :---: | :--- | :--- | :---: | :---: | :---: |
+| **UC-01** | **Scan Network Devices** | Network Administrator | Async Subnet Discovery | [`Scan_Network_Devices_Done.md`](specifications/done/Scan_Network_Devices_Done.md) | [`UC1_DOMAINMODEL_1.md`](domain_models/UC1_DOMAINMODEL_1.md) |
+| **UC-02** | **Isolate Rogue Device** | Network Administrator | `<<extend>>` UC-01 · `<<include>>` UC-08 | [`Isolate_Rogue_Device_Done.md`](specifications/done/Isolate_Rogue_Device_Done.md) | [`UC2_DOMAINMODEL_2.md`](domain_models/UC2_DOMAINMODEL_2.md) |
+| **UC-03** | **Authorize Device** | Network Administrator | `<<extend>>` UC-01 | [`Authorize_Device_Done.md`](specifications/done/Authorize_Device_Done.md) | [`UC3_DOMAINMODEL_3.md`](domain_models/UC3_DOMAINMODEL_3.md) |
+| **UC-04** | **Detect Suspicious Activity** | Network Administrator | 3-Sigma Anomaly Sentinel | [`Detect_Suspicious_Activity_Done.md`](specifications/done/Detect_Suspicious_Activity_Done.md) | [`UC4_DOMAINMODEL_4.md`](domain_models/UC4_DOMAINMODEL_4.md) |
+| **UC-05** | **Inspect Security History** | Network Administrator | Forward Hash Verification | [`Inspect_Security_History_Done.md`](specifications/done/Inspect_Security_History_Done.md) | [`UC5_DOMAINMODEL_5.md`](domain_models/UC5_DOMAINMODEL_5.md) |
+| **UC-06** | **Generate Security Report** | Network Administrator | `<<extend>>` UC-05 | [`Generate_Security_Report_Done.md`](specifications/done/Generate_Security_Report_Done.md) | [`UC6_DOMAINMODEL_6.md`](domain_models/UC6_DOMAINMODEL_6.md) |
+| **UC-07** | **Claim Device Identity** | Endpoint User | Zero-Trust Captive Onboarding | [`Claim_Device_Identity_Done.md`](specifications/done/Claim_Device_Identity_Done.md) | [`UC7_DOMAINMODEL_7.md`](domain_models/UC7_DOMAINMODEL_7.md) |
+| **UC-08** | **Record Security Event** | Security Kernel | `<<include>>` SHA-256 Commit | [`Record_Security_Event_Done.md`](specifications/done/Record_Security_Event_Done.md) | [`UC8_DOMAINMODEL_8.md`](domain_models/UC8_DOMAINMODEL_8.md) |
+| **UC-09** | **Check Connection Quality** | Endpoint User | Multi-Tier RTT, Jitter & PID | [`Check_Connection_Quality_Done.md`](specifications/done/Check_Connection_Quality_Done.md) | [`UC9_DOMAINMODEL_9.md`](domain_models/UC9_DOMAINMODEL_9.md) |
+| **UC-10** | **Inspect Device Security** | Network Administrator | `<<extend>>` UC-01 · `<<include>>` UC-08 | [`Inspect_Device_Security_Done.md`](specifications/done/Inspect_Device_Security_Done.md) | [`UC10_DOMAINMODEL_10.md`](domain_models/UC10_DOMAINMODEL_10.md) |
+| **UC-11** | **Send Network Announcement** | Network Administrator | UDP & SSE Subnet Broadcast | [`Send_Network_Announcement_Done.md`](specifications/done/Send_Network_Announcement_Done.md) | [`UC11_DOMAINMODEL_11.md`](domain_models/UC11_DOMAINMODEL_11.md) |
+| **UC-12** | **Restore Internet Access** | Network Administrator | 4-Hop Self-Healing & Backup | [`Restore_Internet_Access_Done.md`](specifications/done/Restore_Internet_Access_Done.md) | [`UC12_DOMAINMODEL_12.md`](domain_models/UC12_DOMAINMODEL_12.md) |
 
 ---
 
-## 📁 Repository Structure
+## 📁 Repository Navigation
 
-```text
-.
-├── NetShield_Logo.svg                                 # Animated moving vector brand emblem
-├── README.md                                          # Master project overview & architecture index
-├── 25i-0817_25i-0576_SectionE.pdf                     # Official 22-page compiled Deliverable 4 submission PDF
-├── Deliverable4/                                      # Complete Deliverable 4 folder & visual gallery
-│   ├── README.md                                      # Visual gallery of Domain Model, 12 SSDs & Java OOP
-│   ├── 25i-0817_25i-0576_SectionE.pdf                 # Deliverable 4 master PDF copy
-│   ├── NetShield_Domain_Model.png                     # High-resolution Conceptual Domain Model
-│   ├── ssd_images/                                    # All 12 System Sequence Diagram images (UC-01 to UC-12)
-│   ├── canva_assets/                                  # Animated Canva retro SVG banners, icons & logo
-│   └── Overleaf_Deliverable4/                         # LaTeX source & Java OOP code files
-├── Deliverable3_NetShield_Master.pdf                  # Official 27-page compiled Deliverable 3 report
-├── diagrams/                                          # High-resolution Deliverable 3 Use Case diagrams
-├── domain_models/                                     # Detailed Domain Model & SSD specifications (UC-01 to UC-12)
-├── specifications/                                    # Finalized Deliverable 3 black-box Use Case specifications
-└── graphify-out/                                      # Graphify Knowledge Graph (graph.json, GRAPH_REPORT.md, graph.html)
-```
+- **[`Deliverable4/README.md`](./Deliverable4/README.md)** — Interactive Visual Architecture Gallery (24-Class Conceptual Domain Model, all 12 System Sequence Diagrams with direct Draw.io editor links, and Java OOP Polymorphism implementation).
+- **[`domain_models/`](./domain_models/README.md)** — Deep-dive Conceptual Domain Models, behavioral flowcharts, and operation contracts (`UC-01` through `UC-12`).
+- **[`specifications/done/`](./specifications/done/)** — Complete black-box Use Case specifications and scenario extensions.
+- **[`graphify-out/`](./graphify-out/GRAPH_REPORT.md)** — Automated Knowledge Graph (`graph.json`, `GRAPH_REPORT.md`, `graph.html`) mapping 62 architectural entities and 95 relationships.
 
 ---
 
-## 🛠️ Technology Stack & Requirements
+## 🛠️ Technology Stack
 
-- **JDK Version:** OpenJDK 21 (LTS) or OpenJDK 17
-- **Desktop Interface:** OpenJFX 21
-- **Database Engine:** SQLite 3 via `org.sqlite.JDBC` (WAL mode enabled)
-- **Networking:** Standard `java.net`, `java.nio.channels.SocketChannel`, `com.sun.net.httpserver.HttpServer`
-- **Cryptography:** `java.security.MessageDigest` (SHA-256), `javax.crypto.Cipher` (AES-256-GCM)
+- **Runtime:** OpenJDK 21 (LTS) with Virtual Threads (`Executors.newVirtualThreadPerTaskExecutor()`)
+- **Desktop Cockpit:** OpenJFX 21 (Hardware-Accelerated JavaFX Scene Graph)
+- **Persistence:** SQLite 3 via `org.sqlite.JDBC` (Write-Ahead Logging `WAL` mode)
+- **Network Stack:** `java.net.InetAddress`, `java.nio.channels.SocketChannel`, `com.sun.net.httpserver.HttpServer`, `DatagramSocket`
+- **Cryptography:** `java.security.MessageDigest` (`SHA-256`), `javax.crypto.Cipher` (`AES-256-GCM` + `PBKDF2WithHmacSHA256`)
 
 ---
 

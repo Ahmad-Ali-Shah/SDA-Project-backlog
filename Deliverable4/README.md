@@ -5,23 +5,22 @@
 </p>
 
 <p align="center">
-  <a href="./25i-0817_25i-0576_SectionE.pdf">
-    <img src="./canva_assets/netshield_retro_hero.svg" alt="Deliverable 4 Canva Retro Hero Banner" width="900"/>
+  <a href="https://app.diagrams.net/#G1nRwCzrJhfgOZ1Y6eqKLwyh9LTZHH2wgM">
+    <img src="./canva_assets/netshield_retro_hero.svg" alt="NetShield Canva Retro Hero Banner" width="900"/>
   </a>
 </p>
 
 <p align="center">
-  <a href="./25i-0817_25i-0576_SectionE.pdf"><img src="./canva_assets/canva_folder.svg" alt="Canva Retro Folder" width="68"/></a>
+  <a href="../README.md"><img src="./canva_assets/canva_folder.svg" alt="Main Repository" width="68"/></a>
   &nbsp;&nbsp;&nbsp;&nbsp;
-  <a href="https://app.diagrams.net/#G1nRwCzrJhfgOZ1Y6eqKLwyh9LTZHH2wgM"><img src="./canva_assets/canva_pin.svg" alt="Canva Retro Pin" width="58"/></a>
+  <a href="https://app.diagrams.net/#G1nRwCzrJhfgOZ1Y6eqKLwyh9LTZHH2wgM"><img src="./canva_assets/canva_pin.svg" alt="Domain Model Editor" width="58"/></a>
   &nbsp;&nbsp;&nbsp;&nbsp;
-  <a href="https://app.diagrams.net/#G1RvNqpo5HQvuI67l3NtzMoTUfMNSAp3Ib"><img src="./canva_assets/canva_cursor.svg" alt="Canva Retro Cursor" width="58"/></a>
+  <a href="https://app.diagrams.net/#G1RvNqpo5HQvuI67l3NtzMoTUfMNSAp3Ib"><img src="./canva_assets/canva_cursor.svg" alt="System Sequence Diagrams Editor" width="58"/></a>
 </p>
 
-# Project Deliverable 4 — Domain Model, 12 SSDs & Java OOP Polymorphism
+# NetShield Architecture Gallery — Domain Model, 12 SSDs & OOP Design
 
 <p align="center">
-  <a href="./25i-0817_25i-0576_SectionE.pdf"><img src="https://img.shields.io/badge/Master%20PDF-25i--0817__25i--0576__SectionE.pdf-F8B830?style=for-the-badge&labelColor=16301B" alt="Deliverable 4 PDF"/></a>
   <a href="https://app.diagrams.net/#G1nRwCzrJhfgOZ1Y6eqKLwyh9LTZHH2wgM"><img src="https://img.shields.io/badge/Draw.io-Open%20Domain%20Model-C8FF2E?style=for-the-badge&labelColor=16301B" alt="Open Domain Model in Draw.io"/></a>
   <a href="https://app.diagrams.net/#G1RvNqpo5HQvuI67l3NtzMoTUfMNSAp3Ib"><img src="https://img.shields.io/badge/Draw.io-Open%20All%2012%20SSDs-1700D1?style=for-the-badge&labelColor=16301B" alt="Open 12 SSDs in Draw.io"/></a>
   <a href="https://www.canva.com/d/DDTXvd8Huht7iyq"><img src="https://img.shields.io/badge/Canva-NetShield%20Logo-00C4CC?style=for-the-badge&logo=canva&logoColor=white" alt="Canva Logo"/></a>
@@ -29,23 +28,9 @@
 
 ---
 
-## 🎨 Cover Page & Closing Page Previews
-
-<p align="center">
-  <a href="./25i-0817_25i-0576_SectionE.pdf">
-    <img src="./canva_assets/cover_page_preview.png" alt="Deliverable 4 Cover Page" width="430"/>
-  </a>
-  &nbsp;&nbsp;
-  <a href="./25i-0817_25i-0576_SectionE.pdf">
-    <img src="./canva_assets/thanks_page_preview.png" alt="Deliverable 4 Thank You Page" width="430"/>
-  </a>
-</p>
-
----
-
 <p align="center">
   <a href="https://app.diagrams.net/#G1nRwCzrJhfgOZ1Y6eqKLwyh9LTZHH2wgM">
-    <img src="./canva_assets/banner_domain_model.svg" alt="Part 1 Conceptual Domain Model Banner" width="900"/>
+    <img src="./canva_assets/banner_domain_model.svg" alt="Conceptual Domain Model Banner" width="900"/>
   </a>
 </p>
 
@@ -59,7 +44,7 @@
 
 <p align="center">
   <a href="https://app.diagrams.net/#G1RvNqpo5HQvuI67l3NtzMoTUfMNSAp3Ib">
-    <img src="./canva_assets/banner_ssds.svg" alt="Part 2 All 12 System Sequence Diagrams Banner" width="900"/>
+    <img src="./canva_assets/banner_ssds.svg" alt="All 12 System Sequence Diagrams Banner" width="900"/>
   </a>
 </p>
 
@@ -163,13 +148,7 @@
 
 <p align="center">
   <a href="./Part3_Code_Integration.md">
-    <img src="./canva_assets/banner_java_oop.svg" alt="Part 3 Java OOP Polymorphism Banner" width="900"/>
-  </a>
-</p>
-
-<p align="center">
-  <a href="./25i-0817_25i-0576_SectionE.pdf">
-    <img src="./canva_assets/qa_page_preview.png" alt="Part 3 Override and Polymorphism Page" width="680"/>
+    <img src="./canva_assets/banner_java_oop.svg" alt="Java OOP Polymorphism Banner" width="900"/>
   </a>
 </p>
 
@@ -179,7 +158,7 @@
   - [`Staff.java`](./Overleaf_Deliverable4/code/Staff.java)
   - [`ResearchAssistant.java`](./Overleaf_Deliverable4/code/ResearchAssistant.java)
   - [`Main.java`](./Overleaf_Deliverable4/code/Main.java)
-- **Full Code & Console Output Markdown**: [`Part3_Code_Integration.md`](./Part3_Code_Integration.md)
+- **Full Code & Runtime Dispatch Documentation**: [`Part3_Code_Integration.md`](./Part3_Code_Integration.md)
 
 ---
 
