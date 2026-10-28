@@ -1,6 +1,6 @@
-<?xml version="1.0" encoding="UTF-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <mxfile host="app.diagrams.net" pages="12">
-  <diagram name="Page-1" id="JYXSvQ_cvz8YSgGYKBIY">
+  <diagram name="UC-01: Scan Network Devices" id="JYXSvQ_cvz8YSgGYKBIY">
     <mxGraphModel dx="999" dy="562" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
       <root>
         <mxCell id="0" />
@@ -101,7 +101,7 @@
       </root>
     </mxGraphModel>
   </diagram>
-  <diagram id="FRGJPDlMUgqgni_NH5sB" name="Page-2">
+  <diagram id="FRGJPDlMUgqgni_NH5sB" name="UC-02: Isolate Rogue Device">
     <mxGraphModel dx="1037" dy="584" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
       <root>
         <mxCell id="0" />
@@ -222,7 +222,7 @@
       </root>
     </mxGraphModel>
   </diagram>
-  <diagram id="NetShield-UC-03" name="Page-3">
+  <diagram id="NetShield-UC-03" name="UC-03: Authorize Device">
     <mxGraphModel dx="1029" dy="579" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
       <root>
         <mxCell id="0" />
@@ -324,7 +324,7 @@
       </root>
     </mxGraphModel>
   </diagram>
-  <diagram id="NetShield-UC-04" name="Page-4">
+  <diagram id="NetShield-UC-04" name="UC-04: Detect Suspicious Activity">
     <mxGraphModel dx="1260" dy="709" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
       <root>
         <mxCell id="0" />
@@ -411,7 +411,7 @@
       </root>
     </mxGraphModel>
   </diagram>
-  <diagram id="NetShield-UC-05" name="Page-5">
+  <diagram id="NetShield-UC-05" name="UC-05: Inspect Security History">
     <mxGraphModel grid="1" page="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
       <root>
         <mxCell id="0" />
@@ -513,7 +513,7 @@
       </root>
     </mxGraphModel>
   </diagram>
-  <diagram id="NetShield-UC-06" name="Page-6">
+  <diagram id="NetShield-UC-06" name="UC-06: Generate Security Report">
     <mxGraphModel dx="1123" dy="633" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
       <root>
         <mxCell id="0" />
@@ -612,7 +612,7 @@
       </root>
     </mxGraphModel>
   </diagram>
-  <diagram id="NetShield-UC-07" name="Page-7">
+  <diagram id="NetShield-UC-07" name="UC-07: Claim Device Identity">
     <mxGraphModel dx="1096" dy="617" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
       <root>
         <mxCell id="0" />
@@ -711,7 +711,7 @@
       </root>
     </mxGraphModel>
   </diagram>
-  <diagram id="NetShield-UC-08" name="Page-8">
+  <diagram id="NetShield-UC-08" name="UC-08: Record Security Event">
     <mxGraphModel dx="807" dy="454" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
       <root>
         <mxCell id="0" />
@@ -788,7 +788,7 @@
       </root>
     </mxGraphModel>
   </diagram>
-  <diagram id="NetShield-UC-09" name="Page-9">
+  <diagram id="NetShield-UC-09" name="UC-09: Check Connection Quality">
     <mxGraphModel dx="1133" dy="638" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
       <root>
         <mxCell id="0" />
@@ -887,7 +887,7 @@
       </root>
     </mxGraphModel>
   </diagram>
-  <diagram id="NetShield-UC-10" name="Page-10">
+  <diagram id="NetShield-UC-10" name="UC-10: Inspect Device Security">
     <mxGraphModel dx="745" dy="419" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
       <root>
         <mxCell id="0" />
@@ -989,7 +989,7 @@
       </root>
     </mxGraphModel>
   </diagram>
-  <diagram id="NetShield-UC-11" name="Page-11">
+  <diagram id="NetShield-UC-11" name="UC-11: Send Network Announcement">
     <mxGraphModel grid="1" page="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
       <root>
         <mxCell id="0" />
@@ -1088,8 +1088,7 @@
       </root>
     </mxGraphModel>
   </diagram>
-  <diagram id="NetShield-UC-12" name="Page-12">
-    <mxGraphModel grid="1" page="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
+  <diagram id="NetShield-UC-12" name="UC-12: Restore Internet Access"><mxGraphModel grid="1" page="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
@@ -1117,7 +1116,7 @@
             <mxPoint x="560" y="880" as="targetPoint" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="uc12-msg1-lbl" connectable="0" parent="uc12-msg1" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;defaultLabelBackgroundColor=page;" value="&lt;b&gt;startBackup()&lt;/b&gt;" vertex="1">
+        <mxCell id="uc12-msg1-lbl" connectable="0" parent="uc12-msg1" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;defaultLabelBackgroundColor=page;" value="&lt;b&gt;requestInternetDiagnosis()&lt;/b&gt;" vertex="1">
           <mxGeometry relative="1" x="-0.0462" y="2" as="geometry">
             <mxPoint as="offset" />
           </mxGeometry>
@@ -1128,7 +1127,7 @@
             <mxPoint x="170" y="960" as="targetPoint" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="uc12-ret1-lbl" connectable="0" parent="uc12-ret1" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;defaultLabelBackgroundColor=page;" value="&lt;b&gt;fileSize, totalRecords&lt;/b&gt;" vertex="1">
+        <mxCell id="uc12-ret1-lbl" connectable="0" parent="uc12-ret1" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;defaultLabelBackgroundColor=page;" value="&lt;b&gt;localGatewayStatus, dnsLookupStatus, disruptionSource&lt;/b&gt;" vertex="1">
           <mxGeometry relative="1" x="0.1744" as="geometry">
             <mxPoint as="offset" />
           </mxGeometry>
@@ -1139,12 +1138,12 @@
             <mxPoint x="560" y="1060" as="targetPoint" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="uc12-msg2-lbl" connectable="0" parent="uc12-msg2" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;defaultLabelBackgroundColor=page;" value="&lt;b&gt;saveBackup(savePath, password)&lt;/b&gt;" vertex="1">
+        <mxCell id="uc12-msg2-lbl" connectable="0" parent="uc12-msg2" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;defaultLabelBackgroundColor=page;" value="&lt;b&gt;applyConnectivityRepair(backupLookupService)&lt;/b&gt;" vertex="1">
           <mxGeometry relative="1" x="-0.0063" as="geometry">
             <mxPoint as="offset" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="uc12-alt-box" parent="1" style="swimlane;whiteSpace=wrap;html=1;dashed=1;align=left;" value="&amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp;Alt[backup created]" vertex="1">
+        <mxCell id="uc12-alt-box" parent="1" style="swimlane;whiteSpace=wrap;html=1;dashed=1;align=left;" value="&amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp;Alt[access restored]" vertex="1">
           <mxGeometry height="460" width="490" x="120" y="1140" as="geometry" />
         </mxCell>
         <mxCell id="uc12-alt-ret" edge="1" parent="1" style="endArrow=classic;html=1;rounded=0;defaultLabelBackgroundColor=page;dashed=1;" value="">
@@ -1153,7 +1152,7 @@
             <mxPoint x="170" y="1220" as="targetPoint" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="uc12-alt-ret-lbl" connectable="0" parent="uc12-alt-ret" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;defaultLabelBackgroundColor=page;" value="backupReceipt, backupFile" vertex="1">
+        <mxCell id="uc12-alt-ret-lbl" connectable="0" parent="uc12-alt-ret" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;defaultLabelBackgroundColor=page;" value="restorationConfirmation, onlineStatusIndicator" vertex="1">
           <mxGeometry relative="1" x="-0.0422" as="geometry">
             <mxPoint as="offset" />
           </mxGeometry>
@@ -1170,7 +1169,7 @@
             <mxPoint x="610" y="1360" as="targetPoint" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="uc12-else-lbl" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="&lt;b&gt;[[storage full]]&lt;/b&gt;" vertex="1">
+        <mxCell id="uc12-else-lbl" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="&lt;b&gt;[[external ISP disruption]]&lt;/b&gt;" vertex="1">
           <mxGeometry height="30" width="290" x="220" y="1325" as="geometry" />
         </mxCell>
         <mxCell id="uc12-else-ret" edge="1" parent="1" style="endArrow=classic;html=1;rounded=0;defaultLabelBackgroundColor=page;dashed=1;" value="">
@@ -1179,12 +1178,11 @@
             <mxPoint x="170" y="1480" as="targetPoint" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="uc12-else-ret-lbl" connectable="0" parent="uc12-else-ret" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;defaultLabelBackgroundColor=page;" value="errorMessage" vertex="1">
+        <mxCell id="uc12-else-ret-lbl" connectable="0" parent="uc12-else-ret" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;defaultLabelBackgroundColor=page;" value="outageAlert, ispHelplineContact" vertex="1">
           <mxGeometry relative="1" x="0.0184" as="geometry">
             <mxPoint as="offset" />
           </mxGeometry>
         </mxCell>
       </root>
     </mxGraphModel>
-  </diagram>
-</mxfile>
+  </diagram></mxfile>
