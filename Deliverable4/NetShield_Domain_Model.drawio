@@ -1,13 +1,10 @@
-<?xml version="1.0" encoding="UTF-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <mxfile host="app.diagrams.net" scale="1" border="0">
   <diagram name="Page-1" id="x0fwVQ8c4Ibz9YyfRLON">
     <mxGraphModel dx="1899" dy="2169" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
-        <mxCell id="qwFmlAMDakDPRXEcx7hJ-1" parent="1" style="rounded=1;arcSize=3;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#334155;strokeWidth=1.5;align=left;verticalAlign=top;spacingLeft=0;spacingTop=0;spacingRight=0;overflow=hidden;shadow=1;" value="&lt;div style=&quot;background-color: transparent; color: #000000; padding: 6px 4px; text-align: center; font-weight: bold; font-size: 12px; border-bottom: 1px solid #334155;&quot;&gt;User&amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp;&lt;/div&gt;&lt;div style=&quot;padding: 6px 8px; font-size: 10px; color: #000000; line-height: 1.45; text-align: left; font-family: Consolas, monospace; background-color: transparent; white-space: nowrap;&quot;&gt;userId : String&lt;br/&gt;name : String&lt;br/&gt;department : String&lt;/div&gt;" vertex="1">
-          <mxGeometry height="108" width="139.9" x="1075" y="90" as="geometry" />
-        </mxCell>
         <mxCell id="qwFmlAMDakDPRXEcx7hJ-5" parent="1" style="rounded=1;arcSize=3;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#334155;strokeWidth=1.5;align=left;verticalAlign=top;spacingLeft=0;spacingTop=0;spacingRight=0;overflow=hidden;shadow=1;" value="&lt;div style=&quot;background-color: transparent; color: #000000; padding: 6px 4px; text-align: center; font-weight: bold; font-size: 12px; border-bottom: 1px solid #334155;&quot;&gt;ConnectionQualityTest&lt;/div&gt;&lt;div style=&quot;padding: 6px 8px; font-size: 10px; color: #000000; line-height: 1.45; text-align: left; font-family: Consolas, monospace; background-color: transparent; white-space: nowrap;&quot;&gt;testId : String&lt;br/&gt;testedAt : DateTime&lt;br/&gt;responseSpeedMs : Integer&lt;br/&gt;stabilityScore : Integer&lt;br/&gt;deliverySuccessPercent : Integer&lt;br/&gt;qualityRating : String&lt;br/&gt;improvementAdvice : String&lt;/div&gt;" vertex="1">
           <mxGeometry height="188" width="219.2" x="771.8" y="310" as="geometry" />
         </mxCell>
@@ -38,17 +35,6 @@
         <mxCell id="qwFmlAMDakDPRXEcx7hJ-35" parent="1" style="rounded=1;arcSize=3;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#334155;strokeWidth=1.5;align=left;verticalAlign=top;spacingLeft=0;spacingTop=0;spacingRight=0;overflow=hidden;shadow=1;" value="&lt;div style=&quot;background-color: transparent; color: #000000; padding: 6px 4px; text-align: center; font-weight: bold; font-size: 12px; border-bottom: 1px solid #334155;&quot;&gt;NetworkDevice&lt;/div&gt;&lt;div style=&quot;padding: 6px 8px; font-size: 10px; color: #000000; line-height: 1.45; text-align: left; font-family: Consolas, monospace; background-color: transparent; white-space: nowrap;&quot;&gt;hardwareAddress : String&lt;br/&gt;networkAddress : String&lt;br/&gt;deviceName : String&lt;br/&gt;isTemporaryPrivateAddress : Boolean&lt;br/&gt;trustStatus : String&lt;br/&gt;lastSeenTime : DateTime&lt;/div&gt;" vertex="1">
           <mxGeometry height="168" width="237.5" x="1841.8" y="10" as="geometry" />
         </mxCell>
-        <mxCell id="qwFmlAMDakDPRXEcx7hJ-38" edge="1" parent="1" source="qwFmlAMDakDPRXEcx7hJ-35" style="endArrow=none;html=1;rounded=0;defaultLabelBackgroundColor=page;entryX=1;entryY=0.5;entryDx=0;entryDy=0;exitX=-0.01;exitY=0.426;exitDx=0;exitDy=0;exitPerimeter=0;" target="qwFmlAMDakDPRXEcx7hJ-1" value="">
-          <mxGeometry height="50" relative="1" width="50" as="geometry">
-            <mxPoint x="1804" y="602" as="sourcePoint" />
-            <mxPoint x="1530" y="200" as="targetPoint" />
-          </mxGeometry>
-        </mxCell>
-        <mxCell id="S-xcASXZo0N4XMueWs4z-27" connectable="0" parent="qwFmlAMDakDPRXEcx7hJ-38" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;defaultLabelBackgroundColor=page;fontColor=#000000;fontStyle=1;" value="&lt;span style=&quot;color: #000000; font-family: Helvetica, Arial, sans-serif; font-size: 12px; font-weight: bold;&quot;&gt;Owns&amp;gt;&lt;/span&gt;" vertex="1">
-          <mxGeometry relative="1" x="0.1634" as="geometry">
-            <mxPoint as="offset" />
-          </mxGeometry>
-        </mxCell>
         <mxCell id="qwFmlAMDakDPRXEcx7hJ-39" edge="1" parent="1" source="qwFmlAMDakDPRXEcx7hJ-35" style="endArrow=none;html=1;rounded=0;defaultLabelBackgroundColor=page;exitX=0.2;exitY=1;exitDx=0;exitDy=0;entryX=1;entryY=0.2;entryDx=0;entryDy=0;" target="qwFmlAMDakDPRXEcx7hJ-22" value="">
           <mxGeometry height="50" relative="1" width="50" as="geometry" />
         </mxCell>
@@ -76,32 +62,8 @@
         <mxCell id="qwFmlAMDakDPRXEcx7hJ-50" parent="1" style="text;whiteSpace=wrap;html=1;;fontStyle=1;fontColor=#000000;fontStyle=1;" value="&lt;span style=&quot;color: #000000; font-family: Helvetica, Arial, sans-serif; font-size: 11px; font-weight: bold;&quot;&gt;0..*&lt;/span&gt;" vertex="1">
           <mxGeometry height="40" width="40" x="1961" y="178" as="geometry" />
         </mxCell>
-        <mxCell id="qwFmlAMDakDPRXEcx7hJ-51" edge="1" parent="1" source="qwFmlAMDakDPRXEcx7hJ-1" style="endArrow=none;html=1;rounded=0;defaultLabelBackgroundColor=page;entryX=0.5;entryY=0;entryDx=0;entryDy=0;exitX=0;exitY=0.5;exitDx=0;exitDy=0;" target="qwFmlAMDakDPRXEcx7hJ-5" value="">
-          <mxGeometry height="50" relative="1" width="50" as="geometry">
-            <mxPoint x="1001.1542397785552" y="268.6021178182448" as="sourcePoint" />
-            <mxPoint x="1000" y="352" as="targetPoint" />
-          </mxGeometry>
-        </mxCell>
-        <mxCell id="qwFmlAMDakDPRXEcx7hJ-53" edge="1" parent="1" source="qwFmlAMDakDPRXEcx7hJ-1" style="endArrow=none;html=1;rounded=0;defaultLabelBackgroundColor=page;entryX=0.5;entryY=0;entryDx=0;entryDy=0;exitX=0.5;exitY=1;exitDx=0;exitDy=0;fillColor=#e6d0de;gradientColor=#d5739d;strokeColor=#996185;" target="tee6FMEnp-yeeRafjoPD-50" value="">
-          <mxGeometry height="50" relative="1" width="50" as="geometry">
-            <mxPoint x="1888" y="260" as="sourcePoint" />
-            <mxPoint x="1319.0499999999997" y="350.00000000000045" as="targetPoint" />
-          </mxGeometry>
-        </mxCell>
         <mxCell id="qwFmlAMDakDPRXEcx7hJ-56" parent="1" style="rounded=1;arcSize=3;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#334155;strokeWidth=1.5;align=left;verticalAlign=top;spacingLeft=0;spacingTop=0;spacingRight=0;overflow=hidden;shadow=1;" value="&lt;div style=&quot;background-color: transparent; color: #000000; padding: 6px 4px; text-align: center; font-weight: bold; font-size: 12px; border-bottom: 1px solid #334155;&quot;&gt;IdentityClaim&lt;/div&gt;&lt;div style=&quot;padding: 6px 8px; font-size: 10px; color: #000000; line-height: 1.45; text-align: left; font-family: Consolas, monospace; background-color: transparent; white-space: nowrap;&quot;&gt;claimId : String&lt;br/&gt;submittedAt : DateTime&lt;br/&gt;proposedDeviceAlias : String&lt;br/&gt;claimStatus : String&lt;/div&gt;" vertex="1">
           <mxGeometry height="128" width="194.8" x="1113.3" y="-310" as="geometry" />
-        </mxCell>
-        <mxCell id="qwFmlAMDakDPRXEcx7hJ-57" edge="1" parent="1" source="qwFmlAMDakDPRXEcx7hJ-1" style="endArrow=none;html=1;rounded=0;defaultLabelBackgroundColor=page;entryX=0.5;entryY=1;entryDx=0;entryDy=0;exitX=0.5;exitY=0;exitDx=0;exitDy=0;" target="qwFmlAMDakDPRXEcx7hJ-56" value="">
-          <mxGeometry height="50" relative="1" width="50" as="geometry">
-            <mxPoint x="1340" y="300" as="sourcePoint" />
-            <mxPoint x="1620.7000000000003" y="450" as="targetPoint" />
-          </mxGeometry>
-        </mxCell>
-        <mxCell id="qwFmlAMDakDPRXEcx7hJ-58" parent="1" style="text;whiteSpace=wrap;html=1;;fontStyle=1;fontColor=#000000;fontStyle=1;" value="&lt;span style=&quot;color: #000000; font-family: Helvetica, Arial, sans-serif; font-size: 11px; font-weight: bold;&quot;&gt;1&lt;/span&gt;" vertex="1">
-          <mxGeometry height="40" width="40" x="1137" y="65" as="geometry" />
-        </mxCell>
-        <mxCell id="qwFmlAMDakDPRXEcx7hJ-59" parent="1" style="text;whiteSpace=wrap;html=1;;fontStyle=1;fontColor=#000000;fontStyle=1;" value="&lt;span style=&quot;color: #000000; font-family: Helvetica, Arial, sans-serif; font-size: 11px; font-weight: bold;&quot;&gt;1&lt;/span&gt;" vertex="1">
-          <mxGeometry height="40" width="40" x="1220" y="120" as="geometry" />
         </mxCell>
         <mxCell id="qwFmlAMDakDPRXEcx7hJ-60" edge="1" parent="1" source="qwFmlAMDakDPRXEcx7hJ-35" style="endArrow=none;html=1;rounded=0;defaultLabelBackgroundColor=page;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" target="qwFmlAMDakDPRXEcx7hJ-56" value="">
           <mxGeometry height="50" relative="1" width="50" as="geometry">
@@ -123,9 +85,6 @@
         </mxCell>
         <mxCell id="qwFmlAMDakDPRXEcx7hJ-67" parent="1" style="text;whiteSpace=wrap;html=1;;fontStyle=1;fontColor=#000000;fontStyle=1;" value="&lt;span style=&quot;color: #000000; font-family: Helvetica, Arial, sans-serif; font-size: 11px; font-weight: bold;&quot;&gt;0..*&lt;/span&gt;" vertex="1">
           <mxGeometry height="40" width="40" x="1220" y="-175" as="geometry" />
-        </mxCell>
-        <mxCell id="qwFmlAMDakDPRXEcx7hJ-68" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;fontColor=#000000;fontStyle=1;" value="&lt;span style=&quot;color: #000000; font-family: Helvetica, Arial, sans-serif; font-size: 12px; font-weight: bold;&quot;&gt;Submits&amp;gt;&lt;/span&gt;" vertex="1">
-          <mxGeometry height="30" width="60" x="1180.7" y="-60" as="geometry" />
         </mxCell>
         <mxCell id="qwFmlAMDakDPRXEcx7hJ-69" parent="1" style="rounded=1;arcSize=3;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#334155;strokeWidth=1.5;align=left;verticalAlign=top;spacingLeft=0;spacingTop=0;spacingRight=0;overflow=hidden;shadow=1;" value="&lt;div style=&quot;background-color: transparent; color: #000000; padding: 6px 4px; text-align: center; font-weight: bold; font-size: 12px; border-bottom: 1px solid #334155;&quot;&gt;TrafficAnomaly&lt;/div&gt;&lt;div style=&quot;padding: 6px 8px; font-size: 10px; color: #000000; line-height: 1.45; text-align: left; font-family: Consolas, monospace; background-color: transparent; white-space: nowrap;&quot;&gt;anomalyId : String&lt;br/&gt;anomalyType : String&lt;br/&gt;observedVolume : Integer&lt;br/&gt;durationSeconds : Integer&lt;br/&gt;detectedAt : DateTime&lt;br/&gt;threatSeverity : String&lt;/div&gt;" vertex="1">
           <mxGeometry height="168" width="176.5" x="2016.8" y="-390" as="geometry" />
@@ -687,12 +646,6 @@
         <mxCell id="tee6FMEnp-yeeRafjoPD-21" parent="1" style="text;whiteSpace=wrap;html=1;;fontStyle=1;fontColor=#000000;fontStyle=1;" value="&lt;span style=&quot;color: #000000; font-family: Helvetica, Arial, sans-serif; font-size: 11px; font-weight: bold;&quot;&gt;1&lt;/span&gt;" vertex="1">
           <mxGeometry height="40" width="40" x="2910.4" y="-460" as="geometry" />
         </mxCell>
-        <mxCell id="tee6FMEnp-yeeRafjoPD-27" parent="1" style="text;whiteSpace=wrap;html=1;" value="&lt;div style=&quot;text-align: center;&quot;&gt;&lt;br&gt;&lt;/div&gt;" vertex="1">
-          <mxGeometry height="40" width="110" x="880" y="230" as="geometry" />
-        </mxCell>
-        <mxCell id="tee6FMEnp-yeeRafjoPD-28" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;rotation=-225;" value="&lt;b&gt;initiates &amp;gt;&lt;/b&gt;" vertex="1">
-          <mxGeometry height="20" width="60" x="946.46" y="231.46" as="geometry" />
-        </mxCell>
         <mxCell id="tee6FMEnp-yeeRafjoPD-29" parent="1" style="text;whiteSpace=wrap;html=1;fontColor=#000000;fontStyle=1;" value="&lt;span style=&quot;color: #000000; font-family: Helvetica, Arial, sans-serif; font-size: 11px; font-weight: bold;&quot;&gt;1&lt;/span&gt;" vertex="1">
           <mxGeometry height="40" width="30.6" x="1377.8000000000002" y="1384" as="geometry" />
         </mxCell>
@@ -702,90 +655,16 @@
         <mxCell id="tee6FMEnp-yeeRafjoPD-34" parent="1" style="text;whiteSpace=wrap;html=1;fontColor=#000000;fontStyle=1;" value="&lt;span style=&quot;color: #000000; font-family: Helvetica, Arial, sans-serif; font-size: 11px; font-weight: bold;&quot;&gt;1&lt;/span&gt;" vertex="1">
           <mxGeometry height="40" width="30.6" x="1379.4" y="1515" as="geometry" />
         </mxCell>
-        <mxCell id="tee6FMEnp-yeeRafjoPD-36" parent="1" style="text;whiteSpace=wrap;html=1;;fontStyle=1;fontColor=#000000;fontStyle=1;" value="&lt;span style=&quot;color: #000000; font-family: Helvetica, Arial, sans-serif; font-size: 11px; font-weight: bold;&quot;&gt;1&lt;/span&gt;" vertex="1">
-          <mxGeometry height="40" width="40" x="1060" y="124" as="geometry" />
-        </mxCell>
         <mxCell id="tee6FMEnp-yeeRafjoPD-37" parent="1" style="text;whiteSpace=wrap;html=1;;fontStyle=1;fontColor=#000000;fontStyle=1;" value="&lt;span style=&quot;color: #000000; font-family: Helvetica, Arial, sans-serif; font-size: 11px; font-weight: bold;&quot;&gt;1&lt;/span&gt;" vertex="1">
           <mxGeometry height="40" width="40" x="860" y="490" as="geometry" />
         </mxCell>
         <mxCell id="tee6FMEnp-yeeRafjoPD-38" parent="1" style="text;whiteSpace=wrap;html=1;;fontStyle=1;fontColor=#000000;fontStyle=1;" value="&lt;span style=&quot;color: #000000; font-family: Helvetica, Arial, sans-serif; font-size: 11px; font-weight: bold;&quot;&gt;0..*&lt;/span&gt;" vertex="1">
           <mxGeometry height="40" width="40" x="864.4" y="285" as="geometry" />
         </mxCell>
-        <mxCell id="tee6FMEnp-yeeRafjoPD-41" parent="1" style="text;whiteSpace=wrap;html=1;;fontStyle=1;fontColor=#000000;fontStyle=1;" value="&lt;span style=&quot;color: #000000; font-family: Helvetica, Arial, sans-serif; font-size: 11px; font-weight: bold;&quot;&gt;1&lt;/span&gt;" vertex="1">
-          <mxGeometry height="40" width="40" x="1174.9" y="191.46" as="geometry" />
-        </mxCell>
         <mxCell id="tee6FMEnp-yeeRafjoPD-45" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;rotation=85;" value="&lt;div style=&quot;text-align: left;&quot;&gt;&lt;span style=&quot;background-color: transparent;&quot;&gt;&lt;font color=&quot;#212121&quot;&gt;&lt;b&gt;detects &amp;gt;&lt;/b&gt;&lt;/font&gt;&lt;/span&gt;&lt;/div&gt;" vertex="1">
           <mxGeometry height="20" width="60" x="3235" y="1135" as="geometry" />
         </mxCell>
-        <mxCell id="tee6FMEnp-yeeRafjoPD-58" parent="1" style="swimlane;whiteSpace=wrap;html=1;dashed=1;" value="Q3 Added Category" vertex="1">
-          <mxGeometry height="590" width="540" x="1075.17" y="238" as="geometry">
-            <mxRectangle height="30" width="150" x="1075.17" y="238" as="alternateBounds" />
-          </mxGeometry>
-        </mxCell>
-        <mxCell id="tee6FMEnp-yeeRafjoPD-50" parent="tee6FMEnp-yeeRafjoPD-58" style="rounded=1;arcSize=3;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#334155;strokeWidth=1.5;align=left;verticalAlign=top;spacingLeft=0;spacingTop=0;spacingRight=0;overflow=hidden;shadow=1;" value="&lt;div style=&quot;background-color: transparent; color: #000000; padding: 6px 4px; text-align: center; font-weight: bold; font-size: 12px; border-bottom: 1px solid #334155;&quot;&gt;Employee&amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp;&amp;nbsp;&lt;/div&gt;&lt;div style=&quot;padding: 6px 8px; font-size: 10px; color: #000000; line-height: 1.45; text-align: left; font-family: Consolas, monospace; background-color: transparent; white-space: nowrap;&quot;&gt;employeeno : String&lt;br/&gt;name : String&lt;br/&gt;address : String&lt;br/&gt;city : String&lt;br/&gt;salary : Decimal&lt;br/&gt;jobtitle : String&lt;/div&gt;" vertex="1">
-          <mxGeometry height="168" width="139.9" x="250" y="110" as="geometry" />
-        </mxCell>
-        <mxCell id="tee6FMEnp-yeeRafjoPD-48" parent="tee6FMEnp-yeeRafjoPD-58" style="text;whiteSpace=wrap;html=1;;fontStyle=1;fontColor=#000000;fontStyle=1;" value="&lt;span style=&quot;color: #000000; font-family: Helvetica, Arial, sans-serif; font-size: 11px; font-weight: bold;&quot;&gt;0..1&lt;/span&gt;" vertex="1">
-          <mxGeometry height="24" width="40" x="320.0000000000001" y="86" as="geometry" />
-        </mxCell>
-        <mxCell id="tee6FMEnp-yeeRafjoPD-52" parent="tee6FMEnp-yeeRafjoPD-58" style="rounded=1;arcSize=3;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#334155;strokeWidth=1.5;align=left;verticalAlign=top;spacingLeft=0;spacingTop=0;spacingRight=0;overflow=hidden;shadow=1;" value="&lt;div style=&quot;background-color: transparent; color: rgb(0, 0, 0); padding: 6px 4px; text-align: center; font-weight: bold; font-size: 12px; border-bottom: 1px solid rgb(51, 65, 85);&quot;&gt;Faculty&amp;nbsp;&amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp;&amp;nbsp;&lt;/div&gt;&lt;div style=&quot;padding: 6px 8px; line-height: 1.45; text-align: left; background-color: transparent; color: rgb(0, 0, 0); white-space: nowrap; font-size: 10px; font-family: Consolas, monospace;&quot;&gt;tax : Decimal&lt;br&gt;medical_allowance : Decimal&lt;br&gt;Pension : Decimal&lt;br&gt;research_allowance: Decimal&lt;/div&gt;" vertex="1">
-          <mxGeometry height="108" width="180" x="40" y="370" as="geometry" />
-        </mxCell>
-        <mxCell id="tee6FMEnp-yeeRafjoPD-55" edge="1" parent="tee6FMEnp-yeeRafjoPD-58" source="tee6FMEnp-yeeRafjoPD-52" style="endArrow=none;html=1;rounded=0;defaultLabelBackgroundColor=page;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;fillColor=#f8cecc;gradientColor=#ea6b66;strokeColor=#b85450;" target="tee6FMEnp-yeeRafjoPD-50" value="">
-          <mxGeometry height="50" relative="1" width="50" as="geometry">
-            <mxPoint x="300" y="320" as="sourcePoint" />
-            <mxPoint x="350" y="270" as="targetPoint" />
-          </mxGeometry>
-        </mxCell>
-        <mxCell id="tee6FMEnp-yeeRafjoPD-54" parent="tee6FMEnp-yeeRafjoPD-58" style="rounded=1;arcSize=3;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#334155;strokeWidth=1.5;align=left;verticalAlign=top;spacingLeft=0;spacingTop=0;spacingRight=0;overflow=hidden;shadow=1;" value="&lt;div style=&quot;background-color: transparent; color: rgb(0, 0, 0); padding: 6px 4px; text-align: center; font-weight: bold; font-size: 12px; border-bottom: 1px solid rgb(51, 65, 85);&quot;&gt;ResearchAssistant&amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp;&amp;nbsp;&lt;/div&gt;&lt;div style=&quot;padding: 6px 8px; line-height: 1.45; text-align: left; background-color: transparent;&quot;&gt;&lt;span style=&quot;font-family: Consolas, monospace; background-color: transparent; color: light-dark(rgb(237, 237, 237), rgb(255, 255, 255)); font-size: 10px; white-space: nowrap;&quot;&gt;research_fund : Decimal&lt;/span&gt;&lt;/div&gt;&lt;div style=&quot;padding: 6px 8px; line-height: 1.45; text-align: left; background-color: transparent;&quot;&gt;&lt;span style=&quot;font-size: 10px; white-space: nowrap; font-family: Consolas, monospace; background-color: transparent; color: light-dark(#000000, var(--ge-light-color, #ffffff));&quot;&gt;overtime : Decimal&lt;/span&gt;&lt;/div&gt;" vertex="1">
-          <mxGeometry height="108" width="158.2" x="370.00000000000006" y="330" as="geometry" />
-        </mxCell>
-        <mxCell id="tee6FMEnp-yeeRafjoPD-57" edge="1" parent="tee6FMEnp-yeeRafjoPD-58" source="tee6FMEnp-yeeRafjoPD-54" style="endArrow=none;html=1;rounded=0;defaultLabelBackgroundColor=page;entryX=0.5;entryY=1;entryDx=0;entryDy=0;exitX=0.5;exitY=0;exitDx=0;exitDy=0;fillColor=#f8cecc;gradientColor=#ea6b66;strokeColor=#b85450;" target="tee6FMEnp-yeeRafjoPD-50" value="">
-          <mxGeometry height="50" relative="1" width="50" as="geometry">
-            <mxPoint x="300" y="320" as="sourcePoint" />
-            <mxPoint x="350" y="270" as="targetPoint" />
-          </mxGeometry>
-        </mxCell>
-        <mxCell id="tee6FMEnp-yeeRafjoPD-53" parent="tee6FMEnp-yeeRafjoPD-58" style="rounded=1;arcSize=3;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#334155;strokeWidth=1.5;align=left;verticalAlign=top;spacingLeft=0;spacingTop=0;spacingRight=0;overflow=hidden;shadow=1;" value="&lt;div style=&quot;background-color: transparent; color: rgb(0, 0, 0); padding: 6px 4px; text-align: center; font-weight: bold; font-size: 12px; border-bottom: 1px solid rgb(51, 65, 85);&quot;&gt;Staff&amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp;&amp;nbsp;&lt;/div&gt;&lt;div style=&quot;padding: 6px 8px; line-height: 1.45; text-align: left; background-color: transparent;&quot;&gt;&lt;font face=&quot;Consolas, monospace&quot;&gt;&lt;span style=&quot;font-size: 10px; text-wrap-mode: nowrap; color: light-dark(rgb(255, 255, 255), rgb(255, 255, 255));&quot;&gt;tax : Decimal&lt;/span&gt;&lt;/font&gt;&lt;/div&gt;&lt;div style=&quot;padding: 6px 8px; line-height: 1.45; text-align: left; background-color: transparent;&quot;&gt;&lt;span style=&quot;background-color: transparent; font-size: 10px; text-wrap-mode: nowrap;&quot;&gt;&lt;font face=&quot;Consolas, monospace&quot;&gt;medical_allowance : Decimal&lt;/font&gt;&lt;/span&gt;&lt;/div&gt;&lt;div style=&quot;padding: 6px 8px; line-height: 1.45; text-align: left; background-color: transparent;&quot;&gt;&lt;span style=&quot;background-color: transparent;&quot;&gt;&lt;font face=&quot;Consolas, monospace&quot; style=&quot;&quot;&gt;&lt;span style=&quot;font-size: 10px; text-wrap-mode: nowrap;&quot;&gt;pension : Decimal&lt;/span&gt;&lt;/font&gt;&lt;/span&gt;&lt;/div&gt;&lt;div style=&quot;padding: 6px 8px; line-height: 1.45; text-align: left; background-color: transparent;&quot;&gt;&lt;span style=&quot;background-color: transparent;&quot;&gt;&lt;font face=&quot;Consolas, monospace&quot; style=&quot;&quot;&gt;&lt;span style=&quot;font-size: 10px; text-wrap-mode: nowrap;&quot;&gt;bonus : Decimal&amp;nbsp;&lt;/span&gt;&lt;/font&gt;&lt;/span&gt;&lt;/div&gt;" vertex="1">
-          <mxGeometry height="148" width="180" x="243.1500000000001" y="428" as="geometry" />
-        </mxCell>
-        <mxCell id="tee6FMEnp-yeeRafjoPD-56" edge="1" parent="tee6FMEnp-yeeRafjoPD-58" source="tee6FMEnp-yeeRafjoPD-53" style="endArrow=none;html=1;rounded=0;defaultLabelBackgroundColor=page;exitX=0.381;exitY=-0.003;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;exitPerimeter=0;fillColor=#f8cecc;gradientColor=#ea6b66;strokeColor=#b85450;" target="tee6FMEnp-yeeRafjoPD-50" value="">
-          <mxGeometry height="50" relative="1" width="50" as="geometry">
-            <mxPoint x="300" y="320" as="sourcePoint" />
-            <mxPoint x="350" y="270" as="targetPoint" />
-          </mxGeometry>
-        </mxCell>
-        <mxCell id="tee6FMEnp-yeeRafjoPD-44" parent="tee6FMEnp-yeeRafjoPD-58" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;rotation=30;" value="&lt;b&gt;categorizedAs &amp;gt;&lt;/b&gt;" vertex="1">
-          <mxGeometry height="20" width="100" x="200" y="50.00000000000006" as="geometry" />
-        </mxCell>
-        <mxCell id="tee6FMEnp-yeeRafjoPD-60" parent="tee6FMEnp-yeeRafjoPD-58" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;rotation=-210;" value="&lt;b&gt;classifiedAs &amp;gt;&lt;/b&gt;" vertex="1">
-          <mxGeometry height="30" width="90" x="184.82999999999993" y="322" as="geometry" />
-        </mxCell>
-        <mxCell id="tee6FMEnp-yeeRafjoPD-61" parent="tee6FMEnp-yeeRafjoPD-58" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;rotation=90;" value="&lt;b&gt;classifiedAs &amp;gt;&lt;/b&gt;" vertex="1">
-          <mxGeometry height="30" width="90" x="284.8311431702996" y="332.0003810567666" as="geometry" />
-        </mxCell>
-        <mxCell id="tee6FMEnp-yeeRafjoPD-62" parent="tee6FMEnp-yeeRafjoPD-58" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;rotation=30;" value="&lt;b&gt;classifiedAs &amp;gt;&lt;/b&gt;" vertex="1">
-          <mxGeometry height="30" width="90" x="374.83" y="287" as="geometry" />
-        </mxCell>
-        <mxCell id="tee6FMEnp-yeeRafjoPD-63" parent="tee6FMEnp-yeeRafjoPD-58" style="text;whiteSpace=wrap;html=1;;fontStyle=1;fontColor=#000000;fontStyle=1;" value="&lt;span style=&quot;color: #000000; font-family: Helvetica, Arial, sans-serif; font-size: 11px; font-weight: bold;&quot;&gt;1&lt;/span&gt;" vertex="1">
-          <mxGeometry height="40" width="20" x="280" y="272" as="geometry" />
-        </mxCell>
-        <mxCell id="tee6FMEnp-yeeRafjoPD-64" parent="tee6FMEnp-yeeRafjoPD-58" style="text;whiteSpace=wrap;html=1;;fontStyle=1;fontColor=#000000;fontStyle=1;" value="&lt;span style=&quot;color: #000000; font-family: Helvetica, Arial, sans-serif; font-size: 11px; font-weight: bold;&quot;&gt;1&lt;/span&gt;" vertex="1">
-          <mxGeometry height="40" width="40" x="307.8299999999999" y="277" as="geometry" />
-        </mxCell>
-        <mxCell id="tee6FMEnp-yeeRafjoPD-65" parent="tee6FMEnp-yeeRafjoPD-58" style="text;whiteSpace=wrap;html=1;;fontStyle=1;fontColor=#000000;fontStyle=1;" value="&lt;span style=&quot;color: #000000; font-family: Helvetica, Arial, sans-serif; font-size: 11px; font-weight: bold;&quot;&gt;1&lt;/span&gt;" vertex="1">
-          <mxGeometry height="40" width="40" x="326" y="278" as="geometry" />
-        </mxCell>
-        <mxCell id="tee6FMEnp-yeeRafjoPD-68" parent="tee6FMEnp-yeeRafjoPD-58" style="text;whiteSpace=wrap;html=1;;fontStyle=1;fontColor=#000000;fontStyle=1;" value="&lt;span style=&quot;color: #000000; font-family: Helvetica, Arial, sans-serif; font-size: 11px; font-weight: bold;&quot;&gt;0..1&lt;/span&gt;" vertex="1">
-          <mxGeometry height="24" width="40" x="110" y="346" as="geometry" />
-        </mxCell>
-        <mxCell id="tee6FMEnp-yeeRafjoPD-69" parent="tee6FMEnp-yeeRafjoPD-58" style="text;whiteSpace=wrap;html=1;;fontStyle=1;fontColor=#000000;fontStyle=1;" value="&lt;span style=&quot;color: #000000; font-family: Helvetica, Arial, sans-serif; font-size: 11px; font-weight: bold;&quot;&gt;0..1&lt;/span&gt;" vertex="1">
-          <mxGeometry height="24" width="40" x="286" y="404" as="geometry" />
-        </mxCell>
-        <mxCell id="tee6FMEnp-yeeRafjoPD-70" parent="tee6FMEnp-yeeRafjoPD-58" style="text;whiteSpace=wrap;html=1;;fontStyle=1;fontColor=#000000;fontStyle=1;" value="&lt;span style=&quot;color: #000000; font-family: Helvetica, Arial, sans-serif; font-size: 11px; font-weight: bold;&quot;&gt;0..1&lt;/span&gt;" vertex="1">
-          <mxGeometry height="24" width="40" x="389.89999999999986" y="306" as="geometry" />
-        </mxCell>
-      </root>
+        </root>
     </mxGraphModel>
   </diagram>
 </mxfile>
