@@ -634,4 +634,46 @@ You do **not** sell this to students. You sell **NetShield 2.0** as **Open-Core 
 > - **For SDA Course (Right Now):** Keep the 12 Use Cases (`UC 01` to `UC 12`) focused on the LAN Sentinel so you score 100% on Craig Larman rubrics without confusing the course grader.
 > - **For FYP & Real Startup Launch (NetShield 2.0):** Lead with **"Zero-Knowledge API Key Phantom Vault + IDE/Telegram Egress Firewall for Developers & AI Agents"** (`UC 13` to `UC 20`), with the LAN Sentinel built in as the local network defense layer. **That specific wedge is a genuine, venture-backable \$1M–\$10M+ ARR product.**
 
+---
+
+## 8. 🗄️ Saved Backend Architecture Blueprint (Archived for Post-Deliverable 5 Implementation)
+
+> **Note:** While the project is in Deliverable 5 (UML Design Phase), no `.java` implementation files are committed to the root repository. Every single backend engine and architectural idea is preserved below so nothing is ever lost when implementation begins.
+
+### A. The 5 Core Backend Engines (NetShield 1.0 + 2.0 Unified Backend)
+
+| Backend Engine | Core Responsibility | Mathematical / Protocol Mechanism | Mapped Use Cases |
+|:---|:---|:---|:---|
+| **Engine 1: Virtual-Thread Subnet Discovery & Port Auditor** | Parallel 254-host active ARP/ICMP/TCP sweep and non-blocking banner grabbing across ports `21, 22, 23, 80, 443, 445, 3389`. | Java 21 `Executors.newVirtualThreadPerTaskExecutor()` completing `/24` sweep in `< 3.0s`. | `UC-01`, `UC-10` |
+| **Engine 2: IEEE 802 Bit-1 MAC Disambiguator & Captive Identity Controller** | Distinguishes burned-in hardware MACs from iOS/Android/Windows randomized private MACs and binds devices to verified student/user identities via RFC 8952 Captive Portal. | `(Octet[0] & 0x02) != 0` flags locally administered randomized MACs; `== 0` queries embedded IEEE OUI hardware vendor table. | `UC-01`, `UC-03`, `UC-07`, `UC-18` |
+| **Engine 3: SmartLens 3-Sigma Anomaly & Rogue Room Governor** | Passively baselines per-host packet rate and per-process bandwidth; surgically throttles or isolates a single rogue room tenant visiting illegal/torrent endpoints without dropping the shared room Wi-Fi. | Exponentially Weighted Moving Average (`μ_t`, `σ_t`); triggers surgical quarantine or token-bucket shaping when `Rate_t > μ_t + 3σ_t`. | `UC-02`, `UC-04`, `UC-17` |
+| **Engine 4: Netalyzr / BISmark 4-Hop Self-Healing Diagnostic & Socket Attributor** | Runs parallel latency/jitter probes across 4 network hops and correlates active OS sockets (`ss -tupn` / `netstat -ano` + `ProcessHandle`) to exact desktop application binaries. | `Local NIC → Default Gateway → DNS Resolver (1.1.1.1) → External WAN` + NetPrints decision-tree auto-healing (DNS failover, ARP cache flush, socket reset). | `UC-09`, `UC-11`, `UC-19` |
+| **Engine 5: SHA-256 Hash-Chained Audit Ledger & Zero-Knowledge API Key Phantom Broker** | Maintains an append-only SQLite WAL hash chain for every security event, and brokers `ns_phantom_*` tokens into decrypted real API keys (`sk-...`, `AKIA...`) only at the outbound OS network packet boundary for verified binary SHA-256 hashes. | `H_i = SHA-256(Block_i || H_{i-1})` + AES-256-GCM local vault + `EgressBrokerController` in-flight header swap. | `UC-05`, `UC-06`, `UC-08`, `UC-12`, `UC-13`, `UC-14`, `UC-15`, `UC-16`, `UC-20` |
+
+### B. Complete 20-Use-Case Master Registry (Zero Ideas Removed)
+
+- **NetShield 1.0 Core (SDA Deliverables 1–5):**
+  - `UC-01`: Scan Network Devices (Audit Subnet Endpoints with IEEE Bit-1 MAC Check)
+  - `UC-02`: Quarantine Rogue Device (Surgical Layer-2/Layer-3 Endpoint Isolation)
+  - `UC-03`: Authorize Network Device (Persistent Whitelist & Role Assignment)
+  - `UC-04`: Monitor Subnet Traffic (SmartLens 3-Sigma Anomaly Detection)
+  - `UC-05`: Inspect Audit Ledger (Forward SHA-256 Hash Chain Verification)
+  - `UC-06`: Export Compliance Report (Cryptographically Sealed PDF/CSV Generation)
+  - `UC-07`: Claim Device Identity (RFC 8952 Self-Service Captive Portal Onboarding)
+  - `UC-08`: Log Audit Event (`<<include>>` Tamper-Evident SHA-256 Block Commit)
+  - `UC-09`: Diagnose Network Performance (4-Hop Latency, Jitter & PID Bandwidth Attribution)
+  - `UC-10`: Audit Exposed Ports (Non-Blocking TCP Vulnerability Inspection)
+  - `UC-11`: Broadcast Subnet Notice (Signed UDP + Portal Advisory Dispatch)
+  - `UC-12`: Backup Audit Database (AES-256-GCM Encrypted Snapshot Archive)
+- **NetShield 2.0 Extended Backend (FYP & Startup Expansion):**
+  - `UC-13`: Store API Keys in Local Encrypted Phantom Vault (`ns_phantom_*` provisioning)
+  - `UC-14`: Swap Phantom Token for Real API Key in Network Flight (Boundary Credential Brokering)
+  - `UC-15`: Block Unauthorized App from Calling Telegram or External APIs (Process-to-Socket Binary Hash Binding)
+  - `UC-16`: Stop Runaway AI Agent API Spending with 3-Sigma Circuit Breaker
+  - `UC-17`: Throttle One Rogue Room User Without Breaking Shared Room Wi-Fi (Surgical Per-Process Shaping)
+  - `UC-18`: Detect Fake Randomized MAC Addresses Using IEEE Bit-1 Math
+  - `UC-19`: Auto-Fix Broken Wi-Fi and Slow Internet in One Click (4-Hop Decision Tree Remediation)
+  - `UC-20`: Redact Secret Keys and Private Code Before Sending to Cloud AI (Local Prompt DLP)
+
+
 
