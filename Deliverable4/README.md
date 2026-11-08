@@ -146,6 +146,22 @@
 
 ---
 
+## 📐 White-Box Design Sequence Diagrams (SD) & Craig Larman GRASP Patterns (`SD/`)
+
+<p align="center">
+  <a href="./SD/UC_01_SD.drawio.xml">
+    <img src="./SD/UC_01_SD.png" alt="UC-01 White-Box Design Sequence Diagram" width="900"/>
+  </a>
+</p>
+
+- **UC-01 Design Sequence Diagram (Draw.io XML & PNG):** [`SD/UC_01_SD.drawio.xml`](./SD/UC_01_SD.drawio.xml) · [`SD/UC_01_SD.png`](./SD/UC_01_SD.png)
+- **Complete GRASP & SD Exam Study Guide:** [`SD/COMPLETE_GRASP_EXAM_STUDY_GUIDE.md`](./SD/COMPLETE_GRASP_EXAM_STUDY_GUIDE.md)
+- **Catalog & LineItem Information Expert Case Study:** [`SD/GRASP_CATALOG_LINEITEM_CASE_STUDY.md`](./SD/GRASP_CATALOG_LINEITEM_CASE_STUDY.md)
+- **Controller & Pure Fabrication Practice Drills:** [`SD/GRASP_CONTROLLER_PRACTICE_DRILL.md`](./SD/GRASP_CONTROLLER_PRACTICE_DRILL.md)
+- **Master Innovation Dossier & 171-YC Startup Matrix:** [`../idea.md`](../idea.md) · [`../NETSHIELD_YC_STARTUP_MASTER_MATRIX.xlsx`](../NETSHIELD_YC_STARTUP_MASTER_MATRIX.xlsx)
+
+---
+
 <p align="center">
   <a href="./Part3_Code_Integration.md">
     <img src="./canva_assets/banner_java_oop.svg" alt="Java OOP Polymorphism Banner" width="900"/>
