@@ -4,7 +4,7 @@ This guide compiles the complete mental framework, Craig Larman UML standards, e
 
 ---
 
-# 🧠 Part 1: The 6 Core GRASP Concepts Decoded
+# 🧠 Part 1: The Core GRASP Concepts Decoded
 
 ```
                       [ USER CLICKS BUTTON IN UI ]
@@ -18,8 +18,8 @@ This guide compiles the complete mental framework, Craig Larman UML standards, e
          ▼                         ▼                         ▼
 ┌──────────────────┐      ┌──────────────────┐      ┌──────────────────┐
 │  INFO EXPERT     │      │     CREATOR      │      │ PURE FABRICATION │
-│ (Concept 2: Data │      │ (Concept 3: Who  │      │ (Concept 4: Fake │
-│  owns method)    │      │  creates whom?)  │      │  DB helper class)│
+│ (Concept 2: Data │      │ (Concept 3: Who  │      │ (Concept 5: Fake │
+│  owns method)    │      │  creates whom?)  │      │  technical class)│
 └──────────────────┘      └──────────────────┘      └──────────────────┘
 ```
 
@@ -88,12 +88,32 @@ This guide compiles the complete mental framework, Craig Larman UML standards, e
   `Bank` calls `AccountLedger.getBalance(accNo)`. `AccountLedger` does self-call `1.1.1: a = getAccount(accNo)`, then calls `1.1.2: getBalance()` on `Account`.
   * *Why rewarded*: `Bank` only knows `AccountLedger`.
 
-### 🚨 The Slide 29 Cohesion & Pure Fabrication Rule:
-* **The Defect (Low Cohesion)**:
-  A business domain class (`Student` or `Order`) writes SQL queries (`accessDB()`, `insertDB()`).
-* **The Fix (Pure Fabrication)**:
-  Invent an artificial technical class (`StudentRepository`, `OrderRepository`, `DeviceRepository`).
-  The domain class delegates `save(entity)` to the repository, which isolates all SQL.
+---
+
+## Concept 5: Pure Fabrication (Slide 30 & Craig Larman Ch 22.2)
+
+### The Concept:
+When following real-world domain concepts would violate **High Cohesion** or **Low Coupling**, invent an **artificial helper class** that does not exist in the physical domain.
+
+### ⚔️ Information Expert vs. Pure Fabrication (The Larman Crossroads):
+* **Information Expert**: Represents a **real-world business object** doing math on its own data (e.g., `OrderItem` calculating subtotal).
+* **Pure Fabrication**: Represents an **invented technical tool** handling non-domain plumbing (SQL queries, network sockets, external APIs).
+* **The Escape Hatch Rule**: 
+  Even though `Student` or `Order` has the data fields, letting it execute SQL queries (`insertDB()`) or HTTP API calls destroys High Cohesion. Pure Fabrication acts as the escape hatch: invent `StudentRepository` or `OrderRepository` to do the dirty technical work.
+
+### The 4 Sub-Divisions of Pure Fabrication:
+1. **Persistence & Storage (Repositories / DAOs)**:
+   * Handles database CRUD, SQLite, MySQL, and file systems.
+   * *Examples*: `DeviceRepository`, `OrderRepository`, `AuditLedger`.
+2. **Hardware & I/O Adapters (Drivers / Sockets / Probers)**:
+   * Interfaces with physical hardware, network cards, and printers.
+   * *Examples*: `ArpProber` (NetShield: L2 packets), `PassiveSniffer`, `PrinterSpooler`.
+3. **Algorithmic Services (Complex Calculators)**:
+   * Encapsulates 100-line math algorithms spanning multiple classes.
+   * *Examples*: `TaxCalculationService`, `RouteOptimizationService`, `PasswordHasher`.
+4. **Object Factories**:
+   * Isolates complex polymorphic instantiation logic.
+   * *Examples*: `DeviceFactory`, `ReportFactory`.
 
 ---
 
@@ -124,7 +144,7 @@ This guide compiles the complete mental framework, Craig Larman UML standards, e
 * **Availability**: `ShuttleTrip` checks seat availability (Information Expert).
 * **Fare**: `FarePolicy` computes discounted student fare (Information Expert).
 * **Creation**: `ShuttleTrip` creates `ReservationTicket` at creation height (Creator).
-* **Persistence**: `TicketRepository` saves ticket to SQLite (Pure Fabrication).
+* **Persistence**: `TicketRepository` saves ticket to SQLite (Pure Fabrication - Storage).
 
 ### 3. PharmaCare Dispensing Drill
 * **Controller**: `MedicineDispenseController`.
@@ -132,4 +152,4 @@ This guide compiles the complete mental framework, Craig Larman UML standards, e
 * **Insurance Co-Pay**: `InsurancePolicy` calculates patient co-pay ($20\%$).
 * **Invoice Creation**: Controller creates `DispenseInvoice` at creation height.
 * **Inventory**: `PharmacyInventory` deducts physical stock.
-* **Persistence**: `PharmacyAuditLedger` records transaction (Pure Fabrication).
+* **Persistence**: `PharmacyAuditLedger` records transaction (Pure Fabrication - Storage).
