@@ -47,6 +47,46 @@ Directly addressing the **Bring Your Own Device (BYOD) campus laboratory governa
 
 ---
 
+## ⚡ 1-Command Live Execution (`java NetShieldSentinel.java`)
+
+Clone and run the **zero-dependency Java 21 Sentinel Core Engine** ([`NetShieldSentinel.java`](./NetShieldSentinel.java)) in 1 command to execute the 4-Hop "Ahmad Way" Diagnostic Ladder, harvest real Layer-2 ARP endpoints with IEEE 802 Bit-1 MAC Randomization Disambiguation, run SmartLens 3-Sigma anomaly checks, and seal events in a real SHA-256 hash chain:
+
+```bash
+git clone https://github.com/Ahmad-Ali-Shah/SDA-Project-backlog.git
+cd SDA-Project-backlog
+java NetShieldSentinel.java
+```
+
+```text
+╔══════════════════════════════════════════════════════════════════════════════╗
+║        NETSHIELD 1.0 — AUTONOMOUS LAN SENTINEL (JAVA 21 VIRTUAL THREADS)     ║
+╚══════════════════════════════════════════════════════════════════════════════╝
+
+▶ [1/4] EXECUTING 4-HOP 'AHMAD WAY' DIAGNOSTIC LADDER (UC-09 & UC-12)...
+  ✔ PASS | Hop 1: Local NIC & TCP/IP Stack      | 127.0.1.1                |   6.60 ms | HEALTHY (OS Network Interface Active)
+  ✔ PASS | Hop 2: Default LAN Gateway           | 192.168.111.2            |  12.07 ms | HEALTHY (Layer-2/Layer-3 Gateway Reachable)
+  ✔ PASS | Hop 3: Upstream DNS Resolver Canary  | 1.1.1.1:53               |   3.60 ms | HEALTHY (Cloudflare DNS Socket Open)
+  ✔ PASS | Hop 4: Global WAN & RFC 8952 Canary  | gstatic.com/generate_204 | 184.82 ms | HEALTHY (HTTP 204 Verified - Zero Captive Interception)
+
+▶ [2/4] HARVESTING SUBNET ENDPOINTS & IEEE 802 BIT-1 MAC CHECK (UC-01 & UC-10)...
+  • IP: 172.18.0.1      | MAC: B2:59:F9:33:9A:56 | RANDOMIZED PRIVATE MAC (Bit-1=1) | Vendor: Private Randomized Identity (iOS/Android/Win11 Privacy MAC) | Open Ports: [22]
+  • IP: 192.168.111.135 | MAC: 70:9C:D1:18:80:85 | FACTORY BURNED-IN OUI  (Bit-1=0) | Vendor: Globally Unique IEEE OUI Hardware | Open Ports: [22]
+  • IP: 172.18.0.4      | MAC: DA:E7:E6:8E:99:A7 | RANDOMIZED PRIVATE MAC (Bit-1=1) | Vendor: Private Randomized Identity (iOS/Android/Win11 Privacy MAC) | Open Ports: []
+  • IP: 192.168.111.2   | MAC: C0:A4:76:2F:EF:E8 | FACTORY BURNED-IN OUI  (Bit-1=0) | Vendor: Globally Unique IEEE OUI Hardware | Open Ports: []
+
+▶ [3/4] EVALUATING SMARTLENS 3-SIGMA TRAFFIC BASELINES (UC-04 & UC-02)...
+  • Host 192.168.1.104  : μ=42.5 pps, σ=2.29, μ+3σ=49.4 pps -> NORMAL BASELINE (44.5 pps <= 49.4 pps limit)
+  • Host 192.168.1.119  : μ=42.5 pps, σ=2.29, μ+3σ=49.4 pps -> CRITICAL 3-SIGMA ANOMALY (680.0 pps > 49.4 pps limit -> Trigger UC-02 Quarantine!)
+
+▶ [4/4] VERIFYING TAMPER-EVIDENT SHA-256 BLOCKCHAIN AUDIT LEDGER (UC-05 & UC-08)...
+  [Block #0] GENESIS_INIT             | Prev: 000000000000... | Hash: efa8b54d4fe46705e40e...
+  [Block #1] UC12_UPLINK_DIAGNOSTIC   | Prev: efa8b54d4fe4... | Hash: 0c9286699934009c1d8f...
+  [Block #6] UC02_ROGUE_QUARANTINE    | Prev: 311e393a6f53... | Hash: 24524fd41944ec40bdc7...
+  ✔ CRYPTOGRAPHIC HASH CHAIN INTEGRITY VERIFIED: true (7 blocks sealed)
+```
+
+---
+
 ## 🏛️ Lead Systems Architect & Project Provenance
 
 - **Lead Software Architect & QA Manager:** **Ahmad Ali Shah** (FAST National University of Computer and Emerging Sciences, Department of Computer Science, Islamabad)
