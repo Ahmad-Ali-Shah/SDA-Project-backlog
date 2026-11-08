@@ -1,0 +1,337 @@
+{
+  "communities": {
+    "0": [
+      "arraylist",
+      "branches_final_updated_one_deliverable4_overleaf_deliverable4_code_main",
+      "branches_final_updated_one_deliverable4_overleaf_deliverable4_code_main_main",
+      "branches_final_updated_one_deliverable4_overleaf_deliverable4_code_main_main_main",
+      "branches_main_deliverable4_overleaf_deliverable4_code_main",
+      "branches_main_deliverable4_overleaf_deliverable4_code_main_main",
+      "branches_main_deliverable4_overleaf_deliverable4_code_main_main_main",
+      "deliverable4_overleaf_deliverable4_code_main",
+      "deliverable4_overleaf_deliverable4_code_main_main",
+      "deliverable4_overleaf_deliverable4_code_main_main_main",
+      "deliverable4_overleaf_deliverable4_code_researchassistant_java_override",
+      "deliverable4_overleaf_deliverable4_code_researchassistant_researchassistant",
+      "deliverable4_overleaf_deliverable4_code_researchassistant_researchassistant_calculategrosssalary",
+      "deliverable4_overleaf_deliverable4_code_researchassistant_researchassistant_calculatenetsalary",
+      "deliverable4_overleaf_deliverable4_code_researchassistant_researchassistant_display",
+      "deliverable4_overleaf_deliverable4_code_researchassistant_researchassistant_researchassistant",
+      "faculty",
+      "final_updated_one_deliverable4_overleaf_deliverable4_code_main",
+      "final_updated_one_deliverable4_overleaf_deliverable4_code_main_main",
+      "final_updated_one_deliverable4_overleaf_deliverable4_code_main_main_main",
+      "researchassistant",
+      "staff"
+    ],
+    "1": [
+      "canva_netshield_logo",
+      "canva_retro_template",
+      "deliverable4_pdf",
+      "domain_model_drawio",
+      "drawio_deeplink_domain",
+      "drawio_deeplink_ssd",
+      "harness_experience_d4",
+      "netshield_system",
+      "ssd_master_drawio",
+      "uc_01_ssd",
+      "uc_02_ssd",
+      "uc_03_ssd",
+      "uc_04_ssd",
+      "uc_05_ssd",
+      "uc_06_ssd",
+      "uc_07_ssd",
+      "uc_08_ssd",
+      "uc_09_ssd",
+      "uc_10_ssd",
+      "uc_11_ssd",
+      "uc_12_ssd"
+    ],
+    "2": [
+      "branches_final_updated_one_deliverable4_overleaf_deliverable4_code_employee",
+      "branches_final_updated_one_deliverable4_overleaf_deliverable4_code_employee_employee",
+      "branches_final_updated_one_deliverable4_overleaf_deliverable4_code_employee_employee_display",
+      "branches_final_updated_one_deliverable4_overleaf_deliverable4_code_employee_employee_employee",
+      "branches_final_updated_one_deliverable4_overleaf_deliverable4_code_researchassistant",
+      "branches_main_deliverable4_overleaf_deliverable4_code_employee",
+      "branches_main_deliverable4_overleaf_deliverable4_code_employee_employee",
+      "branches_main_deliverable4_overleaf_deliverable4_code_employee_employee_display",
+      "branches_main_deliverable4_overleaf_deliverable4_code_employee_employee_employee",
+      "deliverable4_overleaf_deliverable4_code_faculty",
+      "deliverable4_overleaf_deliverable4_code_researchassistant",
+      "final_updated_one_deliverable4_overleaf_deliverable4_code_employee",
+      "final_updated_one_deliverable4_overleaf_deliverable4_code_employee_employee",
+      "final_updated_one_deliverable4_overleaf_deliverable4_code_employee_employee_display",
+      "final_updated_one_deliverable4_overleaf_deliverable4_code_employee_employee_employee"
+    ],
+    "3": [
+      "branches_final_updated_one_deliverable4_overleaf_deliverable4_code_faculty",
+      "branches_final_updated_one_deliverable4_overleaf_deliverable4_code_faculty_faculty",
+      "branches_final_updated_one_deliverable4_overleaf_deliverable4_code_faculty_faculty_calculategrosssalary",
+      "branches_final_updated_one_deliverable4_overleaf_deliverable4_code_faculty_faculty_calculatenetsalary",
+      "branches_final_updated_one_deliverable4_overleaf_deliverable4_code_faculty_faculty_display",
+      "branches_final_updated_one_deliverable4_overleaf_deliverable4_code_faculty_faculty_faculty",
+      "branches_final_updated_one_deliverable4_overleaf_deliverable4_code_faculty_faculty_setmedicalallowance",
+      "branches_final_updated_one_deliverable4_overleaf_deliverable4_code_faculty_java_override",
+      "deliverable4_overleaf_deliverable4_code_employee",
+      "deliverable4_overleaf_deliverable4_code_employee_employee",
+      "deliverable4_overleaf_deliverable4_code_employee_employee_display",
+      "deliverable4_overleaf_deliverable4_code_employee_employee_employee"
+    ],
+    "4": [
+      "branches_final_updated_one_deliverable4_overleaf_deliverable4_code_staff",
+      "branches_final_updated_one_deliverable4_overleaf_deliverable4_code_staff_java_override",
+      "branches_final_updated_one_deliverable4_overleaf_deliverable4_code_staff_staff",
+      "branches_final_updated_one_deliverable4_overleaf_deliverable4_code_staff_staff_calculategrosssalary",
+      "branches_final_updated_one_deliverable4_overleaf_deliverable4_code_staff_staff_calculatenetsalary",
+      "branches_final_updated_one_deliverable4_overleaf_deliverable4_code_staff_staff_display",
+      "branches_final_updated_one_deliverable4_overleaf_deliverable4_code_staff_staff_setbonus",
+      "branches_final_updated_one_deliverable4_overleaf_deliverable4_code_staff_staff_setmedicalallowance",
+      "branches_final_updated_one_deliverable4_overleaf_deliverable4_code_staff_staff_staff"
+    ],
+    "5": [
+      "branches_main_deliverable4_overleaf_deliverable4_code_staff",
+      "branches_main_deliverable4_overleaf_deliverable4_code_staff_java_override",
+      "branches_main_deliverable4_overleaf_deliverable4_code_staff_staff",
+      "branches_main_deliverable4_overleaf_deliverable4_code_staff_staff_calculategrosssalary",
+      "branches_main_deliverable4_overleaf_deliverable4_code_staff_staff_calculatenetsalary",
+      "branches_main_deliverable4_overleaf_deliverable4_code_staff_staff_display",
+      "branches_main_deliverable4_overleaf_deliverable4_code_staff_staff_setbonus",
+      "branches_main_deliverable4_overleaf_deliverable4_code_staff_staff_setmedicalallowance",
+      "branches_main_deliverable4_overleaf_deliverable4_code_staff_staff_staff"
+    ],
+    "6": [
+      "deliverable4_overleaf_deliverable4_code_staff",
+      "deliverable4_overleaf_deliverable4_code_staff_java_override",
+      "deliverable4_overleaf_deliverable4_code_staff_staff",
+      "deliverable4_overleaf_deliverable4_code_staff_staff_calculategrosssalary",
+      "deliverable4_overleaf_deliverable4_code_staff_staff_calculatenetsalary",
+      "deliverable4_overleaf_deliverable4_code_staff_staff_display",
+      "deliverable4_overleaf_deliverable4_code_staff_staff_setbonus",
+      "deliverable4_overleaf_deliverable4_code_staff_staff_setmedicalallowance",
+      "deliverable4_overleaf_deliverable4_code_staff_staff_staff"
+    ],
+    "7": [
+      "final_updated_one_deliverable4_overleaf_deliverable4_code_staff",
+      "final_updated_one_deliverable4_overleaf_deliverable4_code_staff_java_override",
+      "final_updated_one_deliverable4_overleaf_deliverable4_code_staff_staff",
+      "final_updated_one_deliverable4_overleaf_deliverable4_code_staff_staff_calculategrosssalary",
+      "final_updated_one_deliverable4_overleaf_deliverable4_code_staff_staff_calculatenetsalary",
+      "final_updated_one_deliverable4_overleaf_deliverable4_code_staff_staff_display",
+      "final_updated_one_deliverable4_overleaf_deliverable4_code_staff_staff_setbonus",
+      "final_updated_one_deliverable4_overleaf_deliverable4_code_staff_staff_setmedicalallowance",
+      "final_updated_one_deliverable4_overleaf_deliverable4_code_staff_staff_staff"
+    ],
+    "8": [
+      "branches_main_deliverable4_overleaf_deliverable4_code_faculty",
+      "branches_main_deliverable4_overleaf_deliverable4_code_faculty_faculty",
+      "branches_main_deliverable4_overleaf_deliverable4_code_faculty_faculty_calculategrosssalary",
+      "branches_main_deliverable4_overleaf_deliverable4_code_faculty_faculty_calculatenetsalary",
+      "branches_main_deliverable4_overleaf_deliverable4_code_faculty_faculty_display",
+      "branches_main_deliverable4_overleaf_deliverable4_code_faculty_faculty_faculty",
+      "branches_main_deliverable4_overleaf_deliverable4_code_faculty_faculty_setmedicalallowance",
+      "branches_main_deliverable4_overleaf_deliverable4_code_faculty_java_override"
+    ],
+    "9": [
+      "final_updated_one_deliverable4_overleaf_deliverable4_code_faculty",
+      "final_updated_one_deliverable4_overleaf_deliverable4_code_faculty_faculty",
+      "final_updated_one_deliverable4_overleaf_deliverable4_code_faculty_faculty_calculategrosssalary",
+      "final_updated_one_deliverable4_overleaf_deliverable4_code_faculty_faculty_calculatenetsalary",
+      "final_updated_one_deliverable4_overleaf_deliverable4_code_faculty_faculty_display",
+      "final_updated_one_deliverable4_overleaf_deliverable4_code_faculty_faculty_faculty",
+      "final_updated_one_deliverable4_overleaf_deliverable4_code_faculty_faculty_setmedicalallowance",
+      "final_updated_one_deliverable4_overleaf_deliverable4_code_faculty_java_override"
+    ],
+    "10": [
+      "branches_main_deliverable4_overleaf_deliverable4_code_researchassistant",
+      "branches_main_deliverable4_overleaf_deliverable4_code_researchassistant_java_override",
+      "branches_main_deliverable4_overleaf_deliverable4_code_researchassistant_researchassistant",
+      "branches_main_deliverable4_overleaf_deliverable4_code_researchassistant_researchassistant_calculategrosssalary",
+      "branches_main_deliverable4_overleaf_deliverable4_code_researchassistant_researchassistant_calculatenetsalary",
+      "branches_main_deliverable4_overleaf_deliverable4_code_researchassistant_researchassistant_display",
+      "branches_main_deliverable4_overleaf_deliverable4_code_researchassistant_researchassistant_researchassistant"
+    ],
+    "11": [
+      "deliverable4_overleaf_deliverable4_code_faculty_faculty",
+      "deliverable4_overleaf_deliverable4_code_faculty_faculty_calculategrosssalary",
+      "deliverable4_overleaf_deliverable4_code_faculty_faculty_calculatenetsalary",
+      "deliverable4_overleaf_deliverable4_code_faculty_faculty_display",
+      "deliverable4_overleaf_deliverable4_code_faculty_faculty_faculty",
+      "deliverable4_overleaf_deliverable4_code_faculty_faculty_setmedicalallowance",
+      "deliverable4_overleaf_deliverable4_code_faculty_java_override"
+    ],
+    "12": [
+      "final_updated_one_deliverable4_overleaf_deliverable4_code_researchassistant",
+      "final_updated_one_deliverable4_overleaf_deliverable4_code_researchassistant_java_override",
+      "final_updated_one_deliverable4_overleaf_deliverable4_code_researchassistant_researchassistant",
+      "final_updated_one_deliverable4_overleaf_deliverable4_code_researchassistant_researchassistant_calculategrosssalary",
+      "final_updated_one_deliverable4_overleaf_deliverable4_code_researchassistant_researchassistant_calculatenetsalary",
+      "final_updated_one_deliverable4_overleaf_deliverable4_code_researchassistant_researchassistant_display",
+      "final_updated_one_deliverable4_overleaf_deliverable4_code_researchassistant_researchassistant_researchassistant"
+    ],
+    "13": [
+      "branches_final_updated_one_deliverable4_overleaf_deliverable4_code_researchassistant_java_override",
+      "branches_final_updated_one_deliverable4_overleaf_deliverable4_code_researchassistant_researchassistant",
+      "branches_final_updated_one_deliverable4_overleaf_deliverable4_code_researchassistant_researchassistant_calculategrosssalary",
+      "branches_final_updated_one_deliverable4_overleaf_deliverable4_code_researchassistant_researchassistant_calculatenetsalary",
+      "branches_final_updated_one_deliverable4_overleaf_deliverable4_code_researchassistant_researchassistant_display",
+      "branches_final_updated_one_deliverable4_overleaf_deliverable4_code_researchassistant_researchassistant_researchassistant"
+    ],
+    "14": [
+      "java_employee_base",
+      "java_faculty_sub",
+      "java_main_driver",
+      "java_oop_payroll",
+      "java_ra_sub",
+      "java_staff_sub"
+    ]
+  },
+  "cohesion": {
+    "0": 0.15584415584415584,
+    "1": 0.1619047619047619,
+    "2": 0.17142857142857143,
+    "3": 0.25757575757575757,
+    "4": 0.3611111111111111,
+    "5": 0.3611111111111111,
+    "6": 0.3611111111111111,
+    "7": 0.3611111111111111,
+    "8": 0.39285714285714285,
+    "9": 0.39285714285714285,
+    "10": 0.42857142857142855,
+    "11": 0.47619047619047616,
+    "12": 0.42857142857142855,
+    "13": 0.5333333333333333,
+    "14": 0.3333333333333333
+  },
+  "gods": [
+    {
+      "id": "deliverable4_overleaf_deliverable4_code_employee_employee",
+      "label": "Employee",
+      "degree": 31
+    },
+    {
+      "id": "branches_final_updated_one_deliverable4_overleaf_deliverable4_code_employee_employee",
+      "label": "Employee",
+      "degree": 19
+    },
+    {
+      "id": "branches_main_deliverable4_overleaf_deliverable4_code_employee_employee",
+      "label": "Employee",
+      "degree": 19
+    },
+    {
+      "id": "final_updated_one_deliverable4_overleaf_deliverable4_code_employee_employee",
+      "label": "Employee",
+      "degree": 19
+    },
+    {
+      "id": "domain_model_drawio",
+      "label": "NetShield Conceptual Domain Model (24 Conceptual Classes)",
+      "degree": 14
+    },
+    {
+      "id": "ssd_master_drawio",
+      "label": "NetShield 12 System Sequence Diagrams (UC-01 to UC-12)",
+      "degree": 14
+    },
+    {
+      "id": "branches_final_updated_one_deliverable4_overleaf_deliverable4_code_staff_staff",
+      "label": "Staff",
+      "degree": 12
+    },
+    {
+      "id": "branches_main_deliverable4_overleaf_deliverable4_code_staff_staff",
+      "label": "Staff",
+      "degree": 12
+    },
+    {
+      "id": "deliverable4_overleaf_deliverable4_code_staff_staff",
+      "label": "Staff",
+      "degree": 12
+    },
+    {
+      "id": "final_updated_one_deliverable4_overleaf_deliverable4_code_staff_staff",
+      "label": "Staff",
+      "degree": 12
+    }
+  ],
+  "surprises": [
+    {
+      "source": "NetShield LAN Sentinel System",
+      "target": "Deliverable 4 Master PDF (25i-0817_25i-0576_SectionE.pdf)",
+      "source_files": [
+        "README.md",
+        "Deliverable4/25i-0817_25i-0576_SectionE.pdf"
+      ],
+      "confidence": "EXTRACTED",
+      "relation": "documented_in",
+      "why": "crosses file types (doc ↔ paper); connects across different repos/directories; peripheral node `NetShield LAN Sentinel System` unexpectedly reaches hub `Deliverable 4 Master PDF (25i-0817_25i-0576_SectionE.pdf)`"
+    },
+    {
+      "source": "Deliverable 4 Master PDF (25i-0817_25i-0576_SectionE.pdf)",
+      "target": "Part 3 Java OOP Payroll Hierarchy (@Override & Polymorphism)",
+      "source_files": [
+        "Deliverable4/25i-0817_25i-0576_SectionE.pdf",
+        "Deliverable4/Part3_Code_Integration.md"
+      ],
+      "confidence": "EXTRACTED",
+      "relation": "embeds_part_3",
+      "why": "crosses file types (paper ↔ doc); bridges separate communities; peripheral node `Part 3 Java OOP Payroll Hierarchy (@Override & Polymorphism)` unexpectedly reaches hub `Deliverable 4 Master PDF (25i-0817_25i-0576_SectionE.pdf)`"
+    },
+    {
+      "source": "ResearchAssistant",
+      "target": "Employee",
+      "source_files": [
+        "branches/main/Deliverable4/Overleaf_Deliverable4/code/ResearchAssistant.java",
+        "Deliverable4/Overleaf_Deliverable4/code/Employee.java"
+      ],
+      "confidence": "EXTRACTED",
+      "relation": "inherits",
+      "why": "connects across different repos/directories; bridges separate communities"
+    },
+    {
+      "source": "ResearchAssistant",
+      "target": "Employee",
+      "source_files": [
+        "Final_Updated_One/Deliverable4/Overleaf_Deliverable4/code/ResearchAssistant.java",
+        "Deliverable4/Overleaf_Deliverable4/code/Employee.java"
+      ],
+      "confidence": "EXTRACTED",
+      "relation": "inherits",
+      "why": "connects across different repos/directories; bridges separate communities"
+    },
+    {
+      "source": "ResearchAssistant",
+      "target": "Employee",
+      "source_files": [
+        "branches/final-updated-one/Deliverable4/Overleaf_Deliverable4/code/ResearchAssistant.java",
+        "Deliverable4/Overleaf_Deliverable4/code/Employee.java"
+      ],
+      "confidence": "EXTRACTED",
+      "relation": "inherits",
+      "why": "connects across different repos/directories; bridges separate communities"
+    }
+  ],
+  "questions": [
+    {
+      "type": "bridge_node",
+      "question": "Why does `Employee` connect `Employee` to `final-updated-one/Deliverable4/Overleaf_Deliverable4/code/Main.java`, `Employee`, `Staff`, `Staff`, `Staff`, `Staff`, `Faculty`, `Faculty`, `ResearchAssistant`, `Faculty`, `ResearchAssistant`, `ResearchAssistant`?",
+      "why": "High betweenness centrality (0.156) - this node is a cross-community bridge."
+    },
+    {
+      "type": "isolated_nodes",
+      "question": "What connects `Draw.io Direct Editor Link (#G1RvNqpo5HQvuI67l3NtzMoTUfMNSAp3Ib)`, `Canva Retro Window Theme (#FBF9F5, #F8B830, #16301B, #47624B)`, `NetShield LAN Sentinel System` to the rest of the system?",
+      "why": "7 weakly-connected nodes found - possible documentation gaps or missing edges."
+    },
+    {
+      "type": "bridge_node",
+      "question": "Why does `Staff` connect `Staff` to `final-updated-one/Deliverable4/Overleaf_Deliverable4/code/Main.java`, `Employee`?",
+      "why": "High betweenness centrality (0.058) - this node is a cross-community bridge."
+    },
+    {
+      "type": "bridge_node",
+      "question": "Why does `Staff` connect `Staff` to `final-updated-one/Deliverable4/Overleaf_Deliverable4/code/Main.java`, `Employee`?",
+      "why": "High betweenness centrality (0.058) - this node is a cross-community bridge."
+    }
+  ]
+}
