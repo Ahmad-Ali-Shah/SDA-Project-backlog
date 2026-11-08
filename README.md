@@ -75,44 +75,9 @@ Directly addressing the **Bring Your Own Device (BYOD) campus laboratory governa
 
 NetShield 1.0 is architected using **Domain-Driven Design (DDD)** and strict separation of concerns across four decoupled tiers:
 
-```mermaid
-flowchart TB
-    subgraph Presentation["Presentation Layer - Desktop Cockpit & Web Portal"]
-        UI_Dash["Admin Dashboard Cockpit"]
-        UI_Dev["Device Inspector & Security Modal"]
-        UI_Diag["Connection Quality Chart & Heatmap"]
-        UI_Audit["Tamper-Evident Security History View"]
-        UI_Portal["Captive Onboarding Portal"]
-    end
-
-    subgraph Controllers["Application & Orchestration Layer"]
-        C_Gov["Device Governance Controller"]
-        C_Diag["Performance Diagnostic Service"]
-        C_Audit["Audit Ledger Orchestrator"]
-        C_Heal["Uplink Self-Healing Coordinator"]
-    end
-
-    subgraph Domain["Domain & Sentinel Engine"]
-        E_Scan["ArpScanEngine - Virtual Threads"]
-        E_Class["MacAddressClassifier - Bit-1 OUI"]
-        E_Port["SecurityInspector - Non-Blocking Sockets"]
-        E_Jitter["LatencyJitterEngine - Variance Calculator"]
-        E_Socket["ProcessSocketAttributor - ProcessHandle API"]
-        E_Hash["CryptographicHashChainKernel - SHA-256"]
-    end
-
-    subgraph Infrastructure["Infrastructure & Persistence Layer"]
-        I_SQL[("SQLite Database via JDBC WAL Mode")]
-        I_OS["ProcessBuilder OS Bridge - arp, ss, netstat"]
-        I_HTTP["Embedded Java HttpServer - Portal & SSE"]
-        I_UDP["UdpDatagramSocket Broadcast Engine"]
-        I_Crypt["AesGcmCipherEngine - PBKDF2"]
-    end
-
-    Presentation --> Controllers
-    Controllers --> Domain
-    Domain --> Infrastructure
-```
+<p align="center">
+  <img src="./Deliverable4/canva_assets/netshield_architecture_diagram.svg" alt="NetShield Clean Layered System Architecture" width="900"/>
+</p>
 
 ---
 
