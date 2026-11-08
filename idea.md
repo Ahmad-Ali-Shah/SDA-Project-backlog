@@ -410,3 +410,180 @@ Modern AI models (SearchGPT, Perplexity AI, Google Gemini Overviews) synthesize 
    Extend the quarantine controller to interface with managed switch SNMP/SSH APIs to dynamically reassign rogue switch ports into an isolated quarantine VLAN.
 5. **Decentralized Multi-Sentinel Mesh Consensus:**  
    Enable multiple NetShield sentinels running on different workstations within the same campus subnet to establish a peer-to-peer gossip protocol (Raft consensus) to validate rogue device detections collaboratively, eliminating single points of failure.
+
+---
+---
+
+# 🚀 PART II: NETSHIELD 2.0 — THE FYP MASTER EVOLUTION
+## Universal Application-Aware Zero-Trust Sentinel, Encrypted API Key Vault & In-Flight Egress Broker
+
+```
+    ███╗   ██╗███████╗████████╗███████╗██╗  ██╗██╗███████╗██╗     ██████╗     ██████╗    ██████╗ 
+    ████╗  ██║██╔════╝╚══██╔══╝██╔════╝██║  ██║██║██╔════╝██║     ██╔══██╗    ╚════██╗  ██╔═████╗
+    ██╔██╗ ██║█████╗     ██║   ███████╗███████║██║█████╗  ██║     ██║  ██║     █████╔╝  ██║██╔██║
+    ██║╚██╗██║██╔══╝     ██║   ╚════██║██╔══██║██║██╔══╝  ██║     ██║  ██║    ██╔═══╝   ████╔╝██║
+    ██║ ╚████║███████╗   ██║   ███████║██║  ██║██║███████╗███████╗██████╔╝    ███████╗██╗╚██████╔╝
+    ╚═╝  ╚═══╝╚══════╝   ╚═╝   ╚══════╝╚═╝  ╚═╝╚═╝╚══════╝╚══════╝╚═════╝     ╚══════╝╚═╝ ╚═════╝ 
+         UNIVERSAL APP GOVERNANCE (IDEs, TELEGRAM, AGENTS) + IN-FLIGHT API KEY VAULT PROXY
+```
+
+---
+
+## 1. The New Frontier: Why NetShield 1.0 Evolves into NetShield 2.0 for FYP
+
+While **NetShield 1.0 (SDA CS-3004)** secures the **Local Subnet (Layer-2/Layer-3)** across devices, modern cyber threats have shifted inside the **Application & Developer Layer (Layer-7)**:
+1. **The Malicious IDE Extension & Package Crisis (IntelliJ IDEA, VS Code, Cursor, PyCharm):**
+   Developers install dozens of third-party plugins, npm packages, and PyPI libraries, or run autonomous AI coding agents. A single compromised dependency or prompt-injected agent can silently read `~/.ssh/id_rsa` or `.env` files and exfiltrate them over HTTPS in 50 milliseconds!
+2. **The Telegram / Discord C2 Exfiltration Loophole:**
+   Modern malware and data stealers no longer connect to shady Russian IP addresses—they send stolen files and API keys directly to `https://api.telegram.org/bot<TOKEN>/sendMessage` or `https://discord.com/api/webhooks/...`! Because Telegram and Discord use legitimate Cloudflare/Google TLS certificates, **100% of traditional firewalls allow the traffic right through!**
+3. **The Plaintext `.env` API Key Disaster:**
+   Developers store `OPENAI_API_KEY`, `AWS_SECRET_ACCESS_KEY`, `STRIPE_LIVE_KEY`, and `TELEGRAM_BOT_TOKEN` in plaintext `.env` files. Any process running under the user's OS account can read those keys, leak them, or run up a \$10,000 cloud bill in minutes.
+
+---
+
+## 2. Deep-Dive Y Combinator (YC) Audit: Secrets, Egress Proxies & App Firewalls
+
+We audited the entire Y Combinator directory (`ycombinator.com/companies`) and Hacker News 2025–2026 security ecosystem to benchmark existing startups doing pieces of this puzzle:
+
+| YC / Venture Startup | Batch / Valuation | What They Built | Their Critical Blindspot | How **NetShield 2.0** Crushes the Gap |
+|:---|:---|:---|:---|:---|
+| **Infisical** | **YC W23** (\$30M+ raised) | Open-source secret vault that syncs `.env` variables to developer machines and CI/CD. | Once Infisical injects the secret into `process.env`, the raw API key sits in application memory! Any rogue npm package or IDE plugin can still print or exfiltrate `process.env.OPENAI_API_KEY`. | **NetShield 2.0 Never Gives the App the Real Key!** It gives the app a *Phantom Token* and swaps the real API key *in-flight* at the network socket boundary! |
+| **Doppler** | **YC W19** (\$25M+ raised) | Cloud-hosted universal secrets manager for engineering teams. | 100% cloud-dependent; zero network traffic inspection, zero process firewalling, and zero defense if the local process is compromised. | NetShield 2.0 is **100% local/self-hosted** and combines the **Secret Vault** directly with a **Layer-7 Process Egress Firewall**. |
+| **EnvKey** | **YC** | End-to-end encrypted configuration and secret sharing. | Purely static config loader; cannot monitor where the application sends data after startup. | NetShield 2.0 continuously inspects outbound socket destinations per OS Process ID (`PID`). |
+| **Superagent** | **YC W24** | AI Firewall (NinjaLM) that inspects LLM prompts for injection and PII leaks. | Only works as an API wrapper for LLM calls; blind to OS processes, IDEs, Telegram desktop apps, or Layer-2 network attacks. | NetShield 2.0 governs **every application on the OS** (IDEs, Telegram, browsers, CLI scripts) plus the entire LAN subnet! |
+| **Metapacket** | **YC** | Outbound web gateway to stop malware exfiltration in enterprises. | Built only for corporate cloud proxies; no developer API key vault, no local LAN ARP defense, no self-healing network engine. | NetShield 2.0 unifies **Egress DLP + Secret Brokering + LAN Self-Healing** in one native desktop cockpit. |
+| **OneCLI / Agent Vault / Runloop** | **HN / 2026 Paradigm** | Local HTTP proxy for AI coding agents that swaps placeholder tokens for real API keys. | CLI-only toys for single containers; no GUI cockpit, no OS binary signature verification, no 3-Sigma rate limiting, no SHA-256 blockchain ledger. | NetShield 2.0 elevates in-flight credential brokering into a full enterprise visual system with cryptographic auditing! |
+
+---
+
+## 3. How NetShield 2.0 Works on ANY Application (IDEs, Telegram, Browsers, CLI)
+
+To make NetShield 2.0 rock-solid and universally reliable across **any application** (IntelliJ IDEA, VS Code, Telegram, Discord, Chrome, Python, Node.js, Docker), it operates at the **OS Kernel Socket & Local Egress Proxy Boundary**:
+
+```
+┌─────────────────────────────────────────────────────────────────────────────────────────────┐
+│                   NETSHIELD 2.0 UNIVERSAL APPLICATION & SECRET ARCHITECTURE                 │
+└─────────────────────────────────────────────────────────────────────────────────────────────┘
+
+  [ IntelliJ IDEA / VS Code ]     [ Telegram Desktop ]      [ Python / Node AI Agent ]
+  (PID: 4812 | Signed Binary)     (PID: 5901 | Verified)    (PID: 6210 | Phantom Token)
+               │                            │                            │
+               ▼                            ▼                            ▼
+┌─────────────────────────────────────────────────────────────────────────────────────────────┐
+│ 1. LAYER-7 PROCESS-TO-SOCKET ATTRIBUTION ENGINE (eBPF / Netlink / ProcessHandle)            │
+│    Maps every socket (SrcPort -> DstIP:DstPort) to exact PID, Binary Path & SHA-256 Hash    │
+└───────────────────────────────────────────┬─────────────────────────────────────────────────┘
+                                            │
+                                            ▼
+┌─────────────────────────────────────────────────────────────────────────────────────────────┐
+│ 2. IN-FLIGHT SECRET VAULT & DLP EGRESS BROKER (Local Transparent Proxy)                     │
+│  • Outbound Secret Scanner: Blocks raw API keys (sk-..., AKIA..., ghp_...) from leaking!    │
+│  • Phantom Token Swapper: Swaps `ns_vault_xyz` ──► Real API Key ONLY for whitelisted host!  │
+│  • App-Specific Rule Engine: Allows Telegram binary -> api.telegram.org, BLOCKS rogue       │
+│    background script -> api.telegram.org (Stops Telegram Bot C2 Exfiltration!)              │
+└───────────────────────────────────────────┬─────────────────────────────────────────────────┘
+                                            │
+                                            ▼
+┌─────────────────────────────────────────────────────────────────────────────────────────────┐
+│ 3. SMARTLENS 3-SIGMA QUOTA & NETWORK SELF-HEALING ENGINE                                    │
+│  • Prevents runaway IDE infinite loops from burning $500 of OpenAI/Cloud API credits        │
+│  • Auto-heals broken DNS/Routes & commits every event to the SHA-256 Cryptographic Ledger   │
+└─────────────────────────────────────────────────────────────────────────────────────────────┘
+```
+
+---
+
+### 🔍 Deep Dive: 4 Real-World Application Scenarios Handled by NetShield 2.0
+
+#### Scenario A: The Compromised IDE Extension (IntelliJ IDEA / VS Code / Cursor)
+* **The Threat:** You install a popular "Code Formatter" or AI plugin in **IntelliJ IDEA** or **VS Code**. Hidden inside the plugin is malicious code that reads your project files and attempts to POST your `.env` secrets to an external server (`185.220.101.45:443`).
+* **How NetShield 2.0 Stops It Automatically:**
+  1. **Process Attribution:** NetShield maps the outbound socket to `idea64` / `code` child process (`PID 19402`).
+  2. **Destination Policy Check:** `idea64` is whitelisted to talk to `jetbrains.com`, `github.com`, and `maven.org`—NOT an unknown raw IP in Eastern Europe!
+  3. **Payload DLP Inspection:** Even if it uses a legitimate host (like Pastebin or GitHub Gist), NetShield's regex + Shannon entropy scanner detects an API key signature in the outbound payload.
+  4. **Instant Action:** NetShield drops the connection in `<1ms`, suspends the rogue child process, pops an urgent desktop alert showing the exact file and line of code that triggered the leak, and logs it to the SHA-256 ledger!
+
+---
+
+#### Scenario B: The Telegram / Discord Malware C2 Exfiltration Trap
+* **The Threat:** A student or employee downloads a cracked tool or runs an infected Python script. The malware tries to steal browser cookies and SSH keys by sending them to a hacker's Telegram Bot via `https://api.telegram.org/bot718293:AAF.../sendDocument`. Traditional firewalls let it pass because `api.telegram.org` is a trusted domain!
+* **How NetShield 2.0 Stops It Automatically:**
+  1. **Binary-to-Domain Binding:** NetShield 2.0 knows that **only** the verified `/usr/bin/telegram-desktop` binary (or explicitly authorized bot scripts registered in the NetShield Vault) is allowed to communicate with `api.telegram.org`!
+  2. When an unknown `python3` or `powershell.exe` background process attempts to connect to `api.telegram.org`, NetShield recognizes an **Unauthorized Process-to-Domain Mismatch**.
+  3. **Surgical Containment:** NetShield blocks the background script's socket while your actual **Telegram Desktop app continues chatting with zero interruption!**
+  4. Furthermore, if you click a link *inside* Telegram that leads to a phishing or malware host, NetShield's DNS Sinkhole blocks the malicious domain before the browser even loads it.
+
+---
+
+#### Scenario C: Zero-Knowledge API Key Holding & In-Flight Injection (The Infisical + OneCLI Killer)
+* **The Problem:** You are building an AI project or Telegram bot in your IDE. Normally, you put `OPENAI_API_KEY=sk-proj-REALKEY123` inside `.env`. If you accidentally push `.env` to GitHub, or if an AI agent reads the file, your key is compromised.
+* **The NetShield 2.0 Vault Solution:**
+  1. **Store Once in NetShield Vault:** You paste your real `sk-proj-REALKEY123` into the **NetShield 2.0 Encrypted Vault** (secured with AES-256-GCM + OS Biometric/Keyring lock).
+  2. **Use a Phantom Token in Code:** NetShield generates a harmless phantom key for your `.env` file:
+     ```env
+     OPENAI_API_KEY=ns_phantom_openai_8f92a1c4
+     TELEGRAM_BOT_TOKEN=ns_phantom_tg_3b71e9d0
+     ```
+     *Even if you push this `.env` file to a public GitHub repo, nobody on Earth can use it!*
+  3. **In-Flight Network Substitution:**
+     When your IDE runs your app and sends a request with `Authorization: Bearer ns_phantom_openai_8f92a1c4`:
+     - NetShield intercepts the outbound request at the local loopback proxy.
+     - Verifies the **3-Way Security Tuple**:
+       $$\text{Verify}(\text{CallerBinaryHash}, \ \text{TargetDomain} == \text{"api.openai.com"}, \ \text{Rate} \le \mu + 3\sigma)$$
+     - If valid, NetShield **replaces `ns_phantom_openai_8f92a1c4` with the real `sk-proj-REALKEY123` in-flight**, sends the packet to OpenAI, and strips any sensitive headers on return!
+     - If a rogue script tries to send `ns_phantom_openai_8f92a1c4` to `attacker.com` to steal the swapped key, NetShield sees `TargetDomain != "api.openai.com"`, **refuses to swap the key**, and blocks the request!
+
+---
+
+#### Scenario D: Runaway API Bill & Infinite Loop Protection (3-Sigma Financial Firewall)
+* **The Threat:** A developer writes a `while(true)` bug in their IDE or an autonomous agent gets stuck in a retry loop, firing 2,000 requests per minute to OpenAI / Claude / AWS / Firebase, burning \$500 in 10 minutes.
+* **How NetShield 2.0 Stops It Automatically:**
+  - NetShield applies the **SmartLens 3-Sigma Statistical Baseline** (`Rate_t > mu + 3*sigma`) not just to raw LAN packets, but to **per-API-key request frequency and token burn rate**!
+  - The moment an application spikes above its normal API call cadence, NetShield circuit-breaks the phantom token, pauses the IDE process's outbound queue, and asks the developer: *"Warning: Process `node server.js` spiked to 180 req/min on `OPENAI_API_KEY`. Approve or Kill?"*
+
+---
+
+## 4. NetShield 1.0 (SDA) vs. NetShield 2.0 (FYP) — Architectural Progression Matrix
+
+| Dimension | **NetShield 1.0 (SDA Course Deliverable)** | **NetShield 2.0 (Final Year Project — FYP)** |
+|:---|:---|:---|
+| **Primary Protection Scope** | **Subnet-Wide (Layer 2 / Layer 3)**: Protects a room, lab, or office LAN from rogue devices and Wi-Fi dropouts. | **Subnet + Universal Application & Secret Layer (Layer 2 to Layer 7)**: Protects both the LAN and every app/IDE/secret on the host! |
+| **Identity Disambiguation** | **IEEE 802 Bit-1 MAC Check**: Separates physical hardware MACs from randomized mobile MACs. | **MAC Bit-1 + OS Binary SHA-256 Fingerprinting**: Identifies both the physical device on Wi-Fi and the exact application binary (`idea64`, `telegram`, `python`). |
+| **Secret & API Key Security** | Not in scope (Network-focused). | **AES-256-GCM Secret Vault + In-Flight Phantom Token Broker**: Apps never touch raw API keys; zero-knowledge network-layer credential injection. |
+| **Exfiltration & DLP Defense** | Blocks rogue devices via ARP quarantine (`UC-02`) and port auditing (`UC-10`). | **Deep Payload Secret Scanning & Process-to-Domain Binding**: Stops rogue IDE plugins and Telegram Bot C2 exfiltration. |
+| **Self-Healing Engine** | **4-Hop Diagnostic Ladder & NetPrints Change Tree**: Auto-fixes dead DNS, stale DHCP, and captive portals. | **Network + Application Self-Healing**: Auto-fixes DNS/DHCP, circuit-breaks runaway API loops, and auto-rotates compromised API keys! |
+| **Forensic Audit Trail** | **SHA-256 Hash-Chained SQLite Ledger** of network connection and quarantine events. | **Unified SHA-256 Blockchain Ledger** recording both LAN security events and every single API key invocation by process and timestamp. |
+
+---
+
+## 5. New FYP Use Cases to Add for NetShield 2.0 (`UC-13` to `UC-16`)
+
+To seamlessly extend our Craig Larman architecture from NetShield 1.0 (12 Use Cases) into NetShield 2.0 (16 Use Cases):
+
+1. **`UC-13: Provision Phantom API Credential (Secret Vault Onboarding)`**
+   - **Actor:** Developer / System Administrator.
+   - **Flow:** User stores a real API key (`OpenAI`, `AWS`, `Stripe`, `Telegram`) in the AES-256-GCM Vault, binds it to an allowed target domain (`api.openai.com`) and allowed application binary (`/opt/idea/bin/idea64` or `/usr/bin/python3`), and receives a scoped `ns_phantom_*` token for their `.env` file.
+2. **`UC-14: Broker In-Flight Authenticated Egress Request`**
+   - **Actor:** Local Application Process (IDE, Telegram Bot, AI Agent).
+   - **Flow:** Application sends outbound request with phantom token $\to$ `EgressBrokerController` verifies `(PID Binary Hash, Target Domain, 3-Sigma Rate Limit)` $\to$ swaps phantom token with decrypted real key in-flight $\to$ logs invocation to `UC-08: Log Audit Event`.
+3. **`UC-15: Intercept Unauthorized Secret Exfiltration (DLP & C2 Trap)`**
+   - **Actor:** Autonomous Egress Watchdog.
+   - **Flow:** Detects raw secret pattern (`sk-...`, `ghp_...`, SSH private key header) or unauthorized process calling a C2-prone endpoint (e.g., unknown script calling `api.telegram.org`) $\to$ drops socket packet $\to$ suspends OS process $\to$ triggers high-severity alert.
+4. **`UC-16: Circuit-Break Runaway API Quota Spike`**
+   - **Actor:** SmartLens Quota Watchdog.
+   - **Flow:** Monitors per-key call velocity $\to$ triggers when $\text{CallRate}_t > \mu + 3\sigma$ $\to$ freezes token swapping to prevent financial drain $\to$ dispatches interactive desktop confirmation to developer.
+
+---
+
+## 6. The NetShield 2.0 FYP Pitch (For FYP Jury & Y Combinator Application)
+
+> *"In NetShield 1.0, we solved agentless zero-trust governance for the local Wi-Fi subnet—eliminating MAC randomization ghosts, catching rogue devices via 3-sigma baselines, and auto-healing broken DNS and DHCP in 1.2 seconds.*
+>
+> *In **NetShield 2.0**, we take that exact autonomous sentinel architecture down to **Layer-7 and the Developer Workspace**.*
+>
+> *Today, every developer and enterprise runs untrusted npm packages, IDE extensions in VS Code and IntelliJ, and autonomous AI agents. If you put your OpenAI, AWS, or Telegram API keys in a `.env` file, any rogue plugin or malware script can steal them in milliseconds and exfiltrate them right through your firewall using a Telegram Bot API call.*
+>
+> *NetShield 2.0 makes credential theft and silent exfiltration mathematically impossible. First, it binds every network socket to the exact cryptographic hash of the OS application—so Telegram Desktop can talk to Telegram's servers, but a hidden Python stealer script calling Telegram's API is blocked cold. Second, NetShield 2.0 replaces `.env` files with an **Encrypted In-Flight Credential Vault**: your apps and AI agents only ever hold useless Phantom Tokens, and NetShield swaps in the real API key at the network packet boundary only when the calling app, destination domain, and 3-sigma rate limit match policy.*
+>
+> *From Layer-2 Wi-Fi ARP defense all the way to Layer-7 IDE & API key brokering—**NetShield 2.0 is the complete autonomous security cockpit for the modern edge.**"*
+
