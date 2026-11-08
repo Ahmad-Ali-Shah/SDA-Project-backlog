@@ -1,4 +1,4 @@
-# Graph Report - SDA-Project-backlog  (2026-11-08)
+# Graph Report - SDA-Project-backlog  (2026-11-09)
 
 ## Corpus Check
 - cluster-only mode — file stats not available
@@ -9,7 +9,7 @@
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `762679bb`
+- Built from commit: `3ce386f0`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -76,7 +76,7 @@ Cohesion: 0.33
 Nodes (6): Employee Base Class (employee.Employee), Faculty Subclass (Categories.Faculty), Main Polymorphic ArrayList Driver (Main.java), Part 3 Java OOP Payroll Hierarchy (@Override & Polymorphism), ResearchAssistant Subclass (Categories.ResearchAssistant), Staff Subclass (Categories.Staff)
 
 ## Knowledge Gaps
-- **7 isolated node(s):** `Draw.io Direct Editor Link (#G1RvNqpo5HQvuI67l3NtzMoTUfMNSAp3Ib)`, `Canva Retro Window Theme (#FBF9F5, #F8B830, #16301B, #47624B)`, `NetShield LAN Sentinel System`, `Faculty Subclass (Categories.Faculty)`, `Main Polymorphic ArrayList Driver (Main.java)` (+2 more)
+- **7 isolated node(s):** `Canva Retro Window Theme (#FBF9F5, #F8B830, #16301B, #47624B)`, `Draw.io Direct Editor Link (#G1RvNqpo5HQvuI67l3NtzMoTUfMNSAp3Ib)`, `NetShield LAN Sentinel System`, `Faculty Subclass (Categories.Faculty)`, `Main Polymorphic ArrayList Driver (Main.java)` (+2 more)
   These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 38 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
 - **11 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
@@ -85,7 +85,7 @@ _Questions this graph is uniquely positioned to answer:_
 
 - **Why does `Employee` connect `Employee` to `final-updated-one/Deliverable4/Overleaf_Deliverable4/code/Main.java`, `Employee`, `Staff`, `Staff`, `Staff`, `Staff`, `Faculty`, `Faculty`, `ResearchAssistant`, `Faculty`, `ResearchAssistant`, `ResearchAssistant`?**
   _High betweenness centrality (0.156) - this node is a cross-community bridge._
-- **What connects `Draw.io Direct Editor Link (#G1RvNqpo5HQvuI67l3NtzMoTUfMNSAp3Ib)`, `Canva Retro Window Theme (#FBF9F5, #F8B830, #16301B, #47624B)`, `NetShield LAN Sentinel System` to the rest of the system?**
+- **What connects `Canva Retro Window Theme (#FBF9F5, #F8B830, #16301B, #47624B)`, `Draw.io Direct Editor Link (#G1RvNqpo5HQvuI67l3NtzMoTUfMNSAp3Ib)`, `NetShield LAN Sentinel System` to the rest of the system?**
   _7 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Why does `Staff` connect `Staff` to `final-updated-one/Deliverable4/Overleaf_Deliverable4/code/Main.java`, `Employee`?**
   _High betweenness centrality (0.058) - this node is a cross-community bridge._

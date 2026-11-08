@@ -320,7 +320,7 @@
     },
     {
       "type": "isolated_nodes",
-      "question": "What connects `Draw.io Direct Editor Link (#G1RvNqpo5HQvuI67l3NtzMoTUfMNSAp3Ib)`, `Canva Retro Window Theme (#FBF9F5, #F8B830, #16301B, #47624B)`, `NetShield LAN Sentinel System` to the rest of the system?",
+      "question": "What connects `Canva Retro Window Theme (#FBF9F5, #F8B830, #16301B, #47624B)`, `Draw.io Direct Editor Link (#G1RvNqpo5HQvuI67l3NtzMoTUfMNSAp3Ib)`, `NetShield LAN Sentinel System` to the rest of the system?",
       "why": "7 weakly-connected nodes found - possible documentation gaps or missing edges."
     },
     {
