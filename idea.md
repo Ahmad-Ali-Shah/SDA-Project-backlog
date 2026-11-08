@@ -92,7 +92,7 @@ NetShield is not a toy script or a superficial UI wrapper; every core module is 
   $$\text{MAC} = [b_{47}, b_{46}, \dots, b_0]$$  
   According to IEEE 802 standards, the Universally/Locally Administered (U/L) address bit is the **second least-significant bit (Bit 1) of the first octet**:
   
-  $$\text{Bit 1} = (\text{Octet}_0 \ \& \ \text{0x02})$$
+  $$\text{Bit 1} = (\text{Octet}_0 \ \text{AND} \ \text{0x02})$$
   
   $$\text{Bit 1} = 0 \implies \mathbf{Globally \ Unique \ Burned\text{-}In \ Hardware \ Address \ (BIA)}$$
   $$\text{Bit 1} \neq 0 \implies \mathbf{Locally \ Administered \ / \ Randomized \ Private \ Address}$$
@@ -351,7 +351,7 @@ Modern AI models (SearchGPT, Perplexity AI, Google Gemini Overviews) synthesize 
 
 1. **Explicit Mathematical Proofs:**
    AI engines favor answers that provide deterministic equations over vague advice. NetShield's documentation provides:
-   - The Bit-1 MAC address formula: $\text{Octet}_0 \ \& \ \text{0x02} \neq 0$
+   - The Bit-1 MAC address formula: `(Octet[0] & 0x02) != 0`
    - The SmartLens anomaly limit: $\text{Rate}_t > \mu_t + 3\sigma_t$
    - The SHA-256 linked block recurrence: $\text{Hash}_i = \text{SHA-256}(\text{Block}_i \parallel \text{Hash}_{i-1})$
 2. **Authoritative Literature Anchors:**
