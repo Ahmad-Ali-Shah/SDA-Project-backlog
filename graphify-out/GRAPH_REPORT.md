@@ -89,5 +89,19 @@ _Questions this graph is uniquely positioned to answer:_
   _7 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Why does `Staff` connect `Staff` to `final-updated-one/Deliverable4/Overleaf_Deliverable4/code/Main.java`, `Employee`?**
   _High betweenness centrality (0.058) - this node is a cross-community bridge._
+
+## Latest Sprint, Hardware & Ahmad Design Nodes (`2026-11-16`)
+- `Ahmad Design: Black-Box Real-Earth Login Prototype` (`ahmad_design/login_blackbox_earth.html`, `login_blackbox_earth.png`) --gates_javafx--> `LoginFxView (PBI-UI-03)` [EXTRACTED]
+- `Ahmad Design: Approved Privacy & AUP Page` (`ahmad_design/privacy_policy.html`, `privacy_preview.png`) --uses_emblem--> `NetShield_Logo.svg` [EXTRACTED]
+- `Ahmad Design: Landing Page Draft (Next Upgrade Target)` (`ahmad_design/landing_combinations.html`, `landing_preview.png`) --routes_to--> `ahmad_design/login_blackbox_earth.html` [EXTRACTED]
+- `Live Hardware Verification & Chronological Proof` (`benchmark.pdf`, 7 pages, `origin/temporary @ 163fb05`) --extends--> `NetSheild_Osaid` [EXTRACTED]
+- `Harness2 Experience & AI Training Rules (DO / DO NOT)` --recorded_in--> `Deliverable4/HARNESS_EXPERIENCE_DELIVERABLE5.md` [EXTRACTED]
 - **Why does `Staff` connect `Staff` to `final-updated-one/Deliverable4/Overleaf_Deliverable4/code/Main.java`, `Employee`?**
   _High betweenness centrality (0.058) - this node is a cross-community bridge._
+
+## Latest Sprint, Hardware & Ahmad Design Nodes (`2026-11-16`)
+- `Ahmad Design: Black-Box Real-Earth Login Prototype` (`ahmad_design/login_blackbox_earth.html`, `login_blackbox_earth.png`) --gates_javafx--> `LoginFxView (PBI-UI-03)` [EXTRACTED]
+- `Ahmad Design: Approved Privacy & AUP Page` (`ahmad_design/privacy_policy.html`, `privacy_preview.png`) --uses_emblem--> `NetShield_Logo.svg` [EXTRACTED]
+- `Ahmad Design: Landing Page Draft (Next Upgrade Target)` (`ahmad_design/landing_combinations.html`, `landing_preview.png`) --routes_to--> `ahmad_design/login_blackbox_earth.html` [EXTRACTED]
+- `Live Hardware Verification & Chronological Proof` (`benchmark.pdf`, 7 pages, `origin/temporary @ 163fb05`) --extends--> `NetSheild_Osaid` [EXTRACTED]
+- `Harness2 Experience & AI Training Rules (DO / DO NOT)` --recorded_in--> `Deliverable4/HARNESS_EXPERIENCE_DELIVERABLE5.md` [EXTRACTED]
